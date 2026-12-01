@@ -3,7 +3,7 @@
 **Engineering laws, each with its counter-force.** Every article also carries a field guideline and a primary source.
 
 [![stars](https://img.shields.io/github/stars/kanywst/hammurabi?style=for-the-badge&color=1d47b8&labelColor=17181a)](https://github.com/kanywst/hammurabi/stargazers)
-[![laws](https://img.shields.io/badge/laws-116-1d47b8?style=for-the-badge&labelColor=17181a)](#the-codex)
+[![laws](https://img.shields.io/badge/laws-118-1d47b8?style=for-the-badge&labelColor=17181a)](#the-codex)
 [![site](https://img.shields.io/badge/read-the%20codex-1d47b8?style=for-the-badge&labelColor=17181a)](https://kanywst.github.io/hammurabi/)
 [![license](https://img.shields.io/badge/content-CC%20BY--SA%204.0-5c5f64?style=for-the-badge&labelColor=17181a)](./LICENSE)
 
@@ -57,10 +57,10 @@ The `§` number is a stable display label, assigned in file order. The permanent
 - **Reliability versus shipping speed:** [Error Budget](#error-budget) · [Toil](#toil) · [Normalization of Deviance](#normalization-of-deviance) · [Murphy's Law](#murphys-law) · [You Build It, You Run It](#you-build-it-you-run-it) · [Andon (Stop the Line)](#andon-stop-the-line) · [Chaos Engineering](#chaos-engineering) · [Technical Debt](#technical-debt)
 - **Something is too slow:** [Amdahl's Law](#amdahls-law) · [Theory of Constraints](#theory-of-constraints) · [Premature Optimization](#premature-optimization) · [The Tail at Scale](#the-tail-at-scale) · [Little's Law](#littles-law) · [Kingman's Formula](#kingmans-formula)
 - **Deleting or rewriting old code:** [Chesterton's Fence](#chestertons-fence) · [Second-System Effect](#second-system-effect) · [Gall's Law](#galls-law) · [Hyrum's Law](#hyrums-law) · [Eagleson's Law](#eaglesons-law) · [Boy Scout Rule](#boy-scout-rule) · [Strangler Fig](#strangler-fig) · [Beyoncé Rule](#beyoncé-rule) · [Churn Rule](#churn-rule) · [Technical Debt](#technical-debt) · [Lehman's Laws of Software Evolution](#lehmans-laws-of-software-evolution) · [One-Version Rule](#one-version-rule) · [Programming as Theory Building](#programming-as-theory-building)
-- **Designing an API or interface:** [Hyrum's Law](#hyrums-law) · [Postel's Law](#postels-law) · [Principle of Least Astonishment](#principle-of-least-astonishment) · [Law of Leaky Abstractions](#law-of-leaky-abstractions) · [Tesler's Law](#teslers-law) · [Beyoncé Rule](#beyoncé-rule)
+- **Designing an API or interface:** [Hyrum's Law](#hyrums-law) · [Postel's Law](#postels-law) · [Principle of Least Astonishment](#principle-of-least-astonishment) · [Law of Leaky Abstractions](#law-of-leaky-abstractions) · [Tesler's Law](#teslers-law) · [Beyoncé Rule](#beyoncé-rule) · [Rule of Least Power](#rule-of-least-power)
 - **Starting something new:** [Working Backwards](#working-backwards) · [YAGNI](#yagni) · [Gall's Law](#galls-law) · [Worse is Better](#worse-is-better) · [KISS Principle](#kiss-principle) · [XY Problem](#xy-problem) · [Pre-Mortem](#pre-mortem) · [Wicked Problems](#wicked-problems) · [Most Ideas Fail](#most-ideas-fail)
-- **Choosing a technology:** [Lindy Effect](#lindy-effect) · [Cargo Cult Engineering](#cargo-cult-engineering) · [Amara's Law](#amaras-law) · [Survivorship Bias](#survivorship-bias) · [Choose Boring Technology](#choose-boring-technology)
-- **Building a distributed system:** [Fallacies of Distributed Computing](#fallacies-of-distributed-computing) · [CAP Theorem](#cap-theorem) · [Two Generals Problem](#two-generals-problem) · [The Tail at Scale](#the-tail-at-scale) · [Static Stability](#static-stability) · [Avoid Fallback](#avoid-fallback) · [Constant Work](#constant-work) · [Chaos Engineering](#chaos-engineering)
+- **Choosing a technology:** [Lindy Effect](#lindy-effect) · [Cargo Cult Engineering](#cargo-cult-engineering) · [Amara's Law](#amaras-law) · [Survivorship Bias](#survivorship-bias) · [Choose Boring Technology](#choose-boring-technology) · [Rule of Least Power](#rule-of-least-power)
+- **Building a distributed system:** [Fallacies of Distributed Computing](#fallacies-of-distributed-computing) · [CAP Theorem](#cap-theorem) · [Two Generals Problem](#two-generals-problem) · [The Tail at Scale](#the-tail-at-scale) · [Static Stability](#static-stability) · [Avoid Fallback](#avoid-fallback) · [Constant Work](#constant-work) · [Chaos Engineering](#chaos-engineering) · [End-to-End Arguments](#end-to-end-arguments)
 - **Designing permissions and secrets:** [Principle of Least Privilege](#principle-of-least-privilege) · [Kerckhoffs's Principle](#kerckhoffss-principle) · [The Lethal Trifecta](#the-lethal-trifecta)
 - **AI produces more than we can check:** [Brandolini's Law](#brandolinis-law) · [Automation Bias](#automation-bias) · [Small Changes](#small-changes) · [Test Oracle Problem](#test-oracle-problem) · [Programming as Theory Building](#programming-as-theory-building) · [The Lethal Trifecta](#the-lethal-trifecta) · [Ironies of Automation](#ironies-of-automation)
 - **Nobody agrees what to build next:** [Cost of Delay](#cost-of-delay) · [Wicked Problems](#wicked-problems) · [Most Ideas Fail](#most-ideas-fail) · [Working Backwards](#working-backwards) · [The Last Responsible Moment](#the-last-responsible-moment) · [McNamara Fallacy](#mcnamara-fallacy)
@@ -197,6 +197,8 @@ The `§` number is a stable display label, assigned in file order. The permanent
 | `114` | [McNamara Fallacy](#mcnamara-fallacy) | Decision | Decisions drift toward whatever can be counted, until what cannot be counted is treated as if it did not exist. |
 | `115` | [Twyman's Law](#twymans-law) | Cognition | When real effects that large are rare, a metric that moves surprisingly far is more often a bug in the measurement or the analysis than a real effect. |
 | `116` | [Psychological Safety](#psychological-safety) | Organization | A team learns when its members admit mistakes, ask for help and disagree, and they do that far more readily when they believe it is safe to. |
+| `117` | [End-to-End Arguments](#end-to-end-arguments) | Distributed Systems | A function that only the endpoints can get fully right has to be built at the endpoints anyway, so building it into the layers below mostly adds cost. |
+| `118` | [Rule of Least Power](#rule-of-least-power) | Maintainability | The more powerful the language that data, configuration or rules are written in, the less anything else can analyse, transform or reuse them. |
 
 ### Type 1 vs Type 2 Decisions
 
@@ -442,7 +444,7 @@ The architecture is downstream of the communication structure, not the org chart
 - **Guideline:** Use abstractions to move fast, but ensure at least one person on the team understands the layer beneath it.
 - **In practice:** At midnight UTC on January 1, 2017, a leap second stepped the clock back, and Cloudflare's RRDNS DNS software computed a negative response time by subtracting a start time from Go's time.Now(), which at the time was not monotonic. The negative value eventually reached rand.Int63n(), which panicked, and some DNS lookups for customers using CNAME records failed, peaking at about 0.2% of queries. [account ↗](https://blog.cloudflare.com/how-and-why-the-leap-second-affected-cloudflare-dns/)
 - **Source:** Joel Spolsky, *The Law of Leaky Abstractions* (Joel on Software, 2002). — [source ↗](https://www.joelonsoftware.com/2002/11/11/the-law-of-leaky-abstractions/)
-- **See also:** [Tesler's Law](#teslers-law) · [Law of Demeter](#law-of-demeter)
+- **See also:** [Tesler's Law](#teslers-law) · [Law of Demeter](#law-of-demeter) · [End-to-End Arguments](#end-to-end-arguments)
 
 ### Pareto Principle
 
@@ -701,7 +703,7 @@ L = λW binds the three quantities, so you cannot move one without moving anothe
 - **Guideline:** Never assume "I sent it, so they got it." Make every cross-network action safely retryable and idempotent, and reconcile state instead of trusting a single round-trip.
 - **In practice:** Stripe's 2017 engineering post on API idempotency starts from a case the client cannot resolve: a call can succeed on the server but the connection breaks before the response arrives, so the client cannot know whether the charge happened. Rather than trying to get certainty, Stripe has clients send an idempotency key with each request, so a retry with the same key returns the saved result instead of charging the customer twice. [account ↗](https://stripe.com/blog/idempotency)
 - **Source:** E. A. Akkoyunlu, K. Ekanadham & R. V. Huber, *Some Constraints and Tradeoffs in the Design of Network Communications* (SOSP, 1975) — the first statement of the problem; named "the two generals problem" and framed as a database problem by Jim Gray, *Notes on Data Base Operating Systems* (1978). — [source ↗](https://doi.org/10.1145/800213.806523)
-- **See also:** [CAP Theorem](#cap-theorem)
+- **See also:** [CAP Theorem](#cap-theorem) · [End-to-End Arguments](#end-to-end-arguments)
 
 ### Peter Principle
 
@@ -811,7 +813,7 @@ L = λW binds the three quantities, so you cannot move one without moving anothe
 - **Counter:** **Don't Distribute** — Fowler's first law of distributed object design; the cheapest way to survive the eight fallacies is not to make the call remote in the first place.
 - **Guideline:** Before shipping any cross-process call, name which of the eight assumptions you are relying on and add an explicit timeout, retry, and failure path for each.
 - **Source:** L. Peter Deutsch drafted seven at Sun Microsystems in 1994, folding in four "Fallacies of Networked Computing" already identified there by Bill Joy and Lyon (given as Dave Lyon in the source, often as Tom Lyon); James Gosling added the eighth around 1997 — Ingrid Van Den Hoogen, *Deutsch's Fallacies, 10 Years After* (Java Developer's Journal, 2004). Arnon Rotem-Gal-Oz, *Fallacies of Distributed Computing Explained* (2006), is the standard commentary. — [source ↗](https://en.wikipedia.org/wiki/Fallacies_of_distributed_computing)
-- **See also:** [Postel's Law](#postels-law) · [Murphy's Law](#murphys-law) · [CAP Theorem](#cap-theorem) · [Static Stability](#static-stability) · [Chaos Engineering](#chaos-engineering)
+- **See also:** [Postel's Law](#postels-law) · [Murphy's Law](#murphys-law) · [CAP Theorem](#cap-theorem) · [Static Stability](#static-stability) · [Chaos Engineering](#chaos-engineering) · [End-to-End Arguments](#end-to-end-arguments)
 
 ### Ironies of Automation
 
@@ -837,7 +839,7 @@ L = λW binds the three quantities, so you cannot move one without moving anothe
 - **Guideline:** Default every process, service account, and token to deny, then add only the minimal scopes the job provably needs; re-audit the grants whenever the job changes.
 - **In practice:** In the 2019 Capital One breach, a firewall misconfiguration let an outsider run commands on one server and obtain credentials for the role used by its web application firewall. According to the DOJ complaint, that role could list more than 700 folders or buckets of data in Capital One's cloud storage and copy out the ones it had permissions for. [account ↗](https://www.justice.gov/media/1019711/dl?inline)
 - **Source:** Jerome Saltzer & Michael Schroeder, *The Protection of Information in Computer Systems* (Proceedings of the IEEE, 1975). — [source ↗](https://web.mit.edu/Saltzer/www/publications/protection/)
-- **See also:** [Kerckhoffs's Principle](#kerckhoffss-principle) · [The Lethal Trifecta](#the-lethal-trifecta)
+- **See also:** [Kerckhoffs's Principle](#kerckhoffss-principle) · [The Lethal Trifecta](#the-lethal-trifecta) · [Rule of Least Power](#rule-of-least-power)
 
 ### Kerckhoffs's Principle
 
@@ -976,7 +978,7 @@ Perrow put systems on two axes. Only the top-right quadrant produces accidents n
 - **Counter:** **Ashby's Law of Requisite Variety** — a system simpler than the problem it has to regulate cannot cope with it, and simplicity below that floor is displaced complexity rather than less of it.
 - **Guideline:** Judge a design by who can repair it at 3 AM, not by how it reads in review. If the on-call engineer needs the author on the call, it is not simple — it is familiar to one person.
 - **Source:** Attributed to Kelly Johnson at Lockheed's Skunk Works (c. 1960), as a field-maintainability requirement for combat aircraft. — [source ↗](https://en.wikipedia.org/wiki/KISS_principle)
-- **See also:** [Kernighan's Law](#kernighans-law) · [Ashby's Law of Requisite Variety](#ashbys-law-of-requisite-variety) · [Choose Boring Technology](#choose-boring-technology)
+- **See also:** [Kernighan's Law](#kernighans-law) · [Ashby's Law of Requisite Variety](#ashbys-law-of-requisite-variety) · [Choose Boring Technology](#choose-boring-technology) · [Rule of Least Power](#rule-of-least-power)
 
 ### DRY Principle
 
@@ -1681,6 +1683,30 @@ Perrow put systems on two axes. Only the top-right quadrant produces accidents n
 - **In practice:** Google's re:Work guide on its team-effectiveness research, code-named Project Aristotle (the guide was first published in 2015), says the researchers studied 180 teams and found that what mattered was less about who is on the team, and more about how the team worked together. Of the five dynamics it lists in order of importance, psychological safety comes first, defined with Edmondson's wording. [account ↗](https://rework.withgoogle.com/intl/en/guides/understand-team-effectiveness)
 - **Source:** Amy C. Edmondson, *Psychological Safety and Learning Behavior in Work Teams* (Administrative Science Quarterly, 1999) — the definition and the field study of 51 teams; "Leading in Tough Times: HBS Faculty member Amy C. Edmondson on Psychological Safety" (a Q&A on the Harvard Business School recruiting site), her answer under "Does Creating Psychological Safety Undermine Accountability?" — the "comfort zone" warning. The counter-force is from M. Higgins, Shoshana R. Dobrow, J. M. Weiner & Haiyang Liu, *When is psychological safety helpful in organizations? A longitudinal study* (Academy of Management Discoveries, 2022) — "the best conditions for fostering organizational performance occur when psychological safety is relatively low and felt accountability is relatively high." — [source ↗](https://doi.org/10.2307/2666999)
 - **See also:** [Blameless Postmortem](#blameless-postmortem) · [Braintrust (Notes Without Authority)](#braintrust-notes-without-authority) · [Pre-Mortem](#pre-mortem) · [Hanlon's Razor](#hanlons-razor)
+
+### End-to-End Arguments
+
+`§ 117` · Distributed Systems
+
+- **Concept:** A function that only the endpoints can get fully right has to be built at the endpoints anyway, so building it into the layers below mostly adds cost.
+- **Keep in mind:** Check the data where it is used, not only where it passes through
+- **Mechanism:** Saltzer, Reed and Clark put it this way: "The function in question can completely and correctly be implemented only with the knowledge and help of the application standing at the end points of the communication system." Their case is a careful file transfer. A network that never corrupts a packet still leaves the disks, the buffers and the transfer program able to damage the file, so the application has to compare a checksum of the whole file at the far end and retry anyway. Once it does, the network's extra reliability only makes those retries rarer. At MIT this happened for real: a network checked every packet on each hop between gateways, but one gateway swapped a pair of bytes about once in every million bytes while copying between buffers. Application programmers had assumed the network was reliable; some operating system source files sent repeatedly through that gateway were corrupted, and their owners fixed them by comparing against old listings. The paper applies the same argument to encryption, duplicate suppression, delivery receipts and crash recovery. Lower layers still have a part, but "Low level mechanisms to support these functions are justified only as performance enhancements." A shared lower layer also makes every application pay for a function only some of them need.
+- **Counter:** **Functions That Must Sit in the Network** — once the endpoints cannot trust each other, some functions work against one of them, like a firewall, and Blumenthal and Clark argue these "have to be “in” the network, since the application cannot be expected to include that intermediate element voluntarily"; the early model of "mutually trusting users attached to a transparent network" is, in their words, "gone forever" (ACM TOIT, 2001).
+- **Guideline:** Put integrity, deduplication and encryption in the application that owns the data: a hash of the whole object compared at the destination, an idempotency key checked where the write lands, encryption that ends at the reader rather than at a proxy. Treat what lower layers provide, such as TCP checksums or a queue's delivery guarantee, as making failures rarer, not as proof. Add a lower-layer mechanism when measurements show the end-to-end retry is too slow or too frequent, or when the function has to work against an endpoint, as a firewall does.
+- **Source:** J. H. Saltzer, D. P. Reed & D. D. Clark, *End-to-End Arguments in System Design* (ACM Transactions on Computer Systems 2(4), 1984; first presented at the Second International Conference on Distributed Computing Systems, 1981) — the argument, the file transfer case, the MIT gateway and the quotes. Marjory S. Blumenthal & David D. Clark, *Rethinking the Design of the Internet: The End-to-End Arguments vs. the Brave New World* (ACM Transactions on Internet Technology 1(1), 2001) — the counter-force. — [source ↗](https://web.mit.edu/Saltzer/www/publications/endtoend/endtoend.pdf)
+- **See also:** [Two Generals Problem](#two-generals-problem) · [Law of Leaky Abstractions](#law-of-leaky-abstractions) · [Fallacies of Distributed Computing](#fallacies-of-distributed-computing)
+
+### Rule of Least Power
+
+`§ 118` · Maintainability
+
+- **Concept:** The more powerful the language that data, configuration or rules are written in, the less anything else can analyse, transform or reuse them.
+- **Keep in mind:** Write it as data first, and reach for code only when data runs out
+- **Mechanism:** The W3C TAG finding states it as "Powerful languages inhibit information reuse." Languages range from plain description such as HTML or the contents of a database, through limited logic such as access control lists and regular expressions, to imperative, Turing-complete languages such as Java or C. The price of that power is that "you typically cannot determine what a program in a Turing-complete language will do without actually running it." Information in a simple declarative form can be styled, indexed and analysed by tools its author never planned for. The finding contrasts weather data published in RDF, which a user can turn into a table, average or plot, with the same data inside a Java applet, which a search engine, without other information, cannot even tell is about weather. Less powerful languages are also usually easier to secure, and the security problems they do have are easier to find.
+- **Counter:** **Embrace Programmatic Configuration** — the Borg, Omega and Kubernetes authors at Google found that configuration-management systems "tend to invent a domain-specific configuration language that (eventually) becomes Turing complete", with weaker tools such as debuggers and unit test frameworks; their answer is to "embrace the inevitability of programmatic configuration": keep the data in a simple format such as JSON or YAML and change it with a real programming language (ACM Queue, 2016).
+- **Guideline:** For configuration, policy and published data, start with a declarative format such as plain JSON or a schema-checked YAML file, and move up one step at a time: a restricted expression language such as CEL or a regular expression before a general-purpose language. When a declarative file starts growing conditionals, loops or templating by convention, stop and choose a language on purpose, restricted or general, instead of letting the format turn into one. Logic that really is a program belongs in code.
+- **Source:** Tim Berners-Lee & Noah Mendelsohn (eds.), *The Rule of Least Power* (W3C TAG Finding, 23 February 2006) — the principle, the range of languages, the weather example and the quotes; adapted from the Principle of Least Power in Berners-Lee's *Axioms of Web Architecture* (1998). Brendan Burns, Brian Grant, David Oppenheimer, Eric Brewer & John Wilkes, *Borg, Omega, and Kubernetes* (ACM Queue 14(1), 2016) — the counter-force. — [source ↗](https://www.w3.org/2001/tag/doc/leastPower.html)
+- **See also:** [KISS Principle](#kiss-principle) · [Principle of Least Privilege](#principle-of-least-privilege)
 
 <!-- CODEX:END -->
 

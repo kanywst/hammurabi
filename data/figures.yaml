@@ -779,3 +779,18 @@ figures:
     license: "CC BY-SA 2.0"
     author: "Evgenia Eliseeva (photo credit; uploaded by Amy Edmondson)"
     page: "https://commons.wikimedia.org/wiki/File:Amy_Edmondson._Photo_Credit-_Evgenia_Eliseeva_(2018_photo;_cropped_2022).jpg"
+  - slug: end-to-end-arguments
+    kind: person
+    name: "David D. Clark"
+    image: "https://upload.wikimedia.org/wikipedia/commons/b/b2/David_D_Clark_in_office_%28cropped%29.jpg"
+    license: "CC BY 3.0"
+    author: "Garrett A. Wollman"
+    page: "https://commons.wikimedia.org/wiki/File:David_D_Clark_in_office_(cropped).jpg"
+  - slug: rule-of-least-power
+    kind: person
+    name: "Tim Berners-Lee"
+    image: "https://upload.wikimedia.org/wikipedia/commons/d/d1/Tim_Berners-Lee_at_the_2025_Web_Summit_%28Cropped%29.jpg"
+    license: "CC BY 4.0"
+    author: "Sam Barnes/Web Summit via Sportsfile"
+    page: "https://commons.wikimedia.org/wiki/File:Tim_Berners-Lee_at_the_2025_Web_Summit_(Cropped).jpg"
+    focus: { x: 0.44, y: 0.4, zoom: 1.3 }
