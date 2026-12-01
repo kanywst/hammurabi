@@ -327,7 +327,8 @@ export const situations: Situation[] = [
       "static-stability",
       "avoid-fallback",
       "constant-work",
-      "chaos-engineering"
+      "chaos-engineering",
+      "end-to-end-arguments"
     ]
   },
   {
@@ -1792,7 +1793,8 @@ export const laws: Law[] = [
     "exampleUrl": "https://blog.cloudflare.com/how-and-why-the-leap-second-affected-cloudflare-dns/",
     "seeAlso": [
       "teslers-law",
-      "law-of-demeter"
+      "law-of-demeter",
+      "end-to-end-arguments"
     ],
     "featured": false,
     "figure": {
@@ -2766,7 +2768,8 @@ export const laws: Law[] = [
     "sourceUrl": "https://doi.org/10.1145/800213.806523",
     "exampleUrl": "https://stripe.com/blog/idempotency",
     "seeAlso": [
-      "cap-theorem"
+      "cap-theorem",
+      "end-to-end-arguments"
     ],
     "featured": false,
     "figure": {
@@ -3220,7 +3223,8 @@ export const laws: Law[] = [
       "murphys-law",
       "cap-theorem",
       "static-stability",
-      "chaos-engineering"
+      "chaos-engineering",
+      "end-to-end-arguments"
     ],
     "featured": false,
     "figure": {
@@ -6757,6 +6761,56 @@ export const laws: Law[] = [
       "guideline": "まずリーダーがやって見せる。自分のミスと分からないことを口に出し、決める前に反対意見を求め、悪い知らせには知らせた人に礼を言って仕組みを直す。水準と締切は動かさない。心理的安全性は声を上げられることであって、基準を下げることではない。Edmondson 本人も「心理的安全性だけをつくるなら、それはコンフォートゾーンをつくっているにすぎない」と言う。",
       "example": "Google の re:Work にある、Project Aristotle という名のチームの効果性の研究のガイド（2015年初出）によれば、研究者は180チームを調べ、大事なのは誰がチームにいるかより、チームがどう一緒に働くかだとわかった。重要な順に挙げた五つの要素の一番目が心理的安全性で、定義には Edmondson の言葉を使っている。",
       "source": "Amy C. Edmondson『Psychological Safety and Learning Behavior in Work Teams』(Administrative Science Quarterly, 1999)。定義と、51チームを対象にした現場研究の出典。「コンフォートゾーン」の警告は、Harvard Business School の採用サイトにある Q&A「Leading in Tough Times: HBS Faculty member Amy C. Edmondson on Psychological Safety」での Edmondson の答え（「Does Creating Psychological Safety Undermine Accountability?」の項）。対抗原理は M. Higgins, Shoshana R. Dobrow, J. M. Weiner & Haiyang Liu『When is psychological safety helpful in organizations? A longitudinal study』(Academy of Management Discoveries, 2022) から。\"the best conditions for fostering organizational performance occur when psychological safety is relatively low and felt accountability is relatively high.\" の出典。"
+    }
+  },
+  {
+    "slug": "end-to-end-arguments",
+    "number": 117,
+    "tag": "distributed-systems",
+    "sourceUrl": "https://web.mit.edu/Saltzer/www/publications/endtoend/endtoend.pdf",
+    "exampleUrl": null,
+    "seeAlso": [
+      "two-generals-problem",
+      "leaky-abstractions",
+      "fallacies-of-distributed-computing"
+    ],
+    "featured": false,
+    "figure": {
+      "kind": "person",
+      "name": "David D. Clark",
+      "monogram": "DC",
+      "image": "/figures/end-to-end-arguments.webp",
+      "logo": null,
+      "wide": false,
+      "credit": {
+        "author": "Garrett A. Wollman",
+        "license": "CC BY 3.0",
+        "page": "https://commons.wikimedia.org/wiki/File:David_D_Clark_in_office_(cropped).jpg"
+      }
+    },
+    "en": {
+      "title": "End-to-End Arguments",
+      "concept": "A function that only the endpoints can get fully right has to be built at the endpoints anyway, so building it into the layers below mostly adds cost.",
+      "stance": "Check the data where it is used, not where it passes through",
+      "mechanism": "Saltzer, Reed and Clark put it this way: \"The function in question can completely and correctly be implemented only with the knowledge and help of the application standing at the end points of the communication system.\" Their case is a careful file transfer. A network that never corrupts a packet still leaves the disks, the buffers and the transfer program able to damage the file, so the application has to compare a checksum of the whole file at the far end and retry anyway. Once it does, the network's extra reliability only makes those retries rarer. At MIT this happened for real: a network checked every packet on each hop between gateways, but one gateway swapped a pair of bytes about once in every million while copying between buffers. Application programmers had assumed the network was reliable; some operating system source files sent repeatedly through that gateway were corrupted, and their owners fixed them by comparing against old listings. The paper applies the same argument to encryption, duplicate suppression, delivery receipts and crash recovery. Lower layers still have a part, but \"Low level mechanisms to support these functions are justified only as performance enhancements.\" A shared lower layer also makes every application pay for a function only some of them need.",
+      "counter": {
+        "name": "Functions That Must Sit in the Network",
+        "note": "once the endpoints cannot trust each other, some functions work against one of them, like a firewall, and Blumenthal and Clark argue these \"have to be “in” the network, since the application cannot be expected to include that intermediate element voluntarily\"; the early model of \"mutually trusting users attached to a transparent network\" is, in their words, \"gone forever\" (ACM TOIT, 2001)"
+      },
+      "guideline": "Put integrity, deduplication and encryption in the application that owns the data: a hash of the whole object compared at the destination, an idempotency key checked where the write lands, encryption that ends at the reader rather than at a proxy. Treat what lower layers provide, such as TCP checksums or a queue's delivery guarantee, as making failures rarer, not as proof. Add a lower-layer mechanism when measurements show the end-to-end retry is too slow or too frequent, or when the function has to work against an endpoint, as a firewall does.",
+      "source": "J. H. Saltzer, D. P. Reed & D. D. Clark, *End-to-End Arguments in System Design* (ACM Transactions on Computer Systems 2(4), 1984; first presented at the Second International Conference on Distributed Computing Systems, 1981) — the argument, the file transfer case, the MIT gateway and the quotes. Marjory S. Blumenthal & David D. Clark, *Rethinking the Design of the Internet: The End-to-End Arguments vs. the Brave New World* (ACM Transactions on Internet Technology 1(1), 2001) — the counter-force."
+    },
+    "ja": {
+      "title": "エンドツーエンド原理",
+      "concept": "端点でしか完全に正しく作れない機能は、どのみち端点で作ることになる。下の層に作り込んでも、ほとんどはコストが増えるだけだ。",
+      "stance": "データは通り道でなく、使う場所で確かめる",
+      "mechanism": "Saltzer, Reed, Clark はこう書いた。「問題の機能は、通信システムの端点に立つアプリケーションの知識と助けがあって初めて、完全かつ正しく実装できる」。例に挙げたのは、ファイルを慎重に転送する場面だ。ネットワークがパケットを一つも壊さなくても、ディスクやバッファや転送プログラムがファイルを壊すことはある。だからアプリケーションは結局、受け取った側でファイル全体のチェックサムを比べ、合わなければやり直す。そうするなら、ネットワークが高めた信頼性は、やり直しの回数を減らすだけだ。MIT では実際にこれが起きた。ゲートウェイ間の区間ごとにパケットのチェックサムを確かめるネットワークで、ゲートウェイの一台がバッファ間のコピー中に、約百万バイトに一度、2バイトの順番を入れ替えていた。アプリケーションのプログラマはネットワークが確実に届けてくれると思い込んでいた。そのゲートウェイを何度も通ったオペレーティングシステムのソースファイルの一部が壊れ、持ち主は古いリストと手で見比べて直した。論文は同じ議論を暗号化、重複の除去、配達の確認、クラッシュからの回復にも当てはめる。下の層にも役目はあるが、「これらの機能を支える低レベルの仕組みは、性能の改善としてしか正当化されない」。共有された下の層に機能を入れると、それを必要としないアプリケーションまで代価を払うことになる。",
+      "counter": {
+        "name": "ネットワークの中に置くしかない機能",
+        "note": "端点どうしが信頼し合えなくなると、ファイアウォールのように一方の端点に逆らって働く機能が出てくる。Blumenthal と Clark によれば、そうした中間の要素はアプリケーションが自分から組み込むとは期待できないので、ネットワークの「中」に置くしかない。「互いに信頼し合う利用者が透明なネットワークにつながる」という初期のインターネットの姿は、彼らの言葉では「永遠に失われた」（ACM TOIT, 2001年）"
+      },
+      "guideline": "完全性の確認、重複の排除、暗号化は、データを持つアプリケーションに置く。オブジェクト全体のハッシュを受け取り側で比べる。冪等キーは書き込みが着地する場所で確かめる。暗号化はプロキシではなく読み手のところで解く。TCP のチェックサムやキューの配達保証のような下の層の仕組みは、失敗を減らすものとして扱い、正しさの証明とは考えない。下の層に仕組みを足すのは、端から端までのやり直しが遅すぎる、または多すぎると測って分かったときと、ファイアウォールのように端点に逆らって働かせる必要があるときだけにする。",
+      "source": "J. H. Saltzer, D. P. Reed & D. D. Clark『End-to-End Arguments in System Design』(ACM Transactions on Computer Systems 2(4), 1984。初出は Second International Conference on Distributed Computing Systems, 1981)。原理、ファイル転送の例、MIT のゲートウェイの件、引用の出典。対抗原理は Marjory S. Blumenthal & David D. Clark『Rethinking the Design of the Internet: The End-to-End Arguments vs. the Brave New World』(ACM Transactions on Internet Technology 1(1), 2001) から。"
     }
   }
 ];
