@@ -786,3 +786,11 @@ figures:
     license: "CC BY 3.0"
     author: "Garrett A. Wollman"
     page: "https://commons.wikimedia.org/wiki/File:David_D_Clark_in_office_(cropped).jpg"
+  - slug: rule-of-least-power
+    kind: person
+    name: "Tim Berners-Lee"
+    image: "https://upload.wikimedia.org/wikipedia/commons/d/d1/Tim_Berners-Lee_at_the_2025_Web_Summit_%28Cropped%29.jpg"
+    license: "CC BY 4.0"
+    author: "Sam Barnes/Web Summit via Sportsfile"
+    page: "https://commons.wikimedia.org/wiki/File:Tim_Berners-Lee_at_the_2025_Web_Summit_(Cropped).jpg"
+    focus: { x: 0.44, y: 0.4, zoom: 1.3 }

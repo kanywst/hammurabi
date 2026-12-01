@@ -3,7 +3,7 @@
 **エンジニアリングの法則と、その歯止め。** どの条にも、現場での指針と一次資料の出典を付けている。
 
 [![stars](https://img.shields.io/github/stars/kanywst/hammurabi?style=for-the-badge&color=1d47b8&labelColor=17181a)](https://github.com/kanywst/hammurabi/stargazers)
-[![laws](https://img.shields.io/badge/%E6%B3%95%E5%89%87-117-1d47b8?style=for-the-badge&labelColor=17181a)](#法典)
+[![laws](https://img.shields.io/badge/%E6%B3%95%E5%89%87-118-1d47b8?style=for-the-badge&labelColor=17181a)](#法典)
 [![site](https://img.shields.io/badge/%E6%B3%95%E5%85%B8%E3%82%92%E8%AA%AD%E3%82%80-1d47b8?style=for-the-badge&labelColor=17181a)](https://kanywst.github.io/hammurabi/ja/)
 [![license](https://img.shields.io/badge/content-CC%20BY--SA%204.0-5c5f64?style=for-the-badge&labelColor=17181a)](../LICENSE)
 
@@ -57,9 +57,9 @@ Hammurabi は、**認知心理学**・**安全工学**・**システム設計**�
 - **信頼性と開発速度がぶつかる:** [エラーバジェット (Error Budget)](#エラーバジェット-error-budget) · [トイル (Toil)](#トイル-toil) · [逸脱の常態化 (Normalization of Deviance)](#逸脱の常態化-normalization-of-deviance) · [マーフィーの法則 (Murphy's Law)](#マーフィーの法則-murphys-law) · [作った者が運用する (You Build It, You Run It)](#作った者が運用する-you-build-it-you-run-it) · [アンドン（ラインを止める） (Andon (Stop the Line))](#アンドンラインを止める-andon-stop-the-line) · [カオスエンジニアリング (Chaos Engineering)](#カオスエンジニアリング-chaos-engineering) · [技術的負債 (Technical Debt)](#技術的負債-technical-debt)
 - **何かが遅い:** [アムダールの法則 (Amdahl's Law)](#アムダールの法則-amdahls-law) · [制約理論 (Theory of Constraints)](#制約理論-theory-of-constraints) · [早すぎる最適化 (Premature Optimization)](#早すぎる最適化-premature-optimization) · [スケールの裾野 (The Tail at Scale)](#スケールの裾野-the-tail-at-scale) · [リトルの法則 (Little's Law)](#リトルの法則-littles-law) · [キングマンの公式 (Kingman's Formula)](#キングマンの公式-kingmans-formula)
 - **古いコードを消す・作り直す:** [チェスタトンの柵 (Chesterton's Fence)](#チェスタトンの柵-chestertons-fence) · [セカンドシステム症候群 (Second-System Effect)](#セカンドシステム症候群-second-system-effect) · [ガルの法則 (Gall's Law)](#ガルの法則-galls-law) · [ハイラムの法則 (Hyrum's Law)](#ハイラムの法則-hyrums-law) · [イーグルソンの法則 (Eagleson's Law)](#イーグルソンの法則-eaglesons-law) · [ボーイスカウトの規則 (Boy Scout Rule)](#ボーイスカウトの規則-boy-scout-rule) · [ストラングラーフィグ (Strangler Fig)](#ストラングラーフィグ-strangler-fig) · [ビヨンセ・ルール (Beyoncé Rule)](#ビヨンセルール-beyoncé-rule) · [チャーンルール (Churn Rule)](#チャーンルール-churn-rule) · [技術的負債 (Technical Debt)](#技術的負債-technical-debt) · [レーマンのソフトウェア進化の法則 (Lehman's Laws of Software Evolution)](#レーマンのソフトウェア進化の法則-lehmans-laws-of-software-evolution) · [ワン・バージョン・ルール (One-Version Rule)](#ワンバージョンルール-one-version-rule) · [プログラミングは理論の構築である (Programming as Theory Building)](#プログラミングは理論の構築である-programming-as-theory-building)
-- **API やインタフェースを設計する:** [ハイラムの法則 (Hyrum's Law)](#ハイラムの法則-hyrums-law) · [ポステルの法則 (Postel's Law)](#ポステルの法則-postels-law) · [驚き最小の原則 (Principle of Least Astonishment)](#驚き最小の原則-principle-of-least-astonishment) · [リーキー・アブストラクション (Law of Leaky Abstractions)](#リーキーアブストラクション-law-of-leaky-abstractions) · [テスラーの複雑性保存則 (Tesler's Law)](#テスラーの複雑性保存則-teslers-law) · [ビヨンセ・ルール (Beyoncé Rule)](#ビヨンセルール-beyoncé-rule)
+- **API やインタフェースを設計する:** [ハイラムの法則 (Hyrum's Law)](#ハイラムの法則-hyrums-law) · [ポステルの法則 (Postel's Law)](#ポステルの法則-postels-law) · [驚き最小の原則 (Principle of Least Astonishment)](#驚き最小の原則-principle-of-least-astonishment) · [リーキー・アブストラクション (Law of Leaky Abstractions)](#リーキーアブストラクション-law-of-leaky-abstractions) · [テスラーの複雑性保存則 (Tesler's Law)](#テスラーの複雑性保存則-teslers-law) · [ビヨンセ・ルール (Beyoncé Rule)](#ビヨンセルール-beyoncé-rule) · [最小パワーの原則 (Rule of Least Power)](#最小パワーの原則-rule-of-least-power)
 - **新しいものを作り始める:** [ワーキング・バックワーズ (Working Backwards)](#ワーキングバックワーズ-working-backwards) · [YAGNI (YAGNI)](#yagni-yagni) · [ガルの法則 (Gall's Law)](#ガルの法則-galls-law) · [劣っている方が勝つ (Worse is Better)](#劣っている方が勝つ-worse-is-better) · [KISS の原則 (KISS Principle)](#kiss-の原則-kiss-principle) · [XY問題 (XY Problem)](#xy問題-xy-problem) · [プレモーテム (Pre-Mortem)](#プレモーテム-pre-mortem) · [厄介な問題 (Wicked Problems)](#厄介な問題-wicked-problems) · [大半のアイデアは失敗する (Most Ideas Fail)](#大半のアイデアは失敗する-most-ideas-fail)
-- **技術を選ぶ:** [リンディ効果 (Lindy Effect)](#リンディ効果-lindy-effect) · [カーゴ・カルト・エンジニアリング (Cargo Cult Engineering)](#カーゴカルトエンジニアリング-cargo-cult-engineering) · [アマラの法則 (Amara's Law)](#アマラの法則-amaras-law) · [生存者バイアス (Survivorship Bias)](#生存者バイアス-survivorship-bias) · [退屈な技術を選べ (Choose Boring Technology)](#退屈な技術を選べ-choose-boring-technology)
+- **技術を選ぶ:** [リンディ効果 (Lindy Effect)](#リンディ効果-lindy-effect) · [カーゴ・カルト・エンジニアリング (Cargo Cult Engineering)](#カーゴカルトエンジニアリング-cargo-cult-engineering) · [アマラの法則 (Amara's Law)](#アマラの法則-amaras-law) · [生存者バイアス (Survivorship Bias)](#生存者バイアス-survivorship-bias) · [退屈な技術を選べ (Choose Boring Technology)](#退屈な技術を選べ-choose-boring-technology) · [最小パワーの原則 (Rule of Least Power)](#最小パワーの原則-rule-of-least-power)
 - **分散システムを組む:** [分散コンピューティングの誤謬 (Fallacies of Distributed Computing)](#分散コンピューティングの誤謬-fallacies-of-distributed-computing) · [CAP定理 (CAP Theorem)](#cap定理-cap-theorem) · [二人の将軍問題 (Two Generals Problem)](#二人の将軍問題-two-generals-problem) · [スケールの裾野 (The Tail at Scale)](#スケールの裾野-the-tail-at-scale) · [静的安定性 (Static Stability)](#静的安定性-static-stability) · [フォールバックを避ける (Avoid Fallback)](#フォールバックを避ける-avoid-fallback) · [一定の作業量 (Constant Work)](#一定の作業量-constant-work) · [カオスエンジニアリング (Chaos Engineering)](#カオスエンジニアリング-chaos-engineering) · [エンドツーエンド原理 (End-to-End Arguments)](#エンドツーエンド原理-end-to-end-arguments)
 - **権限と秘密を設計する:** [最小権限の原則 (Principle of Least Privilege)](#最小権限の原則-principle-of-least-privilege) · [ケルクホフスの原理 (Kerckhoffs's Principle)](#ケルクホフスの原理-kerckhoffss-principle) · [致命的な三点セット (The Lethal Trifecta)](#致命的な三点セット-the-lethal-trifecta)
 - **AI の出力をさばききれない:** [ブランドリーニの法則 (Brandolini's Law)](#ブランドリーニの法則-brandolinis-law) · [自動化バイアス (Automation Bias)](#自動化バイアス-automation-bias) · [小さな変更 (Small Changes)](#小さな変更-small-changes) · [テストオラクル問題 (Test Oracle Problem)](#テストオラクル問題-test-oracle-problem) · [プログラミングは理論の構築である (Programming as Theory Building)](#プログラミングは理論の構築である-programming-as-theory-building) · [致命的な三点セット (The Lethal Trifecta)](#致命的な三点セット-the-lethal-trifecta) · [自動化の皮肉 (Ironies of Automation)](#自動化の皮肉-ironies-of-automation)
@@ -198,6 +198,7 @@ Hammurabi は、**認知心理学**・**安全工学**・**システム設計**�
 | `115` | [トワイマンの法則 (Twyman's Law)](#トワイマンの法則-twymans-law) | 認知 | それほど大きな本物の効果がめったにない場で指標が驚くほど大きく動いたら、本当の効果より、計測か分析のバグであることのほうが多い。 |
 | `116` | [心理的安全性 (Psychological Safety)](#心理的安全性-psychological-safety) | 組織 | チームが学べるのは、メンバーが間違いを認め、助けを求め、異を唱えるときだ。人がそうしやすくなるのは、そうしても安全だと信じているときだ。 |
 | `117` | [エンドツーエンド原理 (End-to-End Arguments)](#エンドツーエンド原理-end-to-end-arguments) | 分散システム | 端点でしか完全に正しく作れない機能は、どのみち端点で作ることになる。下の層に作り込んでも、ほとんどはコストが増えるだけだ。 |
+| `118` | [最小パワーの原則 (Rule of Least Power)](#最小パワーの原則-rule-of-least-power) | 保守性 | データ、設定、ルールを書く言語が強力になるほど、ほかのものがそれを分析し、変換し、再利用することは難しくなる。 |
 
 ### タイプ 1／タイプ 2 の意思決定 (Type 1 vs Type 2 Decisions)
 
@@ -838,7 +839,7 @@ L = λW は3つの量を縛り合う。ひとつを動かせば必ず別のも�
 - **判断の指針:** プロセス、サービスアカウント、トークンはすべて既定で拒否にし、その仕事に必要だと確かめられた最小限のスコープだけを加える。仕事の内容が変わったら、そのたびに権限を監査し直す。
 - **実例:** 2019年の Capital One の情報流出では、ファイアウォールの設定ミスにより、外部の人物が一つのサーバ上でコマンドを実行し、Web アプリケーションファイアウォールが使うロールの認証情報を手に入れた。司法省の訴状によれば、このロールはCapital One のクラウドストレージにある700を超えるフォルダやバケットを一覧でき、権限のあるものからデータをコピーできた。 [記録 ↗](https://www.justice.gov/media/1019711/dl?inline)
 - **出典:** Jerome Saltzer & Michael Schroeder『The Protection of Information in Computer Systems』(Proceedings of the IEEE, 1975)。 — [原典 ↗](https://web.mit.edu/Saltzer/www/publications/protection/)
-- **関連:** [ケルクホフスの原理 (Kerckhoffs's Principle)](#ケルクホフスの原理-kerckhoffss-principle) · [致命的な三点セット (The Lethal Trifecta)](#致命的な三点セット-the-lethal-trifecta)
+- **関連:** [ケルクホフスの原理 (Kerckhoffs's Principle)](#ケルクホフスの原理-kerckhoffss-principle) · [致命的な三点セット (The Lethal Trifecta)](#致命的な三点セット-the-lethal-trifecta) · [最小パワーの原則 (Rule of Least Power)](#最小パワーの原則-rule-of-least-power)
 
 ### ケルクホフスの原理 (Kerckhoffs's Principle)
 
@@ -977,7 +978,7 @@ L = λW は3つの量を縛り合う。ひとつを動かせば必ず別のも�
 - **対立概念:** **アシュビーの必要多様性の法則** — 制御すべき問題より単純な系は、その問題に対処できない。その下限を下回る単純さは、複雑さを減らしたのではなく、よそへ移しただけだ。
 - **判断の指針:** 設計は、レビューでの読みやすさではなく「午前3時に誰が直せるか」で評価する。オンコール担当が作者を呼ばないと直せないなら、それは単純なのではなく、一人が慣れているだけだ。
 - **出典:** Lockheed Skunk Works の Kelly Johnson に帰される (1960 年頃)。戦闘機の野戦整備性の要求として。 — [原典 ↗](https://en.wikipedia.org/wiki/KISS_principle)
-- **関連:** [カーニハンの法則 (Kernighan's Law)](#カーニハンの法則-kernighans-law) · [アシュビーの必要多様性の法則 (Ashby's Law of Requisite Variety)](#アシュビーの必要多様性の法則-ashbys-law-of-requisite-variety) · [退屈な技術を選べ (Choose Boring Technology)](#退屈な技術を選べ-choose-boring-technology)
+- **関連:** [カーニハンの法則 (Kernighan's Law)](#カーニハンの法則-kernighans-law) · [アシュビーの必要多様性の法則 (Ashby's Law of Requisite Variety)](#アシュビーの必要多様性の法則-ashbys-law-of-requisite-variety) · [退屈な技術を選べ (Choose Boring Technology)](#退屈な技術を選べ-choose-boring-technology) · [最小パワーの原則 (Rule of Least Power)](#最小パワーの原則-rule-of-least-power)
 
 ### DRY 原則 (DRY Principle)
 
@@ -1694,6 +1695,18 @@ L = λW は3つの量を縛り合う。ひとつを動かせば必ず別のも�
 - **判断の指針:** 完全性の確認、重複の排除、暗号化は、データを持つアプリケーションに置く。オブジェクト全体のハッシュを受け取り側で比べる。冪等キーは書き込みが着地する場所で確かめる。暗号化はプロキシではなく読み手のところで解く。TCP のチェックサムやキューの配達保証のような下の層の仕組みは、失敗を減らすものとして扱い、正しさの証明とは考えない。下の層に仕組みを足すのは、端から端までのやり直しが遅すぎる、または多すぎると測って分かったときと、ファイアウォールのように端点に逆らって働かせる必要があるときだけにする。
 - **出典:** J. H. Saltzer, D. P. Reed & D. D. Clark『End-to-End Arguments in System Design』(ACM Transactions on Computer Systems 2(4), 1984。初出は Second International Conference on Distributed Computing Systems, 1981)。原理、ファイル転送の例、MIT のゲートウェイの件、引用の出典。対抗原理は Marjory S. Blumenthal & David D. Clark『Rethinking the Design of the Internet: The End-to-End Arguments vs. the Brave New World』(ACM Transactions on Internet Technology 1(1), 2001) から。 — [原典 ↗](https://web.mit.edu/Saltzer/www/publications/endtoend/endtoend.pdf)
 - **関連:** [二人の将軍問題 (Two Generals Problem)](#二人の将軍問題-two-generals-problem) · [リーキー・アブストラクション (Law of Leaky Abstractions)](#リーキーアブストラクション-law-of-leaky-abstractions) · [分散コンピューティングの誤謬 (Fallacies of Distributed Computing)](#分散コンピューティングの誤謬-fallacies-of-distributed-computing)
+
+### 最小パワーの原則 (Rule of Least Power)
+
+`§ 118` · 保守性
+
+- **概念:** データ、設定、ルールを書く言語が強力になるほど、ほかのものがそれを分析し、変換し、再利用することは難しくなる。
+- **心得:** まずデータとして書き、足りなくなってからコードにする
+- **メカニズム:** W3C の TAG（技術アーキテクチャグループ）はこの文書で「強力な言語は情報の再利用を妨げる」と述べる。言語には幅がある。HTML やデータベースの中身のような純粋な記述から、アクセス制御リストや正規表現のような限られた論理を経て、Java や C のような命令型でチューリング完全な言語まで並ぶ。強さの代わりに失うものがある。「チューリング完全な言語のプログラムが何をするかは、ふつう実際に動かしてみないと分からない」。単純な宣言的な形で書かれた情報は、作者が想定しなかった道具でも見た目を変え、索引を作り、分析できる。文書は、RDF で公開された気象データと、同じデータを載せた Java アプレットを比べる。前者は利用者が表にし、平均をとり、グラフにできる。後者は、検索エンジンには気象のデータだということさえ分からない。強力でない言語はふつう安全にしやすく、残る問題も見つけやすい。
+- **対立概念:** **グリーンスパンの第十法則** — 仕事に対して弱すぎる言語は、避けたはずの強力な言語の劣化版になるまで拡張されていく。「十分に複雑な C や Fortran のプログラムには、場当たり的で、仕様が曖昧で、バグだらけで、遅い Common Lisp の半分の実装が含まれている」（Philip Greenspun）。問題が本当に計算を必要とするなら、たまたまできた言語より本物の言語のほうがよい。
+- **判断の指針:** 設定、ポリシー、公開するデータは、素の JSON やスキーマで検証する YAML のような宣言的な形式から始め、一段ずつ上げる。汎用言語の前に、CEL のような制限された式言語や正規表現を検討する。宣言的なファイルに慣習として条件分岐、ループ、テンプレートが増え始めたら、そこで止めて、制限された言語を意図して選ぶ。形式がなし崩しに言語になっていくのを放っておかない。本当にプログラムであるロジックはコードに書く。
+- **出典:** Tim Berners-Lee & Noah Mendelsohn 編『The Rule of Least Power』(W3C TAG Finding, 2006年2月23日)。原則、言語の幅、気象データの例、引用の出典。Berners-Lee『Axioms of Web Architecture』(1998) の Principle of Least Power をもとにしている。対抗原理は Philip Greenspun「Greenspun's Tenth Rule of Programming」(本人の research のページに載っている)。 — [原典 ↗](https://www.w3.org/2001/tag/doc/leastPower.html)
+- **関連:** [KISS の原則 (KISS Principle)](#kiss-の原則-kiss-principle) · [最小権限の原則 (Principle of Least Privilege)](#最小権限の原則-principle-of-least-privilege)
 
 <!-- CODEX:END -->
 

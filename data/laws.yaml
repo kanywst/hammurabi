@@ -157,6 +157,7 @@ situations:
       - leaky-abstractions
       - teslers-law
       - beyonce-rule
+      - rule-of-least-power
   - key: new-product
     en: Starting something new
     ja: 新しいものを作り始める
@@ -179,6 +180,7 @@ situations:
       - amaras-law
       - survivorship-bias
       - choose-boring-technology
+      - rule-of-least-power
   - key: distributed
     en: Building a distributed system
     ja: 分散システムを組む
@@ -2416,6 +2418,7 @@ laws:
     see_also:
       - kerckhoffs-principle
       - lethal-trifecta
+      - rule-of-least-power
     en:
       title: Principle of Least Privilege
       concept: "Every permission a component doesn't need widens the damage when something goes wrong."
@@ -2799,6 +2802,7 @@ laws:
       - kernighans-law
       - ashbys-law
       - choose-boring-technology
+      - rule-of-least-power
     en:
       title: KISS Principle
       concept: A system has to be simple enough for an ordinary person to fix under bad conditions.
@@ -5082,3 +5086,37 @@ laws:
         完全性の確認、重複の排除、暗号化は、データを持つアプリケーションに置く。オブジェクト全体のハッシュを受け取り側で比べる。冪等キーは書き込みが着地する場所で確かめる。暗号化はプロキシではなく読み手のところで解く。TCP のチェックサムやキューの配達保証のような下の層の仕組みは、失敗を減らすものとして扱い、正しさの証明とは考えない。下の層に仕組みを足すのは、端から端までのやり直しが遅すぎる、または多すぎると測って分かったときと、ファイアウォールのように端点に逆らって働かせる必要があるときだけにする。
       source: |-
         J. H. Saltzer, D. P. Reed & D. D. Clark『End-to-End Arguments in System Design』(ACM Transactions on Computer Systems 2(4), 1984。初出は Second International Conference on Distributed Computing Systems, 1981)。原理、ファイル転送の例、MIT のゲートウェイの件、引用の出典。対抗原理は Marjory S. Blumenthal & David D. Clark『Rethinking the Design of the Internet: The End-to-End Arguments vs. the Brave New World』(ACM Transactions on Internet Technology 1(1), 2001) から。
+  - slug: rule-of-least-power
+    tag: maintainability
+    source_url: https://www.w3.org/2001/tag/doc/leastPower.html
+    see_also:
+      - kiss-principle
+      - principle-of-least-privilege
+    en:
+      title: Rule of Least Power
+      concept: The more powerful the language that data, configuration or rules are written in, the less anything else can analyse, transform or reuse them.
+      stance: Write it as data first, and reach for code only when data runs out
+      mechanism: |-
+        The W3C TAG finding states it as "Powerful languages inhibit information reuse." Languages range from plain description such as HTML or the contents of a database, through limited logic such as access control lists and regular expressions, to imperative, Turing-complete languages such as Java or C. The price of that power is that "you typically cannot determine what a program in a Turing-complete language will do without actually running it." Information in a simple declarative form can be styled, indexed and analysed by tools its author never planned for. The finding contrasts weather data published in RDF, which a user can turn into a table, average or plot, with the same data inside a Java applet, which a search engine cannot even tell is about weather. Less powerful languages are also usually easier to secure, and the security problems they do have are easier to find.
+      counter:
+        name: Greenspun's Tenth Rule
+        note: |-
+          a language too weak for the job gets extended until it is a worse copy of the powerful one it avoided: "Any sufficiently complicated C or Fortran program contains an ad-hoc, informally-specified bug-ridden slow implementation of half of Common Lisp" (Philip Greenspun); when the problem really needs computation, a real language beats an accidental one
+      guideline: |-
+        For configuration, policy and published data, start with a declarative format such as plain JSON or a schema-checked YAML file, and move up one step at a time: a restricted expression language such as CEL or a regular expression before a general-purpose language. When a declarative file starts growing conditionals, loops or templating by convention, stop and choose a restricted language on purpose instead of letting the format turn into one. Logic that really is a program belongs in code.
+      source: |-
+        Tim Berners-Lee & Noah Mendelsohn (eds.), *The Rule of Least Power* (W3C TAG Finding, 23 February 2006) — the principle, the range of languages, the weather example and the quotes; adapted from the Principle of Least Power in Berners-Lee's *Axioms of Web Architecture* (1998). Philip Greenspun, "Greenspun's Tenth Rule of Programming" (quoted on his own research page) — the counter-force.
+    ja:
+      title: 最小パワーの原則
+      concept: データ、設定、ルールを書く言語が強力になるほど、ほかのものがそれを分析し、変換し、再利用することは難しくなる。
+      stance: まずデータとして書き、足りなくなってからコードにする
+      mechanism: |-
+        W3C の TAG（技術アーキテクチャグループ）はこの文書で「強力な言語は情報の再利用を妨げる」と述べる。言語には幅がある。HTML やデータベースの中身のような純粋な記述から、アクセス制御リストや正規表現のような限られた論理を経て、Java や C のような命令型でチューリング完全な言語まで並ぶ。強さの代わりに失うものがある。「チューリング完全な言語のプログラムが何をするかは、ふつう実際に動かしてみないと分からない」。単純な宣言的な形で書かれた情報は、作者が想定しなかった道具でも見た目を変え、索引を作り、分析できる。文書は、RDF で公開された気象データと、同じデータを載せた Java アプレットを比べる。前者は利用者が表にし、平均をとり、グラフにできる。後者は、検索エンジンには気象のデータだということさえ分からない。強力でない言語はふつう安全にしやすく、残る問題も見つけやすい。
+      counter:
+        name: グリーンスパンの第十法則
+        note: |-
+          仕事に対して弱すぎる言語は、避けたはずの強力な言語の劣化版になるまで拡張されていく。「十分に複雑な C や Fortran のプログラムには、場当たり的で、仕様が曖昧で、バグだらけで、遅い Common Lisp の半分の実装が含まれている」（Philip Greenspun）。問題が本当に計算を必要とするなら、たまたまできた言語より本物の言語のほうがよい
+      guideline: |-
+        設定、ポリシー、公開するデータは、素の JSON やスキーマで検証する YAML のような宣言的な形式から始め、一段ずつ上げる。汎用言語の前に、CEL のような制限された式言語や正規表現を検討する。宣言的なファイルに慣習として条件分岐、ループ、テンプレートが増え始めたら、そこで止めて、制限された言語を意図して選ぶ。形式がなし崩しに言語になっていくのを放っておかない。本当にプログラムであるロジックはコードに書く。
+      source: |-
+        Tim Berners-Lee & Noah Mendelsohn 編『The Rule of Least Power』(W3C TAG Finding, 2006年2月23日)。原則、言語の幅、気象データの例、引用の出典。Berners-Lee『Axioms of Web Architecture』(1998) の Principle of Least Power をもとにしている。対抗原理は Philip Greenspun「Greenspun's Tenth Rule of Programming」(本人の research のページに載っている)。
