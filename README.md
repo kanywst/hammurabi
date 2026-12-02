@@ -369,7 +369,7 @@ The architecture is downstream of the communication structure, not the org chart
 - **Counter:** **Parkinson's Law** — padding an estimate does not bank the slack; the work expands into it, so a generous estimate can be as late as a tight one.
 - **Guideline:** Estimate from what similar past work actually took, not from how this work looks today. Write down, at the start, which scope you will cut when the date is at risk, and re-estimate when a milestone lands rather than only at the end.
 - **In practice:** When NASA re-planned the James Webb Space Telescope in 2011, it set an October 2018 launch and built in 13 months of funded schedule reserve, later raised to 14. By early 2018 the GAO reported that the project had used all of that reserve on technical problems such as an anomaly in vibration testing, had moved launch to a window at least five months later, and was likely to slip further. [account ↗](https://www.gao.gov/assets/gao-18-273.pdf)
-- **Source:** Douglas Hofstadter, *Gödel, Escher, Bach: an Eternal Golden Braid* (Basic Books, 1979) — where the law is stated. — [source ↗](https://en.wikipedia.org/wiki/Hofstadter%27s_law)
+- **Source:** Douglas Hofstadter, *Gödel, Escher, Bach: an Eternal Golden Braid* (Basic Books, 1979) — where the law is stated. Stanley Gill, "Computers in Great Britain" (*Computers and Automation*, November 1954) — an earlier, related observation, Hartree's Law, as reported by Gill: in 1947 Douglas Hartree stated that "the difference between the date on which any given machine will be completed, and the date of making the observation, is a constant". — [source ↗](https://en.wikipedia.org/wiki/Hofstadter%27s_law)
 - **See also:** [Ninety-Ninety Rule](#ninety-ninety-rule) · [Parkinson's Law](#parkinsons-law) · [Fixed Time, Variable Scope](#fixed-time-variable-scope)
 
 ### Goodhart's Law
@@ -636,7 +636,7 @@ Every layer has holes, and the holes move. The incident is not the failure of on
 - **Counter:** **Performance Is Architecture** — some performance is set by early design (data layout, number of round trips, sync vs async) and cannot be profiled in later; for those decisions, think about speed before there is anything to measure.
 - **Guideline:** Write the obvious code first. Only optimize hot paths that a profiler proves are bottlenecks. Leave the other 97% of the code simple — that's where the next maintainer will live.
 - **In practice:** For years GTA Online took minutes to load. In 2021 a player who goes by t0st profiled it and found that almost all the time went to two plain pieces of code: a parser that called sscanf, and through it strlen, again and again over a 10 MB JSON file, and a duplicate check that compared each of 63,000 items against every item before it. Patching just those two spots cut his load time from about six minutes to 1 minute 50 seconds, and Rockstar shipped a fix in March 2021. [account ↗](https://nee.lv/2021/02/28/How-I-cut-GTA-Online-loading-times-by-70/)
-- **Source:** Donald E. Knuth, *Structured Programming with go to Statements* (Computing Surveys, 1974). — [source ↗](https://doi.org/10.1145/356635.356640)
+- **Source:** Donald E. Knuth, *Structured Programming with go to Statements* (Computing Surveys, 1974). Jon Bentley, "Bumper-Sticker Computer Science", *Programming Pearls* (CACM 28(9), September 1985) — Michael Jackson's two rules of program optimization, as quoted there: "Don't do it." and, for experts only, "Don't do it yet." A blunter rule than Knuth's, which allows optimizing once measurement shows the critical 3%. — [source ↗](https://doi.org/10.1145/356635.356640)
 - **See also:** [Amdahl's Law](#amdahls-law) · [Pareto Principle](#pareto-principle)
 
 ### Linus's Law
@@ -751,7 +751,7 @@ L = λW binds the three quantities, so you cannot move one without moving anothe
 - **Mechanism:** "The first 90% of the code accounts for the first 90% of the development time. The remaining 10% of the code accounts for the other 90% of the development time." The visible work hides a second, equally large body of integration, edge cases, and polish.
 - **Counter:** **Good Enough to Ship** — the last 10% is sometimes not worth doing; polish nobody uses and edge cases nobody hits can be cut, and the hard part is deciding which.
 - **Guideline:** When something looks "almost done," assume an entire second project remains: the last-10% of hardening, edge cases, and integration. Schedule it explicitly instead of treating it as a rounding error.
-- **Source:** Tom Cargill (Bell Labs); popularized by Jon Bentley, *Programming Pearls* (CACM, 1985). — [source ↗](https://en.wikipedia.org/wiki/Ninety%E2%80%93ninety_rule)
+- **Source:** Tom Cargill (Bell Labs); popularized by Jon Bentley, "Bumper-Sticker Computer Science", *Programming Pearls* (CACM 28(9), September 1985), where it is called the "Rule of Credibility". — [source ↗](https://en.wikipedia.org/wiki/Ninety%E2%80%93ninety_rule)
 - **See also:** [Hofstadter's Law](#hofstadters-law) · [Strangler Fig](#strangler-fig)
 
 ### Eagleson's Law
@@ -930,10 +930,10 @@ A leaf that is slow one request in a hundred is invisible on its own. Fan out to
 
 - **Concept:** In complex, tightly coupled systems, accidents are built into the structure.
 - **Keep in mind:** Loosen the coupling before you add more safeguards
-- **Mechanism:** In systems that are both interactively complex and tightly coupled, small independent failures interact in ways no designer anticipated and propagate faster than operators can intervene — so accidents become a property of the structure, not bad luck.
+- **Mechanism:** In systems that are both interactively complex and tightly coupled, small independent failures interact in ways no designer anticipated and propagate faster than operators can intervene — so accidents become a property of the structure, not bad luck. Redundancy can bring failure modes of its own. Scott Sagan notes that "each additional engine on an aircraft both increases the likelihood that the redundant engine will keep the plane in the air if all others fail in flight and increases the probability that a single engine will cause an accident", because "[i]n complex systems, independence in theory (or in design) is not necessarily independence in fact."
 - **Counter:** **High-Reliability Organizations** — organizations such as aircraft carriers and air-traffic control run tightly coupled, complex systems with very few accidents, through redundancy, deference to expertise and constant attention to small failures.
 - **Guideline:** Reduce coupling — add buffers, timeouts, bulkheads, and circuit breakers — and cut complexity before adding more safety interlocks, which themselves add interactions.
-- **Source:** Charles Perrow, *Normal Accidents: Living with High-Risk Technologies* (Basic Books, 1984). — [source ↗](https://en.wikipedia.org/wiki/Normal_Accidents)
+- **Source:** Charles Perrow, *Normal Accidents: Living with High-Risk Technologies* (Basic Books, 1984). Scott D. Sagan, "The Problem of Redundancy Problem: Why More Nuclear Security Forces May Produce Less Nuclear Security" (*Risk Analysis* 24(4), 2004) — redundancy as a source of common-mode errors. — [source ↗](https://en.wikipedia.org/wiki/Normal_Accidents)
 - **See also:** [Normalization of Deviance](#normalization-of-deviance) · [Swiss Cheese Model](#swiss-cheese-model) · [Ironies of Automation](#ironies-of-automation) · [Ashby's Law of Requisite Variety](#ashbys-law-of-requisite-variety) · [Five Whys](#five-whys)
 
 <picture>

@@ -369,7 +369,7 @@ Hammurabi は、**認知心理学**・**安全工学**・**システム設計**�
 - **対立概念:** **パーキンソンの法則** — 見積りに余裕を足しても、その余裕は貯金されない。仕事のほうが膨らんで埋めるので、余裕のある見積りもきつい見積りと同じくらい遅れる。
 - **判断の指針:** 見積りは、今どう見えるかではなく、似た過去の作業に実際にかかった時間から出す。期限が危うくなったときに削るスコープは最初に書いておく。終盤だけでなく、マイルストーンを終えるたびに見積り直す。
 - **実例:** 2011年に NASA がジェイムズ・ウェッブ宇宙望遠鏡の計画を立て直したとき、打ち上げを2018年10月とし、予算の裏づけのある13か月のスケジュール予備を組み込んだ。予備はのちに14か月に増えた。それでも2018年初めの GAO 報告によれば、振動試験での異常などの技術的問題で予備を使い切り、打ち上げは少なくとも5か月遅い時期にずれ込み、さらに遅れる見込みだった。 [記録 ↗](https://www.gao.gov/assets/gao-18-273.pdf)
-- **出典:** Douglas Hofstadter『ゲーデル、エッシャー、バッハ — あるいは不思議の環 (Gödel, Escher, Bach)』(Basic Books, 1979)。この法則が述べられた箇所の出典。 — [原典 ↗](https://en.wikipedia.org/wiki/Hofstadter%27s_law)
+- **出典:** Douglas Hofstadter『ゲーデル、エッシャー、バッハ — あるいは不思議の環 (Gödel, Escher, Bach)』(Basic Books, 1979)。この法則が述べられた箇所の出典。Stanley Gill「Computers in Great Britain」(*Computers and Automation*, 1954年11月) は、関連するより古い観察としてハートリーの法則を伝えている。Gill によれば、Douglas Hartree は1947年に「どの機械についても、完成するとされる日と、その観測をした日との差は一定である」と述べた。 — [原典 ↗](https://en.wikipedia.org/wiki/Hofstadter%27s_law)
 - **関連:** [90対90の法則 (Ninety-Ninety Rule)](#90対90の法則-ninety-ninety-rule) · [パーキンソンの法則 (Parkinson's Law)](#パーキンソンの法則-parkinsons-law) · [時間を固定し、スコープを変える (Fixed Time, Variable Scope)](#時間を固定しスコープを変える-fixed-time-variable-scope)
 
 ### グッドハートの法則 (Goodhart's Law)
@@ -636,7 +636,7 @@ Hammurabi は、**認知心理学**・**安全工学**・**システム設計**�
 - **対立概念:** **性能は設計で決まる** — 性能の一部は初期の設計（データ配置、往復回数、同期か非同期か）で決まり、後からプロファイルしても直せない。そうした判断では、測れるものができる前から速さを考える。
 - **判断の指針:** まず素直なコードを書く。最適化するのは、プロファイラでボトルネックだと確かめたホットパスだけにする。残り97%のクリティカルでないコードは単純なまま残す。次のメンテナーが日々触るのはそこだ。
 - **実例:** GTA Online は長年、読み込みに何分もかかっていた。2021年、t0st と名乗るプレイヤーがプロファイルを取ると、時間のほとんどは平凡な2か所のコードで使われていた。10MB の JSON を読むパーサーが sscanf を、その中で strlen を何度も呼んでいたことと、6万3,000件の項目を1件ずつそれまでの全項目と比べる重複チェックだ。この2か所を直すだけで読み込みは約6分から1分50秒に縮み、Rockstar も2021年3月に修正を出した。 [記録 ↗](https://nee.lv/2021/02/28/How-I-cut-GTA-Online-loading-times-by-70/)
-- **出典:** Donald E. Knuth『Structured Programming with go to Statements』(Computing Surveys, 1974)。 — [原典 ↗](https://doi.org/10.1145/356635.356640)
+- **出典:** Donald E. Knuth『Structured Programming with go to Statements』(Computing Surveys, 1974)。Jon Bentley『Programming Pearls』の回「Bumper-Sticker Computer Science」(CACM 28(9), 1985年9月) は、Michael Jackson の最適化の規則を引いている。第一の規則は「するな (Don't do it.)」、第二の規則は熟練者向けで「まだするな (Don't do it yet.)」。計測で決定的な 3% が分かれば最適化してよいとする Knuth より、ずっと率直な規則だ。 — [原典 ↗](https://doi.org/10.1145/356635.356640)
 - **関連:** [アムダールの法則 (Amdahl's Law)](#アムダールの法則-amdahls-law) · [パレートの法則 (Pareto Principle)](#パレートの法則-pareto-principle)
 
 ### リーナスの法則 (Linus's Law)
@@ -751,7 +751,7 @@ L = λW は3つの量を縛り合う。ひとつを動かせば必ず別のも�
 - **メカニズム:** 「最初の90%のコードが、開発時間の最初の90%を占める。残り10%のコードが、もう90%を占める。」目に見える作業の裏には、統合、エッジケース、仕上げという同じくらい大きな作業がもう一つ隠れている。
 - **対立概念:** **出せる程度で十分** — 最後の1割は、やる価値がないこともある。誰も使わない仕上げや誰も踏まないエッジケースは削れる。難しいのは、どれを削るかの判断だ。
 - **判断の指針:** 「ほぼ完成」に見えたら、プロジェクトがもう一つ丸ごと残っていると考える。残りの10%にあたる堅牢化、エッジケース、統合だ。誤差として片づけず、スケジュールにはっきり組み込む。
-- **出典:** Tom Cargill (Bell Labs)。Jon Bentley が『Programming Pearls』(CACM, 1985) で広めた。 — [原典 ↗](https://en.wikipedia.org/wiki/Ninety%E2%80%93ninety_rule)
+- **出典:** Tom Cargill (Bell Labs)。Jon Bentley が『Programming Pearls』の回「Bumper-Sticker Computer Science」(CACM 28(9), 1985年9月) で「Rule of Credibility（信憑性の法則）」の名で広めた。 — [原典 ↗](https://en.wikipedia.org/wiki/Ninety%E2%80%93ninety_rule)
 - **関連:** [ホフスタッターの法則 (Hofstadter's Law)](#ホフスタッターの法則-hofstadters-law) · [ストラングラーフィグ (Strangler Fig)](#ストラングラーフィグ-strangler-fig)
 
 ### イーグルソンの法則 (Eagleson's Law)
@@ -930,10 +930,10 @@ L = λW は3つの量を縛り合う。ひとつを動かせば必ず別のも�
 
 - **概念:** 複雑で密に結合したシステムでは、事故は構造そのものから生じる。
 - **心得:** 安全装置を足す前に、結合を緩める
-- **メカニズム:** 相互作用が複雑で、しかも密に結合した系では、独立した小さな故障が設計者の予想しない形で絡み合い、運用者が手を打つより速く広がる。そのため事故は運の悪さではなく、構造がもつ性質になる。
+- **メカニズム:** 相互作用が複雑で、しかも密に結合した系では、独立した小さな故障が設計者の予想しない形で絡み合い、運用者が手を打つより速く広がる。そのため事故は運の悪さではなく、構造がもつ性質になる。冗長化にも、それ自体が持ち込む故障の型がある。Scott Sagan によれば、航空機にエンジンを1基足すと、ほかが止まっても飛び続けられる見込みは上がるが、どれか1基が事故を起こす確率も上がる。「複雑なシステムでは、理論上（設計上）の独立は、必ずしも実際の独立ではない」からだ。
 - **対立概念:** **高信頼性組織（HRO）** — 空母や航空管制のような組織は、冗長性、専門性への敬意、小さな失敗への絶え間ない注意によって、密結合で複雑な系をごく少ない事故で動かしている。
 - **判断の指針:** 安全のための連動装置を足す前に、バッファ、タイムアウト、バルクヘッド、サーキットブレーカで結合を緩め、複雑さを減らす。連動装置そのものも相互作用を増やす。
-- **出典:** Charles Perrow『Normal Accidents: Living with High-Risk Technologies』(Basic Books, 1984)。 — [原典 ↗](https://en.wikipedia.org/wiki/Normal_Accidents)
+- **出典:** Charles Perrow『Normal Accidents: Living with High-Risk Technologies』(Basic Books, 1984)。冗長化が共通モード故障を生む点は Scott D. Sagan「The Problem of Redundancy Problem: Why More Nuclear Security Forces May Produce Less Nuclear Security」(*Risk Analysis* 24(4), 2004) から。 — [原典 ↗](https://en.wikipedia.org/wiki/Normal_Accidents)
 - **関連:** [逸脱の常態化 (Normalization of Deviance)](#逸脱の常態化-normalization-of-deviance) · [スイスチーズモデル (Swiss Cheese Model)](#スイスチーズモデル-swiss-cheese-model) · [自動化の皮肉 (Ironies of Automation)](#自動化の皮肉-ironies-of-automation) · [アシュビーの必要多様性の法則 (Ashby's Law of Requisite Variety)](#アシュビーの必要多様性の法則-ashbys-law-of-requisite-variety) · [なぜなぜ分析 (Five Whys)](#なぜなぜ分析-five-whys)
 
 <picture>

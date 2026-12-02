@@ -1517,7 +1517,7 @@ export const laws: Law[] = [
       },
       "guideline": "Estimate from what similar past work actually took, not from how this work looks today. Write down, at the start, which scope you will cut when the date is at risk, and re-estimate when a milestone lands rather than only at the end.",
       "example": "When NASA re-planned the James Webb Space Telescope in 2011, it set an October 2018 launch and built in 13 months of funded schedule reserve, later raised to 14. By early 2018 the GAO reported that the project had used all of that reserve on technical problems such as an anomaly in vibration testing, had moved launch to a window at least five months later, and was likely to slip further.",
-      "source": "Douglas Hofstadter, *Gödel, Escher, Bach: an Eternal Golden Braid* (Basic Books, 1979) — where the law is stated."
+      "source": "Douglas Hofstadter, *Gödel, Escher, Bach: an Eternal Golden Braid* (Basic Books, 1979) — where the law is stated. Stanley Gill, \"Computers in Great Britain\" (*Computers and Automation*, November 1954) — an earlier, related observation, Hartree's Law, as reported by Gill: in 1947 Douglas Hartree stated that \"the difference between the date on which any given machine will be completed, and the date of making the observation, is a constant\"."
     },
     "ja": {
       "title": "ホフスタッターの法則",
@@ -1530,7 +1530,7 @@ export const laws: Law[] = [
       },
       "guideline": "見積りは、今どう見えるかではなく、似た過去の作業に実際にかかった時間から出す。期限が危うくなったときに削るスコープは最初に書いておく。終盤だけでなく、マイルストーンを終えるたびに見積り直す。",
       "example": "2011年に NASA がジェイムズ・ウェッブ宇宙望遠鏡の計画を立て直したとき、打ち上げを2018年10月とし、予算の裏づけのある13か月のスケジュール予備を組み込んだ。予備はのちに14か月に増えた。それでも2018年初めの GAO 報告によれば、振動試験での異常などの技術的問題で予備を使い切り、打ち上げは少なくとも5か月遅い時期にずれ込み、さらに遅れる見込みだった。",
-      "source": "Douglas Hofstadter『ゲーデル、エッシャー、バッハ — あるいは不思議の環 (Gödel, Escher, Bach)』(Basic Books, 1979)。この法則が述べられた箇所の出典。"
+      "source": "Douglas Hofstadter『ゲーデル、エッシャー、バッハ — あるいは不思議の環 (Gödel, Escher, Bach)』(Basic Books, 1979)。この法則が述べられた箇所の出典。Stanley Gill「Computers in Great Britain」(*Computers and Automation*, 1954年11月) は、関連するより古い観察としてハートリーの法則を伝えている。Gill によれば、Douglas Hartree は1947年に「どの機械についても、完成するとされる日と、その観測をした日との差は一定である」と述べた。"
     }
   },
   {
@@ -2589,7 +2589,7 @@ export const laws: Law[] = [
       },
       "guideline": "Write the obvious code first. Only optimize hot paths that a profiler proves are bottlenecks. Leave the other 97% of the code simple — that's where the next maintainer will live.",
       "example": "For years GTA Online took minutes to load. In 2021 a player who goes by t0st profiled it and found that almost all the time went to two plain pieces of code: a parser that called sscanf, and through it strlen, again and again over a 10 MB JSON file, and a duplicate check that compared each of 63,000 items against every item before it. Patching just those two spots cut his load time from about six minutes to 1 minute 50 seconds, and Rockstar shipped a fix in March 2021.",
-      "source": "Donald E. Knuth, *Structured Programming with go to Statements* (Computing Surveys, 1974)."
+      "source": "Donald E. Knuth, *Structured Programming with go to Statements* (Computing Surveys, 1974). Jon Bentley, \"Bumper-Sticker Computer Science\", *Programming Pearls* (CACM 28(9), September 1985) — Michael Jackson's two rules of program optimization, as quoted there: \"Don't do it.\" and, for experts only, \"Don't do it yet.\" A blunter rule than Knuth's, which allows optimizing once measurement shows the critical 3%."
     },
     "ja": {
       "title": "早すぎる最適化",
@@ -2602,7 +2602,7 @@ export const laws: Law[] = [
       },
       "guideline": "まず素直なコードを書く。最適化するのは、プロファイラでボトルネックだと確かめたホットパスだけにする。残り97%のクリティカルでないコードは単純なまま残す。次のメンテナーが日々触るのはそこだ。",
       "example": "GTA Online は長年、読み込みに何分もかかっていた。2021年、t0st と名乗るプレイヤーがプロファイルを取ると、時間のほとんどは平凡な2か所のコードで使われていた。10MB の JSON を読むパーサーが sscanf を、その中で strlen を何度も呼んでいたことと、6万3,000件の項目を1件ずつそれまでの全項目と比べる重複チェックだ。この2か所を直すだけで読み込みは約6分から1分50秒に縮み、Rockstar も2021年3月に修正を出した。",
-      "source": "Donald E. Knuth『Structured Programming with go to Statements』(Computing Surveys, 1974)。"
+      "source": "Donald E. Knuth『Structured Programming with go to Statements』(Computing Surveys, 1974)。Jon Bentley『Programming Pearls』の回「Bumper-Sticker Computer Science」(CACM 28(9), 1985年9月) は、Michael Jackson の最適化の規則を引いている。第一の規則は「するな (Don't do it.)」、第二の規則は熟練者向けで「まだするな (Don't do it yet.)」。計測で決定的な 3% が分かれば最適化してよいとする Knuth より、ずっと率直な規則だ。"
     }
   },
   {
@@ -3001,7 +3001,7 @@ export const laws: Law[] = [
         "note": "the last 10% is sometimes not worth doing; polish nobody uses and edge cases nobody hits can be cut, and the hard part is deciding which"
       },
       "guideline": "When something looks \"almost done,\" assume an entire second project remains: the last-10% of hardening, edge cases, and integration. Schedule it explicitly instead of treating it as a rounding error.",
-      "source": "Tom Cargill (Bell Labs); popularized by Jon Bentley, *Programming Pearls* (CACM, 1985)."
+      "source": "Tom Cargill (Bell Labs); popularized by Jon Bentley, \"Bumper-Sticker Computer Science\", *Programming Pearls* (CACM 28(9), September 1985), where it is called the \"Rule of Credibility\"."
     },
     "ja": {
       "title": "90対90の法則",
@@ -3013,7 +3013,7 @@ export const laws: Law[] = [
         "note": "最後の1割は、やる価値がないこともある。誰も使わない仕上げや誰も踏まないエッジケースは削れる。難しいのは、どれを削るかの判断だ"
       },
       "guideline": "「ほぼ完成」に見えたら、プロジェクトがもう一つ丸ごと残っていると考える。残りの10%にあたる堅牢化、エッジケース、統合だ。誤差として片づけず、スケジュールにはっきり組み込む。",
-      "source": "Tom Cargill (Bell Labs)。Jon Bentley が『Programming Pearls』(CACM, 1985) で広めた。"
+      "source": "Tom Cargill (Bell Labs)。Jon Bentley が『Programming Pearls』の回「Bumper-Sticker Computer Science」(CACM 28(9), 1985年9月) で「Rule of Credibility（信憑性の法則）」の名で広めた。"
     }
   },
   {
@@ -3708,25 +3708,25 @@ export const laws: Law[] = [
       "title": "Normal Accident Theory",
       "concept": "In complex, tightly coupled systems, accidents are built into the structure.",
       "stance": "Loosen the coupling before you add more safeguards",
-      "mechanism": "In systems that are both interactively complex and tightly coupled, small independent failures interact in ways no designer anticipated and propagate faster than operators can intervene — so accidents become a property of the structure, not bad luck.",
+      "mechanism": "In systems that are both interactively complex and tightly coupled, small independent failures interact in ways no designer anticipated and propagate faster than operators can intervene — so accidents become a property of the structure, not bad luck. Redundancy can bring failure modes of its own. Scott Sagan notes that \"each additional engine on an aircraft both increases the likelihood that the redundant engine will keep the plane in the air if all others fail in flight and increases the probability that a single engine will cause an accident\", because \"[i]n complex systems, independence in theory (or in design) is not necessarily independence in fact.\"",
       "counter": {
         "name": "High-Reliability Organizations",
         "note": "organizations such as aircraft carriers and air-traffic control run tightly coupled, complex systems with very few accidents, through redundancy, deference to expertise and constant attention to small failures"
       },
       "guideline": "Reduce coupling — add buffers, timeouts, bulkheads, and circuit breakers — and cut complexity before adding more safety interlocks, which themselves add interactions.",
-      "source": "Charles Perrow, *Normal Accidents: Living with High-Risk Technologies* (Basic Books, 1984)."
+      "source": "Charles Perrow, *Normal Accidents: Living with High-Risk Technologies* (Basic Books, 1984). Scott D. Sagan, \"The Problem of Redundancy Problem: Why More Nuclear Security Forces May Produce Less Nuclear Security\" (*Risk Analysis* 24(4), 2004) — redundancy as a source of common-mode errors."
     },
     "ja": {
       "title": "通常事故理論",
       "concept": "複雑で密に結合したシステムでは、事故は構造そのものから生じる。",
       "stance": "安全装置を足す前に、結合を緩める",
-      "mechanism": "相互作用が複雑で、しかも密に結合した系では、独立した小さな故障が設計者の予想しない形で絡み合い、運用者が手を打つより速く広がる。そのため事故は運の悪さではなく、構造がもつ性質になる。",
+      "mechanism": "相互作用が複雑で、しかも密に結合した系では、独立した小さな故障が設計者の予想しない形で絡み合い、運用者が手を打つより速く広がる。そのため事故は運の悪さではなく、構造がもつ性質になる。冗長化にも、それ自体が持ち込む故障の型がある。Scott Sagan によれば、航空機にエンジンを1基足すと、ほかが止まっても飛び続けられる見込みは上がるが、どれか1基が事故を起こす確率も上がる。「複雑なシステムでは、理論上（設計上）の独立は、必ずしも実際の独立ではない」からだ。",
       "counter": {
         "name": "高信頼性組織（HRO）",
         "note": "空母や航空管制のような組織は、冗長性、専門性への敬意、小さな失敗への絶え間ない注意によって、密結合で複雑な系をごく少ない事故で動かしている"
       },
       "guideline": "安全のための連動装置を足す前に、バッファ、タイムアウト、バルクヘッド、サーキットブレーカで結合を緩め、複雑さを減らす。連動装置そのものも相互作用を増やす。",
-      "source": "Charles Perrow『Normal Accidents: Living with High-Risk Technologies』(Basic Books, 1984)。"
+      "source": "Charles Perrow『Normal Accidents: Living with High-Risk Technologies』(Basic Books, 1984)。冗長化が共通モード故障を生む点は Scott D. Sagan「The Problem of Redundancy Problem: Why More Nuclear Security Forces May Produce Less Nuclear Security」(*Risk Analysis* 24(4), 2004) から。"
     }
   },
   {
