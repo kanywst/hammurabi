@@ -61,6 +61,7 @@ situations:
       - parkinsons-law
       - brooks-law
       - fixed-time-variable-scope
+      - mum-effect
   - key: team-growing
     en: The team is growing
     ja: チームが大きくなってきた
@@ -72,6 +73,7 @@ situations:
       - bystander-effect
       - context-not-control
       - bus-factor
+      - eternal-september
   - key: metric-gamed
     en: A metric is being gamed
     ja: 指標が数字合わせになっている
@@ -108,6 +110,8 @@ situations:
       - genchi-genbutsu
       - automation-bias
       - psychological-safety
+      - heisenbug-hypothesis
+      - bad-fix-injection
   - key: reliability-vs-speed
     en: Reliability versus shipping speed
     ja: 信頼性と開発速度がぶつかる
@@ -120,6 +124,8 @@ situations:
       - andon
       - chaos-engineering
       - technical-debt
+      - dogfooding
+      - infant-mortality-of-change
   - key: too-slow
     en: Something is too slow
     ja: 何かが遅い
@@ -130,6 +136,8 @@ situations:
       - tail-at-scale
       - littles-law
       - kingmans-formula
+      - wheel-of-reincarnation
+      - synchronization-of-periodic-messages
   - key: legacy-code
     en: Deleting or rewriting old code
     ja: 古いコードを消す・作り直す
@@ -147,6 +155,8 @@ situations:
       - lehmans-laws
       - one-version-rule
       - programming-as-theory-building
+      - bad-fix-injection
+      - infant-mortality-of-change
   - key: designing-interface
     en: Designing an API or interface
     ja: API やインタフェースを設計する
@@ -158,6 +168,8 @@ situations:
       - teslers-law
       - beyonce-rule
       - rule-of-least-power
+      - zero-one-infinity-rule
+      - eliza-effect
   - key: new-product
     en: Starting something new
     ja: 新しいものを作り始める
@@ -171,6 +183,8 @@ situations:
       - pre-mortem
       - wicked-problems
       - most-ideas-fail
+      - no-silver-bullet
+      - dogfooding
   - key: choosing-tech
     en: Choosing a technology
     ja: 技術を選ぶ
@@ -181,6 +195,8 @@ situations:
       - survivorship-bias
       - choose-boring-technology
       - rule-of-least-power
+      - wheel-of-reincarnation
+      - no-silver-bullet
   - key: distributed
     en: Building a distributed system
     ja: 分散システムを組む
@@ -194,6 +210,8 @@ situations:
       - constant-work
       - chaos-engineering
       - end-to-end-arguments
+      - heisenbug-hypothesis
+      - synchronization-of-periodic-messages
   - key: access-control
     en: Designing permissions and secrets
     ja: 権限と秘密を設計する
@@ -212,6 +230,8 @@ situations:
       - programming-as-theory-building
       - lethal-trifecta
       - ironies-of-automation
+      - eliza-effect
+      - eternal-september
   - key: unclear-priorities
     en: Nobody agrees what to build next
     ja: 何を作るか決まらない
@@ -575,6 +595,7 @@ laws:
       - blameless-postmortem
       - error-budget
       - andon
+      - mum-effect
     en:
       title: Normalization of Deviance
       concept: A broken rule that causes no immediate harm quietly becomes the new normal.
@@ -616,6 +637,7 @@ laws:
     see_also:
       - eaglesons-law
       - yagni
+      - bad-fix-injection
     en:
       title: Chesterton's Fence
       concept: "Code or rules whose origin you don't know look like clutter, which makes them tempting to delete."
@@ -737,6 +759,7 @@ laws:
       - yagni
       - second-system-effect
       - strangler-fig
+      - no-silver-bullet
     en:
       title: Gall's Law
       concept: "Complex systems that work usually grew from simple systems that worked; designed ones rarely do."
@@ -1142,6 +1165,7 @@ laws:
     see_also:
       - type-1-vs-type-2-decisions
       - fixed-time-variable-scope
+      - mum-effect
     en:
       title: Sunk Cost Fallacy
       concept: Teams keep funding a failing project because of what they have already spent on it.
@@ -1213,6 +1237,7 @@ laws:
       - gustafsons-law
       - premature-optimization
       - theory-of-constraints
+      - no-silver-bullet
     en:
       title: Amdahl's Law
       concept: Speeding up one part of a system barely helps when the bottleneck is somewhere else.
@@ -1449,6 +1474,7 @@ laws:
       - millers-law
       - metcalfes-law
       - ringelmann-effect
+      - eternal-september
     en:
       title: Dunbar's Number
       concept: "People keep only about 150 stable relationships. Engineers extrapolate: past shared context, added headcount goes to coordination."
@@ -1680,6 +1706,7 @@ laws:
     see_also:
       - leaky-abstractions
       - ashbys-law
+      - no-silver-bullet
     en:
       title: Tesler's Law
       concept: "A system's inherent complexity can't be removed, only moved to someone else."
@@ -1757,6 +1784,8 @@ laws:
       - narratives-not-slides
       - braintrust
       - programming-as-theory-building
+      - dogfooding
+      - eternal-september
     en:
       title: Curse of Knowledge
       concept: "Once you know something, you can't easily imagine what it's like not to know it."
@@ -1797,6 +1826,7 @@ laws:
       - five-whys
       - automation-bias
       - lethal-trifecta
+      - heisenbug-hypothesis
     en:
       title: Swiss Cheese Model
       concept: Every safeguard has holes; accidents happen when the holes in several layers line up.
@@ -2301,6 +2331,7 @@ laws:
     see_also:
       - dunbars-number
       - hicks-law
+      - zero-one-infinity-rule
     en:
       title: Miller's Law
       concept: Working memory holds only a handful of chunks (Miller said about seven; later estimates are lower).
@@ -2536,6 +2567,7 @@ laws:
       - littles-law
       - error-budget
       - kingmans-formula
+      - synchronization-of-periodic-messages
     en:
       title: The Tail at Scale
       concept: When one request fans out to many servers, the slowest one sets the response time.
@@ -2725,6 +2757,7 @@ laws:
       - normalization-of-deviance
       - boy-scout-rule
       - code-health-standard
+      - eternal-september
     en:
       title: Broken Windows Theory
       concept: Visible disorder left unrepaired can signal that standards are optional, inviting more.
@@ -2987,6 +3020,7 @@ laws:
     see_also:
       - hyrums-law
       - curse-of-knowledge
+      - zero-one-infinity-rule
     en:
       title: Principle of Least Astonishment
       concept: Behavior that surprises users costs more than behavior that is slightly worse but expected.
@@ -3062,6 +3096,7 @@ laws:
       - wirths-law
       - gustafsons-law
       - the-bitter-lesson
+      - wheel-of-reincarnation
     en:
       title: Moore's Law
       concept: The number of transistors on a chip at lowest cost per part doubles about every two years.
@@ -3097,6 +3132,7 @@ laws:
     see_also:
       - survivorship-bias
       - lindy-effect
+      - no-silver-bullet
     en:
       title: Amara's Law
       concept: New technology is overrated in its first years and underrated over a decade.
@@ -3493,6 +3529,7 @@ laws:
       - conways-law
       - toil
       - mechanisms-not-good-intentions
+      - dogfooding
     en:
       title: You Build It, You Run It
       concept: |-
@@ -3530,6 +3567,7 @@ laws:
       - avoid-fallback
       - constant-work
       - fallacies-of-distributed-computing
+      - heisenbug-hypothesis
     en:
       title: Static Stability
       concept: |-
@@ -3574,6 +3612,7 @@ laws:
       - constant-work
       - ironies-of-automation
       - chaos-engineering
+      - heisenbug-hypothesis
     en:
       title: Avoid Fallback
       concept: |-
@@ -3615,6 +3654,8 @@ laws:
     see_also:
       - static-stability
       - avoid-fallback
+      - zero-one-infinity-rule
+      - synchronization-of-periodic-messages
     en:
       title: Constant Work
       concept: |-
@@ -3698,6 +3739,7 @@ laws:
       - five-whys
       - genchi-genbutsu
       - makers-schedule
+      - mum-effect
     en:
       title: Andon (Stop the Line)
       concept: |-
@@ -3783,6 +3825,8 @@ laws:
       - fallacies-of-distributed-computing
       - avoid-fallback
       - pesticide-paradox
+      - heisenbug-hypothesis
+      - infant-mortality-of-change
     en:
       title: Chaos Engineering
       concept: |-
@@ -4125,6 +4169,8 @@ laws:
       - technical-debt
       - boy-scout-rule
       - strangler-fig
+      - bad-fix-injection
+      - infant-mortality-of-change
     en:
       title: Lehman's Laws of Software Evolution
       concept: |-
@@ -4199,6 +4245,7 @@ laws:
       - beyonce-rule
       - chaos-engineering
       - test-oracle-problem
+      - dogfooding
     en:
       title: Pesticide Paradox
       concept: |-
@@ -4313,6 +4360,8 @@ laws:
       - goodharts-law
       - most-ideas-fail
       - mcnamara-fallacy
+      - dogfooding
+      - mum-effect
     en:
       title: Genchi Genbutsu (Go and See)
       concept: |-
@@ -4426,6 +4475,7 @@ laws:
       - linus-law
       - kernighans-law
       - automation-bias
+      - eternal-september
     en:
       title: Brandolini's Law
       concept: |-
@@ -4470,6 +4520,7 @@ laws:
       - test-oracle-problem
       - small-changes
       - lethal-trifecta
+      - eliza-effect
     en:
       title: Automation Bias
       concept: |-
@@ -4512,6 +4563,8 @@ laws:
       - linus-law
       - littles-law
       - automation-bias
+      - bad-fix-injection
+      - infant-mortality-of-change
     en:
       title: Small Changes
       concept: |-
@@ -4549,6 +4602,7 @@ laws:
       - curse-of-knowledge
       - eaglesons-law
       - narratives-not-slides
+      - bad-fix-injection
     en:
       title: Programming as Theory Building
       concept: |-
@@ -4586,6 +4640,8 @@ laws:
       - beyonce-rule
       - automation-bias
       - type-1-vs-type-2-decisions
+      - infant-mortality-of-change
+      - eliza-effect
     en:
       title: Test Oracle Problem
       concept: |-
@@ -4782,6 +4838,7 @@ laws:
       - xy-problem
       - working-backwards
       - most-ideas-fail
+      - no-silver-bullet
     en:
       title: Wicked Problems
       concept: |-
@@ -4860,6 +4917,7 @@ laws:
       - tail-at-scale
       - parkinsons-law
       - makers-schedule
+      - synchronization-of-periodic-messages
     en:
       title: Kingman's Formula
       concept: As a server's utilization approaches 100%, the time work spends waiting for it climbs steeply, and variability in arrivals and service multiplies the climb.
@@ -5019,6 +5077,7 @@ laws:
       - braintrust
       - pre-mortem
       - hanlons-razor
+      - mum-effect
     en:
       title: Psychological Safety
       concept: A team learns when its members admit mistakes, ask for help and disagree, and they do that far more readily when they believe it is safe to.
@@ -5058,6 +5117,7 @@ laws:
       - two-generals-problem
       - leaky-abstractions
       - fallacies-of-distributed-computing
+      - wheel-of-reincarnation
     en:
       title: End-to-End Arguments
       concept: A function that only the endpoints can get fully right has to be built at the endpoints anyway, so building it into the layers below mostly adds cost.
@@ -5092,6 +5152,7 @@ laws:
     see_also:
       - kiss-principle
       - principle-of-least-privilege
+      - wheel-of-reincarnation
     en:
       title: Rule of Least Power
       concept: The more powerful the language that data, configuration or rules are written in, the less anything else can analyse, transform or reuse them.
@@ -5120,3 +5181,464 @@ laws:
         設定、ポリシー、公開するデータは、素の JSON やスキーマで検証する YAML のような宣言的な形式から始め、一段ずつ上げる。汎用言語の前に、CEL のような制限された式言語や正規表現を検討する。宣言的なファイルに、取り決めだけで条件分岐やループやテンプレートを持ち込み始めたら、そこで止めて、制限された言語か汎用言語かを意図して選ぶ。形式がなし崩しに言語になっていくのを放っておかない。本当にプログラムであるロジックはコードに書く。
       source: |-
         Tim Berners-Lee & Noah Mendelsohn 編『The Rule of Least Power』(W3C TAG Finding, 2006年2月23日)。原則、言語の幅、気象データの例、引用の出典。Berners-Lee『Axioms of Web Architecture』(1998) の Principle of Least Power をもとにしている。対抗原理は Brendan Burns, Brian Grant, David Oppenheimer, Eric Brewer & John Wilkes『Borg, Omega, and Kubernetes』(ACM Queue 14(1), 2016) から。
+  - slug: wheel-of-reincarnation
+    tag: systems
+    source_url: https://doi.org/10.1145/363347.363368
+    example_url: "https://www.usenix.org/legacy/events/hotos03/tech/full_papers/mogul/mogul.pdf"
+    see_also:
+      - end-to-end-arguments
+      - rule-of-least-power
+      - moores-law
+    en:
+      title: Wheel of Reincarnation
+      concept: |-
+        Hardware added to take one job off the main processor gains features one cheap step at a time until it is a general-purpose computer itself; then it either gets a helper of its own or is folded back into the main processor, and the cycle starts again.
+      stance: Count each cheap extra on an offload unit as a step toward a second computer
+      mechanism: |-
+        In mid-1967 Myer and Sutherland set out to specify a research display for an SDS-940 time-shared computer, and their paper walks through the cycle one step at a time. The simplest displays, such as the DEC Type 30 on the PDP-1, plot points from the computer's own registers, which ties the processor up generating the picture. "For just a little more money one can buy a data channel for the display," and the processor is free. Then a jump command lets the channel refresh the picture by itself; a subroutine feature draws repeated circuit symbols; a pushdown stack, conditional branches that react to light-pen hits and button pushes, and addressable load and store follow, and finally an interrupt system, since "considering what one has spent so far, that should not cost much to add." Each step solves a real problem, and almost every one is bought for "just a little more money." Then: "We have built up the display channel until it is itself a general purpose processor with a display." "In short, we have come exactly once around the wheel of reincarnation." The second turn starts the same way: much of the new processor's power is idle, tying it up to refresh a static picture seems wasteful, so one adds a channel to it. "The display processor starts simple and grows until it has become a full computer. Then it gives birth to a second processor which in turn begins to grow." The authors admit "It was not until we had traveled around the wheel several times that we realized what was happening." Following a view of Daniel Bobrow's, they left their display processor deliberately limited, with no addressable store command, and settled on a rule: "General computing power, whatever its purpose, should come from the central resources of the system. If these resources should prove inadequate, then it is the system, not the display, that needs more computing power." The Jargon File's entry adds the way back: someone "notices that it is inefficient to support two asymmetrical processors in the architecture and folds the function back into the main CPU, at which point the cycle begins again." The wheel kept turning after them: in 2014 the authors of GPUfs, a file system for code running on GPUs, wrote that their work "marks yet another turn of the “wheel of reincarnation”".
+      counter:
+        name: Domain-Specific Architectures
+        note: |-
+          Myer and Sutherland's way out assumes the central system can be given more power whenever it falls short, and that is no longer a safe bet; with the end of Dennard scaling and Moore's Law, Hennessy and Patterson judge it "highly unlikely, in our view, that processor architects and designers can sustain significant rates of performance improvements in general-purpose processors"; Google's TPU paper opens with "Many architects believe that major improvements in cost-energy-performance must now come from domain-specific hardware" and reports inference about 15 to 30 times faster than contemporary CPUs and GPUs (CACM, 2019; ISCA, 2017)
+      guideline: |-
+        Before adding a feature to an offload device, a sidecar or a gateway, ask whether it adds control flow of its own: branches, subroutines, scripting, a scheduler. If it does, decide on purpose instead of drifting: keep the unit narrow and fixed in function, or move the work back to the general-purpose pool and give that pool more capacity. When measurements show the general-purpose path cannot meet the target at an acceptable cost, build the dedicated unit, and keep it minimal.
+      example: |-
+        In 2003 Jeffrey Mogul of HP Labs examined why "Network interface implementors have repeatedly attempted to offload TCP processing from the host CPU" with little success. A transport protocol makes a NIC far more complex, complexity lengthens time to market, and because Moore's Law rapidly speeds up general-purpose CPUs, "complex special-purpose NIC chips can fall behind CPU performance"; Mike O'Dell, quoted in the paper, observed that the protocol for talking to the front-end processor "was just as complex (often more so, in fact) as the protocol being `offloaded'." Mogul argued that offload was justified for RDMA NICs, but warned that the temptation to route ordinary TCP connections through them "must be resisted, because it will lead to over-complex RNICs, interfaces, and host OS modifications."
+      source: |-
+        T. H. Myer & I. E. Sutherland, *On the Design of Display Processors* (Communications of the ACM 11(6), 1968) — the wheel, the step-by-step cycle, the quotes and the rule that let them escape. Mark Silberstein, Bryan Ford & Emmett Witchel, *GPUfs: The Case for Operating System Services on GPUs* (Communications of the ACM 57(12), 2014) — "yet another turn". *wheel of reincarnation*, The Jargon File — the fold back into the main CPU. The counter-force is from John L. Hennessy & David A. Patterson, *A New Golden Age for Computer Architecture* (Communications of the ACM 62(2), 2019), and Norman P. Jouppi et al., *In-Datacenter Performance Analysis of a Tensor Processing Unit* (ISCA, 2017). Jeffrey C. Mogul, *TCP offload is a dumb idea whose time has come* (HotOS IX, 2003) — the example; Mogul does not use the term. Applying the wheel to sidecars and gateways is this entry's reading.
+    ja:
+      title: 輪廻の輪
+      concept: 主プロセッサから仕事を一つ引き取るために足したハードウェアは、安い機能追加を一段ずつ重ね、やがてそれ自体が汎用の計算機になる。するとその計算機に補助装置が付くか、仕事が主プロセッサに戻されるかして、同じ循環がもう一周始まる。
+      stance: 補助装置への安い追加は、二台目の計算機への一歩と考える
+      mechanism: |-
+        1967年半ば、Myer と Sutherland はタイムシェアリングの計算機 SDS-940 につなぐ研究用ディスプレイの仕様を作り始めた。論文はその循環を一段ずつたどる。いちばん単純なディスプレイは、PDP-1 につないだ DEC Type 30 のように計算機本体のレジスタから点を打つだけで、そのあいだプロセッサは表示にかかりきりになる。「もう少しお金を出せば、ディスプレイ用のデータチャネルが買える」。これでプロセッサは手が空く。次に、チャネルが自分で画面を書き直せるようにジャンプ命令を足す。回路記号のように繰り返す部品を描くためにサブルーチンを足す。続いてプッシュダウンスタック、ライトペンやボタンに反応する条件分岐、番地を指定するロードとストアを足し、最後には割り込みの仕組みまで足す。割り込みについては「ここまでの出費を考えれば、大した額ではないはずだ」。どの段も実際の問題を解き、ほとんどの段が「もう少しお金を出せば」手に入る。そして「表示チャネルを作り込んでいった結果、それ自体がディスプレイ付きの汎用プロセッサになった」。「つまり、輪廻の輪をちょうど一周したのだ」。二周目も同じように始まる。新しいプロセッサの能力の大半は遊んでいて、静止した画面の書き直しに汎用プロセッサを縛るのはもったいない。だからそこにチャネルを足す。「ディスプレイプロセッサは単純に始まり、育って完全な計算機になる。すると二台目のプロセッサを産み、それがまた育ち始める」。著者らは「輪を何周も回ってから、ようやく何が起きているのかに気づいた」と認めている。彼らは Daniel Bobrow の考えに従い、自分たちのディスプレイプロセッサにはあえて番地指定のストア命令を持たせず、一つの原則を決めた。「汎用の計算能力は、目的が何であれ、システムの中央の資源から得るべきだ。その資源が足りないなら、計算能力を増やすべきなのはディスプレイではなくシステムのほうだ」。Jargon File の項目は戻り道も書いている。誰かが「構成の中に非対称なプロセッサを二つ抱えるのは非効率だと気づき、その機能を主 CPU に戻す。そこでまた循環が始まる」。輪はその後も回り続けている。2014年、GPU で動くコードのためのファイルシステム GPUfs の著者らは、自分たちの仕事を「輪廻の輪のまた一回転」だと書いた。
+      counter:
+        name: ドメイン特化アーキテクチャ
+        note: |-
+          Myer と Sutherland の抜け出し方は、中央のシステムが足りなければいつでもそちらに計算能力を足せる、という前提に立っている。その前提はもう当てにできない。Hennessy と Patterson は、Dennard スケーリングとムーアの法則が終わった以上、「汎用プロセッサで大きな性能向上を続けられるとは、私たちの見るところ、とても考えにくい」と書く。Google の TPU 論文は「コスト、電力、性能の大きな改善は、いまやドメイン特化のハードウェアから来るしかないと、多くのアーキテクトが考えている」という一文で始まり、推論で同時期の CPU や GPU のおよそ15〜30倍の速さを報告した（CACM, 2019年。ISCA, 2017年）
+      guideline: |-
+        オフロード用の装置、サイドカー、ゲートウェイに機能を足す前に、それが独自の制御の流れを持ち込まないかを確かめる。分岐、サブルーチン、スクリプト、スケジューラなどだ。持ち込むなら、なし崩しにせず意図して選ぶ。装置を狭い固定の機能にとどめるか、処理を汎用の側に戻してそちらの能力を増やすかだ。汎用の経路では許せるコストで目標に届かないと測って分かったら、専用の装置を作る。その場合も最小限にとどめる。
+      example: |-
+        2003年、HP Labs の Jeffrey Mogul は、ネットワークインタフェースの実装者が TCP の処理をホストの CPU から何度も引き取ろうとしては、ほとんど成功しなかった理由を検討した。トランスポートプロトコルを載せると NIC はずっと複雑になり、複雑さは市場に出るまでの時間を延ばす。そのあいだにムーアの法則が汎用 CPU を急速に速くするので、「複雑な専用 NIC チップは CPU の性能に追い越されうる」。論文が引く Mike O'Dell は、フロントエンドのプロセッサとやりとりするプロトコルが「引き取られるプロトコルと同じくらい複雑だった（実際にはもっと複雑なことも多かった）」と指摘している。Mogul は RDMA 用の NIC ならオフロードは正当化できると論じつつ、そこに普通の TCP 接続まで通したくなる誘惑には「抗わなければならない。NIC も、インタフェースも、ホスト OS への変更も複雑になりすぎるからだ」と釘を刺した。
+      source: |-
+        T. H. Myer & I. E. Sutherland『On the Design of Display Processors』(Communications of the ACM 11(6), 1968)。輪廻の輪、一段ずつの循環、引用、輪から抜け出すための原則の出典。Mark Silberstein, Bryan Ford & Emmett Witchel『GPUfs: The Case for Operating System Services on GPUs』(Communications of the ACM 57(12), 2014)。「また一回転」の出典。Jargon File の「wheel of reincarnation」。主 CPU に戻す段の出典。対抗原理は John L. Hennessy & David A. Patterson『A New Golden Age for Computer Architecture』(Communications of the ACM 62(2), 2019) と、Norman P. Jouppi ほか『In-Datacenter Performance Analysis of a Tensor Processing Unit』(ISCA, 2017) から。事例は Jeffrey C. Mogul『TCP offload is a dumb idea whose time has come』(HotOS IX, 2003) による。Mogul 自身はこの用語を使っていない。サイドカーやゲートウェイに当てはめるのは本項の読みだ。
+  - slug: zero-one-infinity-rule
+    tag: maintainability
+    source_url: https://web.eecs.utk.edu/~bmaclenn/Classes/365/principles.html
+    example_url: "https://learn.microsoft.com/en-us/windows/win32/fileio/maximum-file-path-limitation"
+    see_also:
+      - millers-law
+      - principle-of-least-astonishment
+      - constant-work
+    en:
+      title: Zero-One-Infinity Rule
+      concept: |-
+        A cap on how many of something a design allows, set at some number above one with no reason behind it, is a special case users have to memorise and that a real need will eventually hit.
+      stance: Once you allow more than one, allow any number unless something real limits it
+      mechanism: |-
+        Bruce MacLennan, writing to Marc Brooker about his post, says he formulated the principle in the early 1970s, when he was "working on programming language design and annoyed by all the arbitrary numbers that appeared in some of the languages of the day," and meant it "as a design principle for programming languages, and similar things, in order to keep them cognitively manageable." Brooker quotes him as "The only reasonable numbers are zero, one and infinity." The Jargon File gives the reasoning: there are often good reasons to allow one of something instead of none, but "if one decides to go further and allow N (for N > 1), then why not N+1? And if N+1, then why not N+2, and so on? Once above 1, there's no excuse not to allow any N; hence, infinity." Its examples are windows in a window system and letters in an OS's filenames, where the limit should be "address space and memory permitting." A cap like that cannot be worked out from anything, so users have to remember it and the code has to check it, and it stays put while needs grow. The target is arbitrary numbers, not numbers, as MacLennan told Brooker: "I certainly have no argument against estimates, limits, or numbers in general! As you said, the problem is with arbitrary numbers." MacLennan took the name from George Gamow's book *One Two Three... Infinity*. The rule is also credited, as folklore, to the Dutch computer pioneer Willem van der Poel; that attribution rests on a c2 wiki contributor's report that van der Poel confirmed it to him.
+      counter:
+        name: Put a Limit on Everything
+        note: |-
+          a limit nobody wrote down is still there, only untested; Marc Brooker warns that the rule's value "is lost when the word arbitrary is forgotten" and that the question to ask of each number is "where did this number come from?", not "why not infinity?"; SQLite "was originally designed with a policy of avoiding arbitrary limits," but "Because the upper bounds were not well defined, they were not tested, and bugs were often found when pushing SQLite to extremes," so since about 2008 it has defined limits and tests them; TigerBeetle's style guide asks engineers to "Put a limit on everything because, in reality, this is what we expect—everything has a limit" (brooker.co.za, 2015; SQLite, *Limits In SQLite*; TigerBeetle, *TIGER_STYLE.md*)
+      guideline: |-
+        For every count limit in a language, schema, config format or API, write down where the number came from. If nobody can say, make it zero, one or unbounded. If it comes from a real resource such as memory, latency or a downstream system's capacity, keep it, name it, document it, test what happens at and just past it, and alarm before production gets close. In safety-critical code, or where input is untrusted, choose an explicit, tested bound over "unbounded".
+      example: |-
+        In the Windows API, "the maximum length for a path is MAX_PATH, which is defined as 260 characters," and Microsoft's documentation warns that "you may hit this limitation if you are cloning a git repo that has long file names into a folder that itself has a long name." Many functions in their Unicode versions accept paths of about 32,767 characters with the `\\?\` prefix, but the prefix cannot be used with a relative path, so relative paths "are always limited to a total of MAX_PATH characters." Windows 10 version 1607 removed the limit "from many common Win32 file and directory functions," but not by default: a machine-wide registry value has to be set and each application has to declare in its manifest that it is long-path aware, because the setting "will only affect applications that have been modified to take advantage of the new feature."
+      source: |-
+        Bruce MacLennan, *Principles of Programming Language Design* (course page, University of Tennessee, 1998), adapted from his *Principles of Programming Languages: Design, Evaluation, and Implementation* (3rd ed., Oxford University Press, 1999; 1st ed. 1983) — the principle. Marc Brooker, *The Zero, One, Infinity Disease* (brooker.co.za, 2015) — the wording "The only reasonable numbers are zero, one and infinity." and MacLennan's own account of its origin (sent to Brooker), and the counter's question. *Zero-One-Infinity Rule*, The Jargon File — the N+1 reasoning and the examples. The attribution to Willem van der Poel is folklore, from the c2 wiki page *WillemLouisVanDerPoel*. The counter-force is from SQLite, *Limits In SQLite* (sqlite.org), and TigerBeetle, *TIGER_STYLE.md* (GitHub). Microsoft, *Maximum Path Length Limitation* (Microsoft Learn) — the example.
+    ja:
+      title: ゼロ・ワン・無限の法則
+      concept: 設計で許す数に、根拠のないまま一より大きな上限を設けると、それは利用者が覚えておくしかない例外になり、いずれ本当に必要な数がそこにぶつかる。
+      stance: 一つを超えて許すなら、本物の制約がない限りいくつでも許す
+      mechanism: |-
+        Bruce MacLennan が Marc Brooker の記事に寄せた連絡によれば、この原則を考えたのは1970年代初め、「プログラミング言語の設計をしていて、当時のいくつかの言語に出てくるあれこれの恣意的な数にうんざりしていた」ころだ。意図は「プログラミング言語や似たものを、頭で扱える大きさに保つための設計原則」だった。Brooker の引用では「妥当な数はゼロと一と無限だけだ」。理屈は Jargon File が説明している。何かを一つも許さないより一つ許すほうが理にかなう場面は多い。だが「さらに進んで N（N > 1）を許すと決めたなら、なぜ N+1 ではないのか。N+1 なら、なぜ N+2 ではないのか。一を超えたら、どんな N も許さない言い訳はない。だから無限だ」。例に挙がるのは、ウィンドウシステムのウィンドウの数や、OS のファイル名の文字数だ。上限は「アドレス空間とメモリが許す限り」であるべきだという。そうした上限は何からも導けないので、利用者は覚えておくしかなく、コードはそれを確かめなければならない。しかも必要な数が増えても、上限はそのまま残る。標的は恣意的な数で、数そのものではない。MacLennan 本人も Brooker にこう伝えている。「見積りにも、上限にも、数一般にも、まったく異論はない。おっしゃるとおり、問題は恣意的な数だ」。MacLennan は、名前を George Gamow の本『1, 2, 3…無限大』から取った。この法則はオランダの計算機の先駆者 Willem van der Poel のものだとも言い伝えられている。ただしその根拠は、van der Poel 本人に確かめたら認めたという、c2 wiki の投稿者の報告だけだ。
+      counter:
+        name: すべてに上限を設ける
+        note: |-
+          誰も書き出していない上限も存在はしていて、試されていないだけだ。Marc Brooker は、この法則の価値は「恣意的という言葉が忘れられると失われる」とし、数ごとに問うべきは「なぜ無限ではないのか」ではなく「この数はどこから来たのか」だと書く。SQLite は「もともと恣意的な上限を避ける方針で設計されていた」。だが「上限がはっきり決まっていなかったので試験されず、SQLite を極端な条件で使うとバグがよく見つかった」。そこで2008年ごろからは上限をはっきり定め、それを試験している。TigerBeetle のスタイルガイドは「すべてに上限を設けよ。現実には、すべてに上限があると考えているからだ」と求める（brooker.co.za, 2015年。SQLite『Limits In SQLite』、TigerBeetle『TIGER_STYLE.md』）
+      guideline: |-
+        言語、スキーマ、設定の形式、API にある数の上限ごとに、その数の出どころを書き出す。誰も言えないなら、ゼロか一か上限なしにする。メモリ、レイテンシ、下流のシステムの処理能力のような本物の資源から来ているなら、残して名前を付け、文書にし、上限ちょうどと少し超えたときの動きを試験し、本番の値が上限に近づく前にアラートを出す。安全が最優先のコードや、信頼できない入力を受けるところでは、「上限なし」より、はっきり決めて試験した上限を選ぶ。
+      example: |-
+        Windows API では「パスの最大長は MAX_PATH で、260文字と定義されている」。Microsoft のドキュメントは、「長いファイル名を含む git リポジトリを、それ自体の名前も長いフォルダにクローンすると、この制限にぶつかることがある」と注意している。多くの関数の Unicode 版は、`\\?\` という接頭辞を付ければ約32,767文字までのパスを受け付ける。ただし相対パスにはこの接頭辞を付けられないので、相対パスは「常に合計 MAX_PATH 文字に制限される」。Windows 10 バージョン 1607 は「よく使われる多くの Win32 のファイル・ディレクトリ関数」から MAX_PATH の制限を外したが、既定のままでは効かない。マシン全体のレジストリ値を設定し、アプリケーションごとにマニフェストで長いパスに対応していると宣言する必要がある。この設定は「新しい機能を使うように手を入れたアプリケーションにしか効かない」からだ。
+      source: |-
+        Bruce MacLennan『Principles of Programming Language Design』(テネシー大学の講義ページ, 1998)。著書『Principles of Programming Languages: Design, Evaluation, and Implementation』(第3版, Oxford University Press, 1999。初版は1983) をもとにしたもので、原則の出典。Marc Brooker『The Zero, One, Infinity Disease』(brooker.co.za, 2015)。"The only reasonable numbers are zero, one and infinity." という言い回しと、起源についての MacLennan 本人の説明（Brooker に寄せたもの）と、対抗原理の問いの出典。Jargon File の「Zero-One-Infinity Rule」。N+1 の理屈と例の出典。Willem van der Poel を考案者とするのは言い伝えで、c2 wiki の「WillemLouisVanDerPoel」のページによる。対抗原理は SQLite『Limits In SQLite』(sqlite.org) と TigerBeetle『TIGER_STYLE.md』(GitHub) から。事例は Microsoft『Maximum Path Length Limitation』(Microsoft Learn) による。
+  - slug: heisenbug-hypothesis
+    tag: distributed-systems
+    source_url: https://jimgray.azurewebsites.net/papers/TandemTR85.7_WhyDoComputersStop.pdf
+    example_url: "https://esamultimedia.esa.int/docs/esa-x-1819eng.pdf"
+    see_also:
+      - avoid-fallback
+      - static-stability
+      - chaos-engineering
+      - swiss-cheese-model
+      - synchronization-of-periodic-messages
+    en:
+      title: Heisenbug Hypothesis
+      concept: Software that has been tested and has run in production for a while fails, by Jim Gray's conjecture, mostly on rare conditions of timing, load or hardware, so a retry from a clean state often succeeds; the bugs that fail every time are the ones redundancy cannot hide.
+      stance: Let a retry absorb the transient failure, and fix whatever fails twice
+      mechanism: |-
+        Jim Gray analysed the failures reported to Tandem over seven months, from more than 2,000 fault-tolerant systems and over 1,300 system years, and found software behind about a quarter of the outages. He guessed that one bug per thousand lines survives design reviews, quality assurance and beta testing, so the system held several thousand bugs, yet they caused very few failures. His explanation: "I conjecture that there is a similar phenomenon in software -- most production software faults are soft. If the program state is reinitialized and the failed operation retried, the operation will usually not fail the second time." Structured design, testing and months or years of production remove most of the hard bugs, the ones that always fail on retry; what is left are rare cases tied to strange hardware conditions, limit conditions such as running out of storage or a counter overflowing, and race conditions. He was open that the evidence was thin. A poll "yields nothing quantitative"; his one experiment, on the spooler error logs of several dozen systems, found that "one out of 132 software faults was a Bohrbug, the remainders were Heisenbugs", and a study of IBM's MVS/XA found that its recovery routines kept the system running after 76% of the software faults they covered. The design he drew from it makes each process fail-fast, checking its inputs, intermediate results and outputs and stopping at the first error, and pairs it with a backup that takes over and retries, with transactions undoing whatever the failed attempt left half done. The same reasoning marks the limit. Lockstep pairs, which run one instruction stream on two processors, give "no tolerance of Heisenbugs": "Both streams will execute any programming bug in lockstep and will fail in exactly the same way." Gray did not present the idea as new: he calls it "well known to systems programmers". AWS restates it for cloud systems: "most failures in production are transient and when the operation is retried, it is unlikely to fail again," and software should not aim to tolerate Bohrbugs, since "no level of redundancy will ever achieve a correct outcome."
+      counter:
+        name: Make Every Failure Reproducible
+        note: |-
+          a retry that succeeds also hides the bug it ran into; FoundationDB runs its real code in a deterministic simulation with injected faults, where "determinism guarantees that every bug found this way can be reproduced, diagnosed, and fixed", and its authors found that restarts had been quietly healing latent bugs in one component until it became a long-running process and the bugs surfaced in tests (SIGMOD, 2021)
+      guideline: |-
+        For cheap operations, retry at one layer only, with capped exponential backoff and jitter, and from a clean state: a fresh process, an aborted transaction, an idempotent request. When the failure is a timeout or an overload, a retry adds load to whatever is already struggling: give retries a budget, so they cannot keep a dependency down after the cause has passed. Log and count every failure a retry absorbed, and treat a rising count as a bug to find, not as noise. A failure that repeats on a clean retry or on the backup, with no overload behind it, is a Bohrbug: send it to be fixed, and do not count identical replicas running the same code as protection against it. Where a hidden bug can quietly corrupt data, as in a database, spend the effort on making failures reproducible rather than on retrying past them. Where a component cannot be restarted in time, as in flight control, do not let an unexpected error stop it; have it keep sending its best estimate.
+      example: |-
+        On 4 June 1996 the first Ariane 5 broke up about 40 seconds after its flight sequence began. Its two inertial reference systems ran identical hardware and software, one active and one on hot standby; the backup stopped first, and "Approx. 0.05 seconds later the active inertial reference system, identical to the back-up system in hardware and software, failed for the same reason": an unprotected conversion from a 64-bit floating-point value to a 16-bit signed integer that overflowed. The inquiry board traced the design to "the bias towards the mitigation of random failure": the specification stopped the processor on any exception, the handling meant for "a random hardware failure which can quite rationally be handled by a backup system." The board also faulted the stop itself: "It was the decision to cease the processor operation which finally proved fatal. Restart is not feasible since attitude is too difficult to re-calculate after a processor shutdown."
+      source: |-
+        Jim Gray, *Why Do Computers Stop and What Can Be Done About It?* (Tandem Technical Report 85.7, 1985) — the Tandem failure statistics, the conjecture that "most production software faults are soft", the spooler log with one Bohrbug in 132 software faults, fail-fast modules, process pairs and the limit of lockstep pairs. Amazon Web Services, *Availability and Beyond: Understanding and Improving the Resilience of Distributed Systems on AWS* (AWS whitepaper, 2021) — "most failures in production are transient" and "no level of redundancy will ever achieve a correct outcome" for Bohrbugs. Marc Brooker, *Timeouts, retries, and backoff with jitter* (Amazon Builders' Library, 2019) — retries that multiply across layers, and retrying "at a single point in the stack". The counter-force is from Jingyu Zhou et al., *FoundationDB: A Distributed Unbundled Transactional Key Value Store* (SIGMOD, 2021). The example is from *Ariane 5 Flight 501 Failure: Report by the Inquiry Board* (ESA, 1996).
+    ja:
+      title: ハイゼンバグ仮説
+      concept: テストを経て本番でしばらく動いたソフトウェアが落ちるのは、Jim Gray の推測では、ほとんどがタイミングや負荷、ハードウェアのまれな状態のせいだ。だから状態をきれいにしてやり直せば、通ることが多い。毎回同じように落ちるバグは、冗長化しても隠せない。
+      stance: 一時的な失敗は再試行に任せ、二度失敗したら直す
+      mechanism: |-
+        Jim Gray は、Tandem に7か月間で報告された障害を分析した。対象は2,000台を超えるフォールトトレラントなシステム、延べ1,300システム年を超える稼働で、停止のおよそ4分の1はソフトウェアが原因だった。設計レビュー、品質保証、ベータテストを経ても千行に一つはバグが残ると彼は見積もった。つまりシステムには数千のバグがあったはずなのに、障害はごくわずかしか起きていなかった。彼の説明はこうだ。「ソフトウェアにも同じような現象があると推測する。本番のソフトウェアの障害のほとんどはソフトなものだ。プログラムの状態を初期化して、失敗した操作をやり直せば、二度目はたいてい失敗しない」。構造化設計、テスト、何か月から何年もの本番稼働を経ると、やり直しても必ず落ちるハードなバグはほとんど取り除かれる。残るのは、ハードウェアの奇妙な状態、記憶域の枯渇やカウンタのあふれのような限界条件、競合状態にからむまれなケースだ。根拠が薄いことを彼は隠していない。聞き取りでは「定量的なことは何もわからない」。唯一の実験として数十台のシステムのスプーラのエラーログを調べると、「ソフトウェア障害132件のうちボーアバグは1件で、残りはハイゼンバグだった」。IBM の MVS/XA についての調査では、回復ルーチンが、対象としたソフトウェア障害の76%でシステムを動かし続けていた。ここから彼が組み立てた設計では、各プロセスをフェイルファストにする。入力、途中の結果、出力を確かめ、誤りを見つけたらすぐ止まる。そこに待機側のプロセスを組み合わせ、引き継いでやり直させる。失敗した試みが中途半端に残したものは、トランザクションが取り消す。同じ理屈が限界も示す。一つの命令列を二つのプロセッサで同時に実行するロックステップ方式は「ハイゼンバグにまったく耐えられない」。「どちらの命令列もプログラムのバグを足並みそろえて実行し、まったく同じように失敗する」。Gray はこれを新しい考えとしては出しておらず、「システムプログラマにはよく知られている」と書いている。AWS はクラウドのシステム向けにこう言い直す。「本番の障害のほとんどは一時的で、操作をやり直せば再び失敗する見込みは低い」。そしてボーアバグに耐えるソフトウェアを目指すべきではないとし、その理由を「どれだけ冗長化しても正しい結果にはならない」からだと書く。
+      counter:
+        name: すべての失敗を再現できるようにする
+        note: |-
+          やり直しが成功すると、ぶつかったバグも隠れてしまう。FoundationDB は本物のコードを決定論的なシミュレーションの中で故障を注入しながら動かし、「決定性があるので、こうして見つけたバグはどれも再現でき、原因を突き止めて直せる」としている。著者らは、ある部品の潜在的なバグを再起動が人知れず治していたことに、その部品を長く動き続けるプロセスにして、テストでバグが表に出るまで気づかなかった（SIGMOD, 2021年）
+      guideline: |-
+        安い操作では、再試行する層は一つに絞り、上限つきの指数バックオフとジッタを入れ、きれいな状態からやり直す。新しいプロセス、中止したトランザクション、冪等なリクエストなどだ。失敗がタイムアウトや過負荷なら、再試行はすでに苦しんでいる側に負荷を足す。再試行には予算を設け、原因が去ったあとまで依存先を倒し続けないようにする。再試行で吸収した失敗はすべてログに残して数え、増えてきたら雑音ではなく探すべきバグとして扱う。過負荷のせいでもないのに、きれいな状態からの再試行でも待機系でも同じように落ちる失敗はボーアバグなので、修正に回す。同じコードを動かす同一のレプリカを、その対策に数えない。データベースのように隠れたバグがデータを黙って壊しうるところでは、再試行で乗り切るより、失敗を再現できるようにするほうに手間をかける。飛行制御のように時間内に再起動できない部品では、想定外のエラーで止まらせず、最善の推定値を出し続けさせる。
+      example: |-
+        1996年6月4日、初飛行の Ariane 5 は飛行シーケンス開始から約40秒後に空中分解した。2台の慣性基準装置はハードウェアもソフトウェアも同一で、1台が稼働し、もう1台がホットスタンバイで待機していた。先に待機側が止まり、「約0.05秒後、ハードウェアもソフトウェアも待機側と同一の稼働側の慣性基準装置が、同じ理由で故障した」。原因は、64ビット浮動小数点数を16ビット符号付き整数に変換する、保護されていない処理のあふれだった。調査委員会はこの設計の背景に「ランダムな故障の緩和に偏った姿勢」を見た。仕様は例外が起きたらプロセッサを止めると定めており、その扱いは「待機系で処理するのが十分合理的な、ランダムなハードウェア故障」を想定したものだった。委員会は停止そのものも問題にした。「最終的に致命的だったのは、プロセッサの動作を止めるという決定だった。プロセッサを止めたあとでは姿勢を計算し直すのが難しすぎるので、再起動はできない」。
+      source: |-
+        Jim Gray『Why Do Computers Stop and What Can Be Done About It?』(Tandem Technical Report 85.7, 1985)。Tandem の障害統計、"most production software faults are soft" という推測、ソフトウェア障害132件中ボーアバグ1件というスプーラのログ、フェイルファストなモジュール、プロセスペア、ロックステップ方式の限界の出典。Amazon Web Services『Availability and Beyond: Understanding and Improving the Resilience of Distributed Systems on AWS』(AWS ホワイトペーパー, 2021)。"most failures in production are transient" と、ボーアバグについての "no level of redundancy will ever achieve a correct outcome" の出典。Marc Brooker『Timeouts, retries, and backoff with jitter』(Amazon Builders' Library, 2019)。層ごとの再試行が掛け算で増えることと、再試行は "at a single point in the stack" に絞るという助言の出典。対抗原理は Jingyu Zhou ほか『FoundationDB: A Distributed Unbundled Transactional Key Value Store』(SIGMOD, 2021) から。事例は『Ariane 5 Flight 501 Failure: Report by the Inquiry Board』(ESA, 1996) による。
+  - slug: synchronization-of-periodic-messages
+    tag: distributed-systems
+    source_url: https://ee.lbl.gov/papers/sync_94.pdf
+    example_url: "https://www.datadoghq.com/blog/2023-03-08-multiregion-infrastructure-connectivity-issue/"
+    see_also:
+      - constant-work
+      - kingmans-formula
+      - tail-at-scale
+      - heisenbug-hypothesis
+    en:
+      title: Synchronization of Periodic Messages
+      concept: Periodic work on separate machines (timers, polls, routing updates, retries, scheduled jobs) does not stay spread out on its own; weak coupling and shared triggers pull it into step, and the switch from smooth to spiky load is abrupt.
+      stance: Assume independent timers will line up unless something keeps them apart
+      mechanism: |-
+        Sally Floyd and Van Jacobson argued that "the architect's intuition that independent sources give rise to uncorrelated aggregate traffic is simply wrong". In 1988 they watched DECnet routers on an Ethernet at Lawrence Berkeley Laboratory, each sending a routing message every 120 seconds: "Within hours after bringing up the routers on the network after a failure, the routing messages from the various routers were completely synchronized." Their model shows how. A router resets its timer only after it has sent its own update and processed any that arrived meanwhile, so two routers whose timers fire close together finish together and reset together. The pair now has a longer period than a lone router, so it drifts into the others and absorbs them, and the larger the cluster, the faster it moves. Random variation in timing breaks clusters up as well as forming them, and which wins depends on a threshold: "the transition from unsynchronized to synchronized traffic is not one of gradual degradation but is instead a very abrupt 'phase transition': in general, the addition of a single router will convert a completely unsynchronized traffic stream into a completely synchronized one." A system that behaves at small scale therefore says little about the larger one. Routing is only one path. Processes also line up by following the same external clock, as DECnet traffic peaked on the hour and half-hour, or by waiting on the same busy or recovering server: in an early version of the Sprite operating system, clients' synchronized timeouts after a file server failure "resulted in a substantial delay in the recovery procedure." Patching each case does not help, because "changing a deterministic protocol to correct one instance of synchronization is likely to make another appear." The remedy is randomness, more than intuition suggests: drawing each interval uniformly from half to one and a half times the period is their simple way to avoid it. Marc Brooker reports the same at Amazon, where, when a client has many servers on the same schedule, they can "line up and trigger their requests at the same time", in the first few seconds of a minute or, for daily jobs, after midnight, and the practice there is to consider "adding some jitter to all timers, periodic jobs, and other delayed work."
+      counter:
+        name: Timer Coalescing
+        note: |-
+          when the cost is waking up rather than peak load, lining work up is the goal; Apple asks apps to give each timer a tolerance so the system can shift timers "so that multiple apps' timers can be executed at the same time", which "dramatically increases the amount of time that the processor spends idling" (Energy Efficiency Guide for Mac Apps)
+      guideline: |-
+        Put jitter on every periodic timer, poll, retry, cache expiry and reconnect: draw each interval from a range around the period rather than using a fixed value. Do not schedule fleet-wide work at round clock times or in an operating system's default window, and spread start times by host, deriving each host's offset from a stable value such as its ID so that a recurring spike can be traced. After a mass restart or an outage, expect clients to come back in step and stagger them. Jitter inside one shared window spreads load, not risk: give work that can break hosts, such as OS updates and restarts, a different window per region or cell. Where the shared resource gains from batching, as when waking the CPU of a battery-powered device, line timers up on purpose instead.
+      example: |-
+        On March 8, 2023, at 06:00 UTC, an automatic security update to systemd restarted systemd-networkd on Datadog's VMs, which deleted the routes the container network depended on and took tens of thousands of nodes offline within the hour. The update came through a legacy channel in the base OS image, whose time was set by default to a window between 06:00 and 07:00 UTC, so "it affected multiple regions at the exact same time, even though the regions have no direct network connection or coupling between them." Datadog called it "this very indirect coupling of behavior between regions", and at providers that replaced the failed nodes, tens of thousands of replacements at once "created a thundering herd" that tested regional rate limits.
+      source: |-
+        Sally Floyd & Van Jacobson, *The Synchronization of Periodic Routing Messages* (IEEE/ACM Transactions on Networking, April 1994; expanded from their SIGCOMM 1993 paper) — the DECnet observation, the Periodic Messages model, the abrupt phase transition, the external-clock and Sprite cases, and randomizing the timer over [0.5Tp, 1.5Tp]. Marc Brooker, *Timeouts, retries, and backoff with jitter* (Amazon Builders' Library, 2019) — clients lining up at the start of a minute or after midnight, and jitter on all timers and periodic jobs, chosen consistently per host. The counter-force is from Apple, *Energy Efficiency Guide for Mac Apps*, "Minimize Timer Usage" (Apple Developer Documentation Archive, last revised 2018).
+    ja:
+      title: 周期メッセージの同期
+      concept: 別々のマシンで動く周期的な仕事（タイマー、ポーリング、経路更新、再試行、定時ジョブ）は、放っておいてもばらけたままではいない。弱い結びつきと共通のきっかけが足並みをそろえさせ、なめらかな負荷が突然とがった負荷に変わる。
+      stance: 独立したタイマーも、離しておく仕掛けがなければそろうと考える
+      mechanism: |-
+        Sally Floyd と Van Jacobson は「独立した送信元からは相関のない合計トラフィックが生まれる、という設計者の直感は単に間違っている」と書いた。1988年、二人は Lawrence Berkeley Laboratory の Ethernet で、120秒ごとに経路メッセージを送る DECnet のルータを観察した。「障害のあとネットワーク上のルータを立ち上げてから数時間のうちに、各ルータの経路メッセージは完全に同期した」。二人のモデルが、その仕組みを示す。ルータは自分の更新を送り終え、その間に届いた更新を処理し終えてから、タイマーを掛け直す。だからタイマーがほぼ同時に切れた2台は、同時に処理を終え、同時にタイマーを掛け直す。こうしてできた組は単独のルータより周期が長いので、ほかのルータのタイミングのほうへずれていって次々に取り込み、組が大きいほどずれる速さも増す。タイミングのランダムなゆらぎは組を作りもし、壊しもする。どちらが勝つかはしきい値で決まる。「同期していないトラフィックから同期したトラフィックへの移り変わりは、徐々に悪くなるのではなく、非常に急な『相転移』だ。一般に、ルータを1台足すだけで、まったく同期していなかったトラフィックが完全に同期したものに変わる」。小さな規模でうまく動いていても、大きな規模のことはほとんどわからない。経路制御は道筋の一つにすぎない。同じ外部の時計に従っても足並みはそろう。DECnet のトラフィックは毎時0分と30分に山があった。忙しいサーバや回復中のサーバを一緒に待ってもそろう。Sprite オペレーティングシステムの初期の版では、ファイルサーバの障害のあとクライアントのタイムアウトがそろい、「回復の手順が大幅に遅れた」。一つずつ手当てしても解決しない。「決定論的なプロトコルを変えて同期の一例を直しても、別の例が現れやすい」からだ。対策はランダムさで、それも直感より多く要る。二人が示した簡単な方法は、毎回の間隔を周期の0.5倍から1.5倍までの一様分布から選ぶことだ。Marc Brooker も Amazon で同じことを報告している。クライアントが同じ予定で動くサーバを多数持つと、それらが「足並みをそろえて同時にリクエストを送る」ことがあり、それは毎分の最初の数秒や、日次ジョブなら深夜0時の直後に来る。Amazon では「すべてのタイマー、定期ジョブ、その他の遅延させる仕事に、いくらかジッタを足す」ことを検討する。
+      counter:
+        name: タイマーをまとめる
+        note: |-
+          負荷の山よりプロセッサを起こすこと自体が高くつくなら、仕事をそろえることが目的になる。Apple はアプリに、タイマーごとに許容幅を指定するよう求める。そうすればシステムがタイマーをずらして「複数のアプリのタイマーを同時に実行できる」ようになり、「プロセッサがアイドルでいる時間が劇的に増える」（Energy Efficiency Guide for Mac Apps）
+      guideline: |-
+        周期的なタイマー、ポーリング、再試行、キャッシュの期限切れ、再接続には、すべてジッタを入れる。間隔は固定値にせず、周期の前後の幅から選ぶ。フリート全体の仕事をきりのいい時刻や OS の既定の時間帯に置かない。開始時刻はホストごとにずらし、そのずれはホスト ID のような変わらない値から決めて、繰り返す山をたどれるようにする。一斉の再起動や障害のあとは、クライアントがそろって戻ってくると見込み、間隔をあけて戻す。同じ時間帯の中でのジッタは負荷を散らすが、危険は散らさない。OS の更新や再起動のようにホストを壊しうる仕事は、リージョンやセルごとに別の時間帯に置く。バッテリーで動く端末の CPU を起こす場合のように、まとめたほうが得をする資源なら、逆にタイマーを意図してそろえる。
+      example: |-
+        2023年3月8日 06:00 UTC、systemd のセキュリティ更新が Datadog の VM に自動で適用され、systemd-networkd が再起動した。これがコンテナネットワークの頼る経路を消し、1時間のうちに数万台のノードがオフラインになった。更新はベースの OS イメージに残っていた古い更新チャネルから来ており、その実行時刻は既定で 06:00 から 07:00 UTC の時間帯に設定されていた。そのため「リージョンどうしには直接のネットワーク接続も結びつきもないのに、複数のリージョンにまったく同時に影響した」。Datadog はこれを「リージョン間の、非常に間接的な振る舞いの結びつき」と呼んだ。故障したノードを入れ替えるクラウド事業者では、数万台の一斉の入れ替えが「サンダリングハードを生み」、リージョンごとのレート制限を試すことになった。
+      source: |-
+        Sally Floyd & Van Jacobson『The Synchronization of Periodic Routing Messages』(IEEE/ACM Transactions on Networking, 1994年4月。SIGCOMM 1993 の論文を拡張したもの)。DECnet の観察、Periodic Messages モデル、急な相転移、外部の時計と Sprite の例、タイマーを [0.5Tp, 1.5Tp] でランダムにするという対策の出典。Marc Brooker『Timeouts, retries, and backoff with jitter』(Amazon Builders' Library, 2019)。クライアントが毎分の最初や深夜0時の直後にそろうことと、すべてのタイマーと定期ジョブにホストごとに一貫したジッタを入れるという助言の出典。対抗原理は Apple『Energy Efficiency Guide for Mac Apps』の「Minimize Timer Usage」(Apple Developer Documentation Archive, 最終改訂2018年) から。
+  - slug: no-silver-bullet
+    tag: estimation
+    source_url: https://www.cs.unc.edu/techreports/86-020.pdf
+    example_url: "https://arxiv.org/abs/2410.12944"
+    see_also:
+      - amdahls-law
+      - amaras-law
+      - teslers-law
+      - wicked-problems
+      - galls-law
+    en:
+      title: No Silver Bullet
+      concept: |-
+        The hard part of software is working out the concepts it embodies, not writing them down, so no single tool or method that only eases the writing can give a tenfold gain on its own within a decade.
+      stance: Treat a promise of tenfold as a claim to measure, and bank on steady gains
+      mechanism: |-
+        Following Aristotle, Brooks divided the difficulties of software into essence, "the difficulties inherent in the nature of the software", and accidents, "those difficulties which today attend its production but which are not inherent." The essence is "a construct of interlocking concepts", and "I believe the hard part of building software to be the specification, design, and testing of this conceptual construct, not the labor of representing it and testing the fidelity of the representation." Four properties keep it hard: complexity (no two parts are alike, so complexity grows much faster than size), conformity to arbitrary interfaces "designed by different people, rather than by God", changeability under constant pressure from users, laws and new machines, and invisibility, since software has no ready geometric representation the way land has maps. The big past gains (high-level languages, time-sharing, unified environments such as Unix) each removed an accidental difficulty, and the hopes of 1986 (Ada, object-oriented programming, AI, expert systems, automatic and graphical programming, verification, better tools and workstations) attacked the accidents that were left. Arithmetic caps them: "Unless it is more than 9/10 of all effort, shrinking all the accidental activities to zero time will not give an order of magnitude improvement." Of AI he wrote, "The hard thing about building software is deciding what one wants to say, not saying it." Brooks was not a pessimist: many innovations, pursued with discipline, "should indeed yield an order-of-magnitude improvement. There is no royal road, but there is a road." He pointed it at the essence: buy instead of build, refine requirements with rapid prototypes, grow systems incrementally, and develop great designers.
+      counter:
+        name: Bet on the More Powerful Tool
+        note: |-
+          a tool far more powerful than the ones you know can look like mere novelty from where you stand ("What he sees are merely weird languages"); Paul Graham's bet was that writing Viaweb in Lisp would let them "get features done faster than our competitors, and also to do things in our software that they couldn't do", and he warns that "In a startup, if you bet on the wrong technology, your competitors will crush you" (Beating the Averages, 2001)
+      guideline: |-
+        When a language, framework, methodology or AI coding tool promises a step change, write down what share of the team's time it actually removes and cap the expected gain by that share: halving the time spent typing code that takes a fifth of the effort saves a tenth. Try it on real work and measure before reorganizing around it. Put the steady effort where Brooks put it: buy what already exists, show users working prototypes early, grow the system in small running increments, and develop the people who design well. When a far more expressive tool would let a small team building something new do what its competitors cannot, waiting for proof can cost more than a wrong bet; there, commit early.
+      example: |-
+        In the summer of 2024 Google ran a randomized controlled trial in which 96 of its full-time engineers did a complex, enterprise-grade C++ task, about half of them with three in-house AI coding features (code completion, smart paste and natural language to code). The AI group took 96 minutes on average against 114 without, a significant difference; controlling for other factors, the authors' best estimate was about 21% faster, but the confidence interval was wide enough that the controlled estimate lost its significance. They note that they were evaluating their own team's tools, and caution that the effect may not carry over to other tools or over time.
+      source: |-
+        Frederick P. Brooks, Jr., *No Silver Bullet: Essence and Accidents of Software Engineering* (Technical Report TR86-020, University of North Carolina at Chapel Hill, 1986; also in *Information Processing 86* and *IEEE Computer*, 1987) — the essence/accident split, the four essential properties, the 9/10 arithmetic and the quotes. The counter-force is from Paul Graham, *Beating the Averages* (paulgraham.com, April 2001). Elise Paradis et al., *How much does AI impact development speed? An enterprise-based randomized controlled trial* (arXiv, 2024) — the example.
+    ja:
+      title: 銀の弾丸はない
+      concept: ソフトウェアで難しいのは、作るものの概念を組み立てることで、それを書き表すことではない。だから書き表す手間を減らすだけの道具や手法は、どれか一つで十年のうちに生産性を十倍にすることはない。
+      stance: 十倍の約束は測るまで信じず、地道な改善を積む
+      mechanism: |-
+        Brooks はアリストテレスにならい、ソフトウェアの難しさを本質と偶有に分けた。本質は「ソフトウェアの性質そのものに備わる難しさ」、偶有は「いま作るときについて回るが、もともと備わってはいない難しさ」だ。本質は「互いにかみ合った概念の構築物」だ。Brooks は「ソフトウェアを作るうえで難しいのは、この概念の構築物を仕様にし、設計し、テストすることで、それを表現する労力や、表現が忠実かをテストすることではないと私は考える」と書く。難しさを保ち続ける性質は四つある。複雑性（同じ部品が二つとないので、複雑さは規模よりずっと速く増える）、同調性（「神ではなく、違う人たちが設計した」恣意的なインタフェースに合わせなければならない）、可変性（利用者、法律、新しい機械から絶えず変更を迫られる）、不可視性（土地に地図があるようには、ソフトウェアにはすぐ使える幾何学的な表現がない）だ。過去の大きな進歩である高水準言語、タイムシェアリング、Unix のような統合環境は、どれも偶有の難しさを取り除いた。1986年に期待されていた Ada、オブジェクト指向、AI、エキスパートシステム、自動プログラミングとグラフィカルプログラミング、プログラム検証、ツールやワークステーションも、残った偶有を攻めるものだった。その効果には算術で上限がかかる。「偶有的な作業が全労力の10分の9を超えていない限り、それをすべてゼロにしても一桁の改善にはならない」。AI については「ソフトウェアを作るうえで難しいのは、何を言いたいかを決めることで、それを言うことではない」と書いた。Brooks は悲観していたわけではない。多くの改良を規律をもって積み重ねれば「一桁の改善をきっと生むはずだ。王道はないが、道はある」。その道は本質に向けられている。作らずに買う、すばやい試作で要求を詰める、システムを少しずつ育てる、優れた設計者を育てる。
+      counter:
+        name: より強力な道具に賭ける
+        note: |-
+          自分の知る道具よりはるかに強力な道具は、手前から見るとただの変わった道具にしか見えない（「彼に見えているのは、ただの奇妙な言語だ」）。Paul Graham は、Viaweb を Lisp で書けば「競合より速く機能を作れ、競合にできないこともできる」と賭け、「スタートアップで間違った技術に賭ければ、競合に叩き潰される」と書いた（Beating the Averages, 2001年）
+      guideline: |-
+        言語、フレームワーク、手法、AI のコーディング支援が大きな飛躍を約束してきたら、それがチームの時間のうち実際にどれだけを減らすかを書き出し、期待する効果をその割合で頭打ちにする。手間の5分の1を占めるコードを打つ時間が半分になっても、減るのは全体の10分の1だ。組織をその道具に合わせて組み替える前に、実際の仕事で試して測る。腰を据えた努力は、Brooks が指した方向に注ぐ。あるものは買う、動く試作を早く利用者に見せる、動くシステムを小さく育てる、設計のうまい人を育てる。新しいものを作る小さなチームが、はるかに表現力の高い道具で競合にできないことをできるなら、証拠を待つ損が賭けを外す損を上回りうる。そのときは早く乗る。
+      example: |-
+        2024年夏、Google は自社のフルタイムのエンジニア96人に複雑な企業向けの C++ の課題を解かせ、ランダム化比較試験で効果を調べた。約半数は社内の AI コーディング機能三つ（コード補完、スマートペースト、自然言語からのコード生成）を使った。AI を使った組は平均96分、使わない組は114分で、この差は有意だった。ほかの要因を調整した著者らの最良の推定は約21%速いというものだが、信頼区間が広く、調整後の推定は有意性を失った。著者らは自分たちのチームの道具を評価したことを限界に挙げ、この効果がほかの道具や時期にもそのまま当てはまるとは限らないと断っている。
+      source: |-
+        Frederick P. Brooks, Jr.『No Silver Bullet: Essence and Accidents of Software Engineering』(Technical Report TR86-020, University of North Carolina at Chapel Hill, 1986。『Information Processing 86』と、1987年の『IEEE Computer』にも掲載)。本質と偶有の区別、四つの本質的な性質、10分の9の算術、引用の出典。対抗原理は Paul Graham『Beating the Averages』(paulgraham.com, 2001年4月) から。事例は Elise Paradis ほか『How much does AI impact development speed? An enterprise-based randomized controlled trial』(arXiv, 2024) による。
+  - slug: dogfooding
+    tag: operations
+    source_url: https://doi.org/10.1002/spe.4380190702
+    example_url: "https://www.mongodb.com/company/blog/engineering/mongodb-8-0-eating-our-own-dog-food"
+    see_also:
+      - you-build-it-you-run-it
+      - genchi-genbutsu
+      - curse-of-knowledge
+      - pesticide-paradox
+    en:
+      title: Dogfooding
+      concept: |-
+        People who build a product but do not use it every day never run into the defects and friction that daily use turns up, so their customers find them first.
+      stance: Let your own release hurt you before it hurts a customer
+      mechanism: |-
+        In 1978 Donald Knuth typeset Volume 2 of *The Art of Computer Programming* himself with the first version of TeX. "Between 13 May and 22 June I processed about 250 pages, and added 69 new entries to the log. Those 69 entries included 29 'bugs' and 40 'enhancements'"; he thought of improvements "at a regular rate of about one enhancement for every six pages typed." He could not have delegated that typing to anyone else: "I had to put myself in the rôle of a regular user; there is no substitute for such experience, when a new system is being designed." Real use runs paths and combinations that no test author thought to write down, and it puts each defect in front of someone who can fix it the same day. One person's use runs dry, though. Knuth found the final 200 pages "just drudgework, not really inspirational to me in any way as far as TEX was concerned", and once others had copies, "New users find new bugs": they "made different kinds of mistakes than I had anticipated". Microsoft calls the practice self-hosting: "employees working on Windows run the latest internal versions on their machines to ensure they are living with Windows", and the "aggressive" part refers to "the tenacious push to make sure local teams run their own builds and pursue any issues found." By Paul Maritz's account on a 2025 podcast, as GeekWire relays it, the phrase took hold at Microsoft in the 1980s: he was leading LAN Manager, a product with no customers, and emailed his team that if they didn't have users, they'd need to become their own: they were going to have to eat their own dog food.
+      counter:
+        name: You Are Not the User
+        note: |-
+          the people who build a product usually differ from the people it is for in background, mental models and goals, and everyone tends to assume others would choose as they do (the false-consensus effect, first defined by Ross, Greene and House in 1977); when the users are not like the team, Budiu's answer is to test "With real users (not your colleagues)", and GitLab's handbook warns that understanding customers through "our own usage and dogfooding" only "gets you so far and we can be wrong" (Raluca Budiu, NN/g, 2017; GitLab Handbook, Product Principles)
+      guideline: |-
+        Run tomorrow's build on the team's own machines, and put each release candidate on internal systems that matter before any customer gets it; pick internal workloads that differ from one another. Triage what internal users report on the same terms as customer reports, with a short path to the owning team. Do not count it as user research: where your users differ from you in skill, setup or goals, watch real users too, because insiders know the workarounds and run unusual configurations. When internal use stops turning things up, widen who uses it rather than using it harder.
+      example: |-
+        Before releasing MongoDB 8.0, MongoDB upgraded its own production clusters to the release candidates. When the cluster behind the background jobs of its CI system was upgraded, every node that won the election to be the next primary crashed: a malformed TTL index with two irregularities sent the release candidate down a path that ended in a segfault, and the fix went into the next release candidate. On the main cluster, monitoring showed roughly a 5x jump in index keys and documents scanned, traced to a bug in the new index-pruning feature, which was listed as a known issue for 8.0 and disabled in Atlas.
+      source: |-
+        Donald E. Knuth, *The Errors of TeX* (Software—Practice and Experience 19(7), 1989), sections "Early typesetting experience" (the Volume 2 log, "one enhancement for every six pages typed", "there is no substitute for such experience") and "Phases 2 and 3: Users" (the drudgework and "different kinds of mistakes"); "New users find new bugs" is from the paper's overview of its phases; Microsoft, "Windows 10 Quality approach for a complex ecosystem" (Windows Experience Blog, 13 November 2018) — the definition of "self-host". Knuth does not use the word dogfooding; this entry cites his log as a documented case of the practice. The origin of the word is told by Todd Bishop, "'Eat your own dog food': How Microsoft popularized one of the yuckiest terms in tech history" (GeekWire, 28 July 2025), from Maritz's account on TiE Seattle's *From Startup to Exit* podcast; the email itself is not public, and its usual date, 1988, comes from *Inside Out: Microsoft—In Our Own Words* (2000), which we have not seen. The counter-force is from Raluca Budiu, "You Are Not the User: The False-Consensus Effect" (Nielsen Norman Group, 2017), which cites Lee Ross, David Greene & Pamela House, "The 'False Consensus Effect': An Egocentric Bias in Social Perception and Attribution Processes" (Journal of Experimental Social Psychology 13, 1977), and GitLab, "Product Principles" (The GitLab Handbook) — "We are not our only customer". Jonathan Brill, "MongoDB 8.0: Eating Our Own Dog Food" (MongoDB engineering blog, March 2025) — the example.
+    ja:
+      title: ドッグフーディング
+      concept: 製品を作っていても毎日は使っていない人は、日々使えば出てくる欠陥や使いにくさにぶつからない。だから先に見つけるのは顧客になる。
+      stance: 自分のリリースで、顧客より先に痛い目を見る
+      mechanism: |-
+        1978年、Donald Knuth は最初の TeX を使い、『The Art of Computer Programming』第2巻を自分で組版した。「5月13日から6月22日までに約250ページを処理し、ログに69件を追加した。その69件のうち29件が『バグ』、40件が『改良』だった」。改良を思いつく割合は「6ページ打つごとにおよそ1件」で一定だった。その打ち込みは人に任せられなかったと彼は書く。「私は普通の利用者の役に自分を置かなければならなかった。新しいシステムを設計しているとき、そうした経験に代わるものはない」。実際に使えば、テストを書く人が思いつかなかった経路や組み合わせを通る。そして欠陥は、その日のうちに直せる人の目の前に出てくる。ただ、一人の使い方で見つかるものはやがて尽きる。Knuth は最後の200ページを「単調な作業にすぎず、TeX に関しては何のひらめきももたらさなかった」と書いた。ほかの人が使い始めると「新しい利用者は新しいバグを見つける」。彼らは「私が予想していたのとは違う種類の間違いをした」。Microsoft はこれを self-host と呼ぶ。「Windows を作る社員が最新の社内版を自分のマシンで動かし、Windows とともに暮らす」ことだ。「aggressive」な self-host は「各チームが自分たちのビルドを動かし、見つけた問題を追いかけるよう粘り強く押す」ことを指す。Paul Maritz が2025年にポッドキャストで語り、GeekWire が伝えたところでは、この言葉は1980年代の Microsoft で定着した。顧客のいない製品 LAN Manager を率いていた彼はチームにメールを送り、利用者がいないなら自分たちが利用者になるしかない、自分たちのドッグフードを食べるしかないと書いた。
+      counter:
+        name: あなたは利用者ではない
+        note: |-
+          製品を作る人は、使う人と経歴もメンタルモデルも目的も違うのがふつうだ。しかも人は、他人も自分と同じ選択をすると思い込みやすい（偽の合意効果。1977年に Ross、Greene、House が初めて定義した）。利用者がチームと似ていないなら、Budiu の答えは「同僚ではなく、本物の利用者で」テストすることだ。GitLab のハンドブックも、自分たちで使い、ドッグフーディングして顧客を理解するやり方は「ある程度までしか通用せず、私たちは間違うことがある」と戒めている（Raluca Budiu, NN/g, 2017年。GitLab Handbook「Product Principles」）
+      guideline: |-
+        明日のビルドはチーム自身のマシンで動かし、リリース候補は顧客に渡す前に、止まると困る社内のシステムに入れる。社内で使うワークロードは、互いに違うものを選ぶ。社内の利用者からの報告は、顧客からの報告と同じ基準でトリアージし、担当チームまでの経路を短くしておく。これをユーザーリサーチの代わりにはしない。利用者が技能、環境、目的の点で自分たちと違うなら、本物の利用者が使う様子も見る。社内の人は回避策を知っていて、ふつうでない設定で動かしているからだ。社内で使っても何も見つからなくなったら、使い込むのではなく、使う人の幅を広げる。
+      example: |-
+        MongoDB は 8.0 を出す前に、自社の本番クラスタをリリース候補に上げた。CI システムのバックグラウンドジョブを支えるクラスタを上げると、次のプライマリに選ばれたノードが次々にクラッシュした。不正な TTL インデックスが二つの不備を抱えていたせいで、リリース候補はセグメンテーション違反に行き着く経路に入っていた。修正は次のリリース候補に入った。メインのクラスタでは、走査されるインデックスキーとドキュメントがおよそ5倍に跳ね上がったことが監視に出た。原因は新機能のインデックス刈り込みのバグで、8.0 では既知の問題として挙げられ、Atlas では無効にされた。
+      source: |-
+        Donald E. Knuth『The Errors of TeX』(Software—Practice and Experience 19(7), 1989) の「Early typesetting experience」の節が第2巻を組んだときのログ、"one enhancement for every six pages typed"、"there is no substitute for such experience" の出典で、「Phases 2 and 3: Users」の節が単調な作業と "different kinds of mistakes" の出典。"New users find new bugs" は冒頭の段階の概観から。Microsoft「Windows 10 Quality approach for a complex ecosystem」(Windows Experience Blog, 2018年11月13日)。"self-host" の定義の出典。Knuth 自身は dogfooding という語を使っていない。本項は、彼のログをこの習慣の記録された例として引いている。言葉の由来は Todd Bishop「'Eat your own dog food': How Microsoft popularized one of the yuckiest terms in tech history」(GeekWire, 2025年7月28日) による。TiE Seattle のポッドキャスト『From Startup to Exit』での Maritz 本人の話を伝えたものだ。メールそのものは公開されていない。よく挙がる1988年という年は『Inside Out: Microsoft—In Our Own Words』(2000) によるもので、本項では確認できていない。対抗原理は Raluca Budiu「You Are Not the User: The False-Consensus Effect」(Nielsen Norman Group, 2017) から。同記事は Lee Ross, David Greene & Pamela House「The 'False Consensus Effect': An Egocentric Bias in Social Perception and Attribution Processes」(Journal of Experimental Social Psychology 13, 1977) を引いている。GitLab「Product Principles」(The GitLab Handbook) の「We are not our only customer」の項も対抗原理の出典。事例は Jonathan Brill「MongoDB 8.0: Eating Our Own Dog Food」(MongoDB のエンジニアリングブログ, 2025年3月) による。
+  - slug: bad-fix-injection
+    tag: maintainability
+    source_url: https://doi.org/10.1145/2025113.2025121
+    example_url: "https://logging.apache.org/security.html#CVE-2021-45046"
+    see_also:
+      - lehmans-laws
+      - programming-as-theory-building
+      - chestertons-fence
+      - small-changes
+      - infant-mortality-of-change
+    en:
+      title: Bad Fix Injection
+      concept: |-
+        A fix is made from where the failure shows, often by someone who does not know the code, so a sizeable share of fixes leave the bug partly in place or bring in a new one.
+      stance: Review a fix as a new change, not as the end of a bug
+      mechanism: |-
+        Brooks put it in *The Mythical Man-Month*: "The fundamental problem with program maintenance is that fixing a defect has a substantial (20-50 percent) chance of introducing another. So the whole process is two steps forward and one step back." He gave two reasons. A subtle defect shows itself as a local failure but "often has system-wide ramifications, usually nonobvious", so a minimum-effort fix "will repair the local and obvious", and unless the structure is pure or the documentation very fine, the far-reaching effects are overlooked; and the repairer "is usually not the man who wrote the code". Brooks gives no study for his range; later measurements, which count somewhat different things, come out within it or somewhat below it, but in the same order. In the 5ESS switching system, Purushothaman and Perry counted a later bug fix to the same lines as a sign that the earlier change was wrong; of the later changes to lines that an earlier fix had touched, about 40% were again fixes, which they summarized as "Nearly 40 percent of changes that were made to fix defects introduced one or more other defects in the software." Yin and colleagues examined 970 fixes to post-release bugs in Linux, FreeBSD, OpenSolaris and a commercial OS and found "at least 14.8%∼24.4%" incorrect, either bringing in a new problem or not fixing the original one completely; 43% of those caused crashes, hangs, data corruption or security problems. Fixes to concurrency bugs were the worst, 39% incorrect, as when a lock added to stop a data race introduced a deadlock. Those who made incorrect fixes knew the code less well: "27% of the incorrect fixes are made by developers who have never touched the source code files associated with the fix", while in most cases the developers who knew it best were still on the project.
+      counter:
+        name: Fix Bugs Before Writing New Code
+        note: |-
+          the longer a known bug waits, the more its fix costs and the less its fixer remembers, until it is someone else's code; Spolsky tells how Microsoft, after the first Word for Windows, adopted a "zero defects methodology" in which "the highest priority is to eliminate bugs before writing any new code", so a team that puts off fixes because fixes are risky can end up making costlier ones later, on code it no longer remembers (Spolsky, The Joel Test, 2000)
+      guideline: |-
+        Treat every fix as a change in its own right: write a test that reproduces the bug before fixing it, then look past the symptom for the other callers and paths the same cause reaches. Give the fix, or at least its review, to someone who has worked in that code; when nobody has, say so in the review and test harder. Give fixes to concurrency and locking the closest look. Late in a release, accept only fixes whose bug is worse than the risk of a new one, and when the same lines keep getting fixed, redesign that part instead of patching it again. Otherwise fix bugs while they are fresh, by whoever wrote the code; a deferred fix is made later with less knowledge.
+      example: |-
+        Apache's Log4j security page lists CVE-2021-44228, which let an attacker who controls log messages execute code loaded from LDAP servers, as fixed in 2.15.0. A second advisory, CVE-2021-45046 (CVSS 9.0, critical), says "the fix to address CVE-2021-44228 in Log4j 2.15.0 was incomplete in certain non-default configurations": with a Thread Context Lookup in the pattern layout, attackers who control the Thread Context Map could still plant a JNDI lookup, resulting in an information leak and remote code execution in some environments, and it took 2.16.0 to close. The same page records it again in a later advisory, CVE-2026-34477: the fix for CVE-2025-68161 covered TLS hostname verification only when enabled through a system property, not through the verifyHostName attribute.
+      source: |-
+        Fred Brooks, *The Mythical Man-Month* (Addison-Wesley, 1975), ch. 11, "Plan to Throw One Away", section "Two Steps Forward and One Step Back" — the 20–50 percent estimate, given without a cited study, and the two reasons. Zuoning Yin, Ding Yuan, Yuanyuan Zhou, Shankar Pasupathy & Lakshmi Bairavasundaram, *How Do Fixes Become Bugs?* (ESEC/FSE 2011) — the incorrect-fix rates, the concurrency figures and the 27%. Ranjith Purushothaman & Dewayne E. Perry, *Toward Understanding the Rhetoric of Small Source Code Changes* (IEEE Transactions on Software Engineering 31(6), 2005) — the 5ESS figure. "Bad fix" is Capers Jones's term for "secondary defects accidentally included in defect repairs" (*Software Defect Removal Efficiency*). The counter-force is from Joel Spolsky, *The Joel Test: 12 Steps to Better Code* (Joel on Software, 2000), step 5.
+    ja:
+      title: バグ修正が持ち込むバグ
+      concept: 修正は不具合が見えた場所から始まり、そのコードを知らない人が直すことも多い。だから修正のかなりの割合は、元のバグを残すか、新しいバグを持ち込む。
+      stance: 修正は、バグの終わりではなく新しい変更として見る
+      mechanism: |-
+        Brooks は『人月の神話』でこう書いた。「プログラム保守の根本的な問題は、欠陥を一つ直すと、別の欠陥を持ち込む可能性がかなり（20〜50パーセント）あることだ。だから全体は二歩進んで一歩下がる過程になる」。理由は二つあるという。微妙な欠陥も症状は局所的な失敗として現れるが、実際には「システム全体に、たいていは目立たない形で波及している」ことが多い。最小の手間で直そうとすれば「局所的で明らかな部分は直る」が、構造がよほど純粋か文書がよほど整っていない限り、遠くへの影響は見落とされる。そして直す人は「たいてい、そのコードを書いた本人ではない」。Brooks はこの数字の元になる研究を示していない。その後の測定は、数えているものが少しずつ違うが、この範囲の中かやや下に収まり、桁は同じだ。Purushothaman と Perry は電話交換機 5ESS で、同じ行への後のバグ修正を先の変更が誤っていた印として数えた。先の修正が触れた行への後の変更のうち約40%がまた修正で、彼らはこれを「欠陥を直すための変更の40パーセント近くが、ソフトウェアに別の欠陥を一つ以上持ち込んだ」とまとめた。Yin らは Linux、FreeBSD、OpenSolaris と商用 OS について、リリース後に見つかったバグへの修正970件を調べ、「少なくとも14.8%〜24.4%」が誤りだったとした。新しい問題を持ち込んだか、元の問題を直しきれなかったものだ。そのうち43%はクラッシュ、ハング、データ破損、セキュリティの問題を起こした。最も誤りやすかったのは並行処理のバグの修正で、39%が誤りだった。データ競合を止めるために足したロックがデッドロックを生んだ例もある。誤った修正をした人はそのコードをあまり知らず、「誤った修正の27%は、修正に関わるソースファイルに一度も触れたことのない開発者によるもの」だった。一方で、たいていの場合、そのコードを最もよく知る開発者はまだプロジェクトにいた。
+      counter:
+        name: 新しいコードより先にバグを直す
+        note: |-
+          知られたバグは待たせるほど直すのが高くつき、直す人の記憶も薄れ、やがて他人のコードになる。Spolsky によれば、最初の Word for Windows の後、Microsoft は「ゼロ欠陥方式」を採り、「最優先は、新しいコードを書く前にバグをなくすこと」とした。修正は危ないからと先送りするチームは、後でコードの記憶も薄れたまま、もっと高くつく修正をすることになりかねない（Spolsky, The Joel Test, 2000年）
+      guideline: |-
+        修正はそれ自体ひとつの変更として扱う。直す前にバグを再現するテストを書き、症状の先まで見て、同じ原因が届くほかの呼び出し元や経路を確かめる。修正か、少なくともそのレビューは、そのコードを触ったことのある人に回す。誰もいなければレビューでそう明記し、テストを厚くする。並行処理とロックの修正はいちばん念入りに見る。リリース間際は、新しいバグを持ち込む危険より重いバグの修正だけを受け入れる。同じ行が何度も直されるなら、また継ぎを当てずにその部分を設計し直す。それ以外は、バグは記憶が新しいうちに、書いた本人が直す。先送りした修正は、後でもっと少ない知識で書くことになる。
+      example: |-
+        Apache の Log4j のセキュリティページは、ログメッセージを操れる攻撃者に LDAP サーバから読み込んだコードを実行させてしまう CVE-2021-44228 を、2.15.0 で修正済みとしている。だが別の勧告 CVE-2021-45046（CVSS 9.0、Critical）は「Log4j 2.15.0 で CVE-2021-44228 に対処した修正は、標準でない一部の設定では不完全だった」と書く。パターンレイアウトでスレッドコンテキストのルックアップを使っていると、スレッドコンテキストマップを操れる攻撃者はなお JNDI のルックアップを仕込め、情報漏えいと、一部の環境ではリモートからのコード実行に至るおそれがあった。塞がったのは 2.16.0 だ。同じページは後の勧告 CVE-2026-34477 でも同じことを記録している。CVE-2025-68161 の修正は TLS のホスト名検証をシステムプロパティで有効にした場合しか扱っておらず、verifyHostName 属性で設定した場合が抜けていた。
+      source: |-
+        Fred Brooks『人月の神話 (The Mythical Man-Month)』(Addison-Wesley, 1975) 第11章「Plan to Throw One Away」の節「Two Steps Forward and One Step Back」。20〜50パーセントという見積り（研究の出典は示されていない）と二つの理由の出典。Zuoning Yin, Ding Yuan, Yuanyuan Zhou, Shankar Pasupathy & Lakshmi Bairavasundaram『How Do Fixes Become Bugs?』(ESEC/FSE 2011)。誤った修正の割合、並行処理の数字、27%の出典。Ranjith Purushothaman & Dewayne E. Perry『Toward Understanding the Rhetoric of Small Source Code Changes』(IEEE Transactions on Software Engineering 31(6), 2005)。5ESS の数字の出典。「bad fix」は Capers Jones の用語で、"secondary defects accidentally included in defect repairs" を指す（『Software Defect Removal Efficiency』）。対抗原理は Joel Spolsky『The Joel Test: 12 Steps to Better Code』(Joel on Software, 2000) の5番目の項目から。
+  - slug: mum-effect
+    tag: organization
+    source_url: https://doi.org/10.1080/07421222.2001.11045677
+    example_url: "https://www.nao.org.uk/wp-content/uploads/2013/09/10132-001-Universal-credit.pdf"
+    see_also:
+      - genchi-genbutsu
+      - psychological-safety
+      - normalization-of-deviance
+      - sunk-cost-fallacy
+      - andon
+    en:
+      title: Mum Effect
+      concept: |-
+        People who know a project is in trouble tend to leave it out of their status reports, so the bad news reaches the people who could change course late or not at all.
+      stance: Read every status report as rosier than what its writer knows
+      mechanism: |-
+        Smith, Keil and Depledge brought the "mum effect", "individuals being reluctant to transmit unpleasant messages", from social psychology to software projects. Their opening case is CONFIRM, a reservation system that Marriott, Hilton and Budget Rent-a-Car set out to build in a joint venture with AMRIS: in April 1992 the AMRIS chairperson wrote to the partners that the individuals responsible for managing it "have apparently deliberately concealed a number of important technical and performance problems", and in July 1992, "after spending 3.5 years and $125 million", it was cancelled. Software is especially prone because "its intangible nature makes it difficult to estimate the proportion of work that has been completed": someone who suspects trouble "may not be completely sure", and that doubt lowers the willingness to report. So the benefit of speaking up is uncertain, while the cost falls on the person who speaks. Someone who will be held accountable for the bad news tends to postpone it or downplay it "in the hope that the problem can be resolved before its seriousness is discovered", and in one of Keil and colleagues' studies people were less likely to report a problem when they were responsible for it or believed there was still time to correct it. Power adds to it: one survey of project managers found indications that "the higher the power distance between the reporter and the report recipient, the greater the level of misreporting", and project managers said they would be less truthful about a project that was the "brainchild of someone in senior management". Asked how often project managers bias their reports, 56 experienced software project managers put it at about 60% of the time, with optimistic bias more than twice as likely as pessimistic; the reason they cited most often for optimistic bias was reluctance to transmit bad news. Two common responses make it worse. "By consistently overreacting to yellow or red reports with micromanagement, the executive may create or reinforce an environment for optimistic bias", and in state government projects Keil and colleagues found several cases in which an audit team set off a cycle of distrust and the audited units misreported more: "When trust is low, adding aggressive auditing procedures may actually result in more misreporting, not less."
+      counter:
+        name: Attention Is the Scarce Resource
+        note: |-
+          a reporting chain exists to condense; Simon wrote that "a wealth of information creates a poverty of attention", that attention "is particularly scarce at the tops of organizations", and that the crucial question for a system that feeds a decision maker is "how much information it will allow us to withhold from the attention of other parts of the system", so pulling raw status from every level up to the top can bury the one warning that mattered (Herbert A. Simon, "Designing Organizations for an Information-Rich World", 1969 typescript, published 1971)
+      guideline: |-
+        Do not rely on a single line of reports from the project manager to the sponsor: get the status from more than one level and from someone outside that line, such as a project management office, and do this most for projects a powerful sponsor has championed. Tie status to things that can be checked (a working demo, tests passing in a real environment, a date met) rather than percent complete. Answer a yellow or red with help, not closer supervision, and credit whoever raised it early. Do not answer distrust by adding auditors alone. The extra views are samples for checking the summary, not a replacement for it; a small team whose decision maker works alongside the builders needs little of this.
+      example: |-
+        The UK National Audit Office's 2013 review of the Universal Credit programme found that the Department for Work and Pensions "did not have any adequate measures of progress", and that a supplier-led review in mid-2012 had reported "a culture of 'good news' reporting that limited open discussion of risks and stifled challenge." After a Major Projects Authority review in February 2013 raised serious concerns, the Major Projects Review Group recommended that the programme "be paused immediately", and in May 2013 the Department identified the need to write off £34 million of its new IT assets. The NAO concluded that the problems raised wider concerns about the Department's ability to deal with weak programme management, over-optimistic timescales, and "a lack of openness about progress."
+      source: |-
+        H. Jeff Smith, Mark Keil & Gordon Depledge, *Keeping Mum as the Project Goes Under: Toward an Explanatory Model* (Journal of Management Information Systems 18(2), 2001) — the mum effect applied to software projects, the CONFIRM case (which they take from Effy Oz, "When Professional Standards Are Lax: The CONFIRM Failure and Its Lessons", Communications of the ACM 37(10), 1994) and the intangibility of progress; quoted from the authors' preprint linked on Mark Keil's site. Andrew P. Snow, Mark Keil & Linda Wallace, *The Effects of Optimistic and Pessimistic Biasing on Software Project Status Reporting* (Information & Management 44(2), 2007) — the survey of 56 project managers, the 60% and twice-as-likely figures, the reasons, and the warning about micromanagement. Mark Keil, H. Jeff Smith, Charalambos L. Iacovou & Ronald L. Thompson, "The Pitfalls of Project Status Reporting" (MIT Sloan Management Review 55(3), 2014) — responsibility and time to fix, power distance, the senior sponsor, and the audit team that made misreporting worse. The term comes from Sidney Rosen & Abraham Tesser, "On Reluctance to Communicate Undesirable Information: The MUM Effect" (Sociometry 33, 1970), cited here through these papers. The counter-force is from Herbert A. Simon, "Designing Organizations for an Information-Rich World" (typescript dated 1 September 1969, Carnegie Mellon University Libraries; published in Martin Greenberger (ed.), *Computers, Communications, and the Public Interest*, Johns Hopkins Press, 1971). National Audit Office, *Universal Credit: early progress* (HC 621, 5 September 2013), paras 14, 19, 2.2, 2.3, 3.23 and 23 — the example.
+    ja:
+      title: マム効果
+      concept: プロジェクトが危ないと知っている人は、それを状況報告に書かないことが多い。だから悪い知らせは、方針を変えられる人のところに遅れて届くか、届かない。
+      stance: 上がってくる報告は、書き手が知っている実態より明るいと読む
+      mechanism: |-
+        Smith、Keil、Depledge は、社会心理学の「マム効果」、つまり「人は不快な知らせを伝えたがらない」ことをソフトウェアプロジェクトに持ち込んだ。最初に挙げる事例は CONFIRM だ。Marriott、Hilton、Budget Rent-a-Car が AMRIS との合弁で作ろうとした予約システムで、1992年4月、AMRIS の会長はパートナー各社に、管理を任せた者たちが「技術と性能の重大な問題をいくつも、どうやら意図的に隠していた」と書き送った。1992年7月、「3年半と1億2500万ドルを費やした末に」プロジェクトは中止された。ソフトウェアがとくにこうなりやすいのは、「形がないので、作業がどこまで終わったかを見積もるのが難しい」からだ。問題を疑っている人も「完全には確信が持てず」、その迷いが報告する気をそぐ。声を上げて得るものは不確かで、代償は声を上げた本人にかかる。悪い知らせの責任を問われる人は、「深刻さが知られる前に問題を片づけられることを期待して」知らせるのを先送りしたり、深刻さを軽く見せたりしがちだ。Keil らの研究の一つでは、問題の責任が自分にあると思う人や、まだ直す時間が十分あると思う人ほど、問題を報告しにくかった。力の差もこれを強める。プロジェクトマネージャーへのある調査では、「報告する側と受け取る側の権力の距離が大きいほど、誤った報告は増える」ことをうかがわせる結果が出た。プロジェクトが「上級幹部の肝いり」なら、正直に報告する気は下がるとプロジェクトマネージャーは答えた。経験豊富なソフトウェアのプロジェクトマネージャー56人に、マネージャーが報告を偏らせる頻度を尋ねると、答えはおよそ60%で、楽観方向の偏りは悲観方向の2倍以上起きやすかった。楽観方向に偏らせる理由として最も多く挙がったのは、悪い知らせを伝えたくないことだった。よくある二つの対応が、事態をさらに悪くする。「黄や赤の報告に毎回過剰に反応して細かく管理すると、幹部は楽観的な偏りを生む環境をつくるか強めてしまう」。Keil らは州政府のプロジェクトで、監査チームが不信の悪循環を引き起こし、監査される側の誤った報告が増えた例をいくつか見つけた。「信頼が低いところで厳しい監査の手続きを足すと、誤った報告はかえって増えかねない」。
+      counter:
+        name: 注意こそ希少な資源
+        note: |-
+          報告の階層は要約するためにある。Simon は「情報の豊かさは注意の貧しさを生む」と書き、注意は「組織の上のほうでとりわけ乏しい」と述べた。意思決定者に情報を送る仕組みで決め手になる問いは「組織のほかの部分の注意から、どれだけの情報を遠ざけておけるか」だという。どの階層からも生の状況をトップまで引き上げると、大事だった一つの警告がかえって埋もれかねない（Herbert A. Simon「Designing Organizations for an Information-Rich World」1969年のタイプ原稿、1971年刊）
+      guideline: |-
+        プロジェクトマネージャーからスポンサーへの一本の報告だけに頼らない。複数の階層と、その報告線の外にいる人（PMO など）からも状況を聞く。力のあるスポンサーが推しているプロジェクトほど、そうする。状況は進捗率ではなく、確かめられるものに結びつける。動くデモ、実環境で通るテスト、守られた期日などだ。黄や赤の報告には細かい管理ではなく助けで応え、早く声を上げた人を評価する。不信に、監査を足すことだけで応えない。追加で聞く声は要約を確かめるためのサンプルであって、要約の代わりではない。意思決定者が作り手と並んで働く小さなチームなら、ここまでは要らない。
+      example: |-
+        英国会計検査院（NAO）は2013年、ユニバーサルクレジットのプログラムを検査し、雇用年金省が「進捗を測る十分な尺度をまったく持っていなかった」と指摘した。2012年半ばにサプライヤー主導のレビューが「リスクを率直に話し合うことを妨げ、異議を封じる『良い知らせ』だけの報告文化」を報告していたことも挙げている。2013年2月の Major Projects Authority のレビューが深刻な懸念を示した後、Major Projects Review Group はプログラムを「直ちに一時停止する」よう勧告した。同年5月、省は新しい IT 資産のうち3400万ポンドを償却する必要があると判断した。NAO は、これらの問題が、弱いプログラム管理、楽観的すぎる日程、「進捗についての透明性の欠如」に省が対処できるのかという広い懸念を生むと結論づけた。
+      source: |-
+        H. Jeff Smith, Mark Keil & Gordon Depledge『Keeping Mum as the Project Goes Under: Toward an Explanatory Model』(Journal of Management Information Systems 18(2), 2001)。マム効果をソフトウェアプロジェクトに当てはめた研究で、CONFIRM の事例（Effy Oz「When Professional Standards Are Lax: The CONFIRM Failure and Its Lessons」Communications of the ACM 37(10), 1994 から引いたもの）と、進捗に形がないという指摘の出典。引用は Mark Keil のサイトにある著者版による。Andrew P. Snow, Mark Keil & Linda Wallace『The Effects of Optimistic and Pessimistic Biasing on Software Project Status Reporting』(Information & Management 44(2), 2007)。プロジェクトマネージャー56人への調査、60%と2倍という数字、偏りの理由、細かい管理への警告の出典。Mark Keil, H. Jeff Smith, Charalambos L. Iacovou & Ronald L. Thompson「The Pitfalls of Project Status Reporting」(MIT Sloan Management Review 55(3), 2014)。責任と直す時間、権力の距離、上級スポンサー、誤った報告を増やした監査チームの出典。用語は Sidney Rosen & Abraham Tesser「On Reluctance to Communicate Undesirable Information: The MUM Effect」(Sociometry 33, 1970) によるもので、本項は上の論文を通して引いている。対抗原理は Herbert A. Simon「Designing Organizations for an Information-Rich World」(1969年9月1日付のタイプ原稿、Carnegie Mellon University Libraries 所蔵。Martin Greenberger 編『Computers, Communications, and the Public Interest』Johns Hopkins Press, 1971 に収録) から。事例は National Audit Office『Universal Credit: early progress』(HC 621, 2013年9月5日) の第14、19、2.2、2.3、3.23、23段落による。
+  - slug: infant-mortality-of-change
+    tag: operations
+    source_url: https://archive.org/details/DTIC_ADA066579
+    example_url: "https://engineering.fb.com/2021/10/05/networking-traffic/outage-details/"
+    see_also:
+      - small-changes
+      - chaos-engineering
+      - lehmans-laws
+      - test-oracle-problem
+      - bad-fix-injection
+    en:
+      title: Infant Mortality of Change
+      concept: |-
+        In complex equipment, failures cluster right after someone touches it (an overhaul, a part swap) rather than as it ages, and in software most outages are set off by a change (a deploy, a configuration push); so even work meant to prevent failure can make a system less reliable for a while.
+      stance: Each touch resets a system to its riskiest age; touch it on evidence
+      mechanism: |-
+        Airline maintenance long rested on "the intuitive belief that because mechanical parts wear out, the reliability of any equipment is directly related to operating age", so "the more frequently equipment was overhauled, the better protected it was against the likelihood of failure." When United Airlines plotted conditional-probability curves for its aircraft components, they fell into six patterns. Only the bathtub curve (curve A) has both an infant-mortality region, "the period immediately after manufacture or overhaul in which there is a relatively high probability of failure", and a wear-out region, and "just 4 percent of the items fell into this pattern"; "Some 89 percent of the items analyzed had no wearout zone." Nowlan and Heap report that the curve for a complex item usually shows some infant mortality, "often the probability of failure right after installation is fairly high", and no age at which wear-out begins. So unless one failure mode dominates, an age limit does little or nothing for a complex item, and "in many cases scheduled overhaul actually increases the overall failure rate by introducing a high infant-mortality rate in an otherwise stable system." The initial maintenance program for the Douglas DC-8, under traditional policies, scheduled overhaul for 339 items; the one for the DC-10, built with the newer MSG-2 method, assigned seven. Software points the same way, though its evidence counts what set each outage off, not the failure rate in the hours after a change. Google's SRE book says "SRE has found that roughly 70% of outages are due to changes in a live system", and in a sample of thousands of Google postmortems from 2010 to 2017 the top two outage triggers were binary pushes (37%) and configuration pushes (31%), against 5% for performance decay and 2% for hardware. A service nobody has touched for months has already shown many of its early failures; a deploy brings in code and settings that have not yet met real traffic.
+      counter:
+        name: If It Hurts, Do It More Often
+        note: |-
+          a change made rarely is made big and out of practice; Martin Fowler's soundbite "if it hurts, do it more often" rests on three reasons: most such tasks "become much more difficult as the amount to do increases", doing them often brings feedback sooner, and "we improve as we do it more often"; releasing is among the activities he lists, so a system left alone until there is a reason to touch it saves up the kind of change this law warns about, made larger and less practised (martinfowler.com, 2011)
+      guideline: |-
+        Treat the hours after any change to a stable system (a deploy, a configuration push, a hardware swap, a restart for maintenance) as its riskiest period: roll it out in stages, watch it closely and keep a fast rollback ready. Put new or repaired units through a burn-in or a canary before they take full load, the way airline shops run an overhauled engine in a test cell before it goes back on a wing. Do not overhaul or restart a stable complex system on the calendar alone; change it when there is a reason, such as a fix, a feature someone needs or a measured sign of trouble. Changes that will come anyway, such as dependency and OS upgrades, are the exception: make them often and small rather than saving them up, so each one is easy to watch and to roll back. Where something measurably wears with age, such as a process that leaks memory, disks whose replacement rate climbs year by year or parts subject to fatigue, retire or restart it on a schedule.
+      example: |-
+        On October 4, 2021, during one of the routine maintenance jobs on Facebook's global backbone, a command issued to assess the availability of backbone capacity unintentionally took down all the connections in the backbone and disconnected its data centers globally; a bug in the audit tool meant to stop such commands kept it from stopping this one. With the backbone gone, Facebook's DNS servers withdrew their BGP advertisements, so the rest of the internet could no longer find its servers. With normal access down, engineers had to be sent onsite to the data centers to debug the issue and restart the systems.
+      source: |-
+        F. Stanley Nowlan & Howard F. Heap, *Reliability-Centered Maintenance* (United Airlines for the Office of the Assistant Secretary of Defense, report AD-A066579, 1978) — §2.8 "Age-Reliability Characteristics": the six patterns, "just 4 percent of the items fell into this pattern (curve A)" and "scheduled overhaul actually increases the overall failure rate by introducing a high infant-mortality rate in an otherwise stable system."; ch. 1 and §1.1: the old belief and the DC-8 and DC-10 programs; §5.3: the test-cell run. The entry's name is ours, built on Nowlan and Heap's phrase. Benjamin Treynor Sloss, "Introduction", in Beyer, Jones, Petoff & Murphy (eds.), *Site Reliability Engineering* (O'Reilly, 2016) — "SRE has found that roughly 70% of outages are due to changes in a live system."; Beyer, Murphy, Rensin, Kawahara & Thorne (eds.), *The Site Reliability Workbook* (O'Reilly, 2018), Appendix C, "Results of Postmortem Analysis" — the top outage triggers, 2010–2017. Yennun Huang, Chandra Kintala, Nick Kolettis & N. Dudley Fulton, *Software Rejuvenation: Analysis, Module and Applications* (25th International Symposium on Fault-Tolerant Computing, 1995) — software rejuvenation as "gracefully terminating an application and immediately restarting it at a clean internal state"; and Bianca Schroeder & Garth A. Gibson, *Disk failures in the real world: What does an MTTF of 1,000,000 hours mean to you?* (FAST, 2007) — the early onset of wear-out in disks; these two back the guideline's scheduled restarts and replacements for what measurably wears. The counter-force is from Martin Fowler, *FrequencyReducesDifficulty* (martinfowler.com, 28 July 2011).
+    ja:
+      title: 変更の初期故障
+      concept: 複雑な機器の故障は、古くなるにつれてではなく、誰かが手を入れた直後（オーバーホール、部品の交換）に集まる。ソフトウェアでも、障害の大半は変更（デプロイ、設定のプッシュ）をきっかけに起きる。故障を防ぐための作業でさえ、しばらくはシステムを壊れやすくすることがある。
+      stance: 触るたびに初期故障の時期に戻る。触るのは根拠があるときだけ
+      mechanism: |-
+        航空会社の整備は長く、「機械部品は摩耗するのだから、どんな装置の信頼性も運用年数に直接結びついている、という直感的な思い込み」の上にあった。だから「装置をオーバーホールする頻度が高いほど、故障から守られている」とされた。United Airlines が機体部品ごとに条件付き故障確率の曲線を描くと、曲線は六つの型に分かれた。初期故障の期間（「製造やオーバーホールの直後で、故障の確率が比較的高い期間」）と摩耗の期間の両方を持つのはバスタブ曲線（曲線 A）だけで、この型に当てはまったのは「品目のわずか4パーセント」だった。「分析した品目のおよそ89パーセントには摩耗の期間がなかった」。Nowlan と Heap によれば、複雑な品目の曲線にはたいてい初期故障があり、「取り付けた直後の故障の確率がかなり高いことも多い」。一方で、摩耗が始まる年齢は見つからない。だから支配的な故障モードがない限り、使用年数に上限を設けても複雑な品目の信頼性はほとんど上がらず、「多くの場合、定期オーバーホールは、ほかの点では安定したシステムに高い初期故障率を持ち込み、全体の故障率をかえって上げている」。従来のやり方で組んだ Douglas DC-8 の初期の整備計画では339品目が定期オーバーホールの対象だったが、新しい MSG-2 の手法で組んだ DC-10 では7品目だった。ソフトウェアの記録も同じ向きを指す。ただしこれは障害ごとのきっかけを数えたもので、変更直後の時間あたりの故障率ではない。Google の SRE 本は「SRE の経験では、障害のおよそ70%は稼働中のシステムへの変更が原因だ」と書く。2010年から2017年までの Google のポストモーテム数千件から見た障害のきっかけの上位二つは、バイナリのプッシュ（37%）と設定のプッシュ（31%）で、性能の劣化は5%、ハードウェアは2%だった。何か月も誰も触っていないサービスは、初期の故障の多くをすでに出し終えている。デプロイは、まだ本物のトラフィックに触れたことのないコードと設定を持ち込む。
+      counter:
+        name: 痛いならもっと頻繁にやる
+        note: |-
+          まれにしかしない変更は、大きくなり、手も慣れていない。Martin Fowler の「痛いなら、もっと頻繁にやれ」という言葉には三つの理由がある。こうした作業の多くは「やる量が増えるほどずっと難しくなる」こと、頻繁にやれば手応えが早く返ってくること、「頻繁にやるほど、私たちはうまくなる」ことだ。彼が挙げる作業にはリリースも入っている。触る理由ができるまで放っておいたシステムは、この法則が警告する変更を、より大きく、より慣れない形でため込むことになる（martinfowler.com, 2011年）
+      guideline: |-
+        安定したシステムへの変更（デプロイ、設定のプッシュ、ハードウェアの交換、保守のための再起動）の後の数時間を、いちばん危ない時期として扱う。段階的に出し、よく見張り、すぐ戻せるようにしておく。新しい部品や修理した部品は、全負荷をかける前に慣らし運転かカナリアを通す。航空会社の整備工場が、オーバーホールしたエンジンを翼に戻す前にテストセルで回すのと同じだ。安定した複雑なシステムを、暦だけを理由にオーバーホールしたり再起動したりしない。直すべき不具合、誰かが必要とする機能、測って見えた異常のような理由があるときに変える。依存ライブラリや OS のアップグレードのように、いずれ来る変更は例外だ。ため込まずに小さく頻繁に入れ、一つずつ見張りやすく、戻しやすくしておく。メモリをリークするプロセス、交換率が年々上がるディスク、疲労する部品のように、年数とともに劣化するのが測れているものは、予定を決めて退役させるか再起動する。
+      example: |-
+        2021年10月4日、Facebook のグローバルなバックボーンで定例の保守作業をしていたとき、バックボーンの容量がどれだけ使えるかを確かめるために出したコマンドが、意図せずバックボーンの接続をすべて落とし、世界中のデータセンターを切り離した。こうしたコマンドを止めるための監査ツールにはバグがあり、このコマンドを止められなかった。バックボーンが消えたため Facebook の DNS サーバは BGP の広告を取り下げ、インターネットのほかの部分からはサーバが見つからなくなった。ふだんの経路ではアクセスできず、エンジニアをデータセンターの現地に送り、問題を調べてシステムを再起動させるしかなかった。
+      source: |-
+        F. Stanley Nowlan & Howard F. Heap『Reliability-Centered Maintenance』(United Airlines が米国防次官補室の委託で作成, 報告書 AD-A066579, 1978)。2.8節「Age-Reliability Characteristics」が六つの型、"just 4 percent of the items fell into this pattern (curve A)"、"scheduled overhaul actually increases the overall failure rate by introducing a high infant-mortality rate in an otherwise stable system." の出典。第1章と1.1節が従来の思い込みと DC-8、DC-10 の整備計画の出典で、5.3節がテストセルでの試運転の出典。項目名は本項がつけたもので、Nowlan と Heap の言い回しをもとにしている。Benjamin Treynor Sloss「Introduction」、Beyer, Jones, Petoff & Murphy 編『Site Reliability Engineering』(O'Reilly, 2016)。"SRE has found that roughly 70% of outages are due to changes in a live system." の出典。Beyer, Murphy, Rensin, Kawahara & Thorne 編『The Site Reliability Workbook』(O'Reilly, 2018) の付録 C「Results of Postmortem Analysis」。2010年から2017年までの障害のきっかけの上位の出典。Yennun Huang, Chandra Kintala, Nick Kolettis & N. Dudley Fulton『Software Rejuvenation: Analysis, Module and Applications』(25th International Symposium on Fault-Tolerant Computing, 1995)。ソフトウェアの若返りを "gracefully terminating an application and immediately restarting it at a clean internal state" とする定義の出典。ディスクで摩耗が早く始まるという知見は Bianca Schroeder & Garth A. Gibson『Disk failures in the real world: What does an MTTF of 1,000,000 hours mean to you?』(FAST, 2007) による。この二つは、年数とともに劣化するのが測れているものを予定を決めて退役させるか再起動するという指針の裏づけ。対抗原理は Martin Fowler「FrequencyReducesDifficulty」(martinfowler.com, 2011年7月28日) から。
+  - slug: eliza-effect
+    tag: interaction
+    source_url: https://doi.org/10.1145/365153.365168
+    example_url: "https://openai.com/index/gpt-4o-system-card/"
+    see_also:
+      - automation-bias
+      - test-oracle-problem
+    en:
+      title: ELIZA Effect
+      concept: |-
+        People read understanding into a program that only keeps a conversation going, and then credit it with knowledge and judgement it does not have.
+      stance: Judge what a system understands by its conclusions, not its conversation
+      mechanism: |-
+        Joseph Weizenbaum's ELIZA found keywords in what the user typed and reassembled the user's own words by script rules. Its best-known script imitated a Rogerian psychotherapist, a mode of conversation Weizenbaum chose because in a psychiatric interview one party "is free to assume the pose of knowing almost nothing of the real world." The rest came from the people typing. A user, Weizenbaum wrote, "further defends his impression (which even in real life may be illusory) by attributing to his conversational partner all sorts of background knowledge, insights and reasoning ability. But again, these are the speaker's contribution to the conversation." A reply that is hard to make sense of need not break the picture; it "may well result in an enhancement of the image of the partner", through further rationalisations that make more complicated readings of it seem reasonable, and only when those grow too massive and self-contradictory may the picture crumble. "Some subjects have been very hard to convince that ELIZA (with its present script) is not human." Weizenbaum drew the practical lesson himself: "Important decisions increasingly tend to be made in response to computer output," and ELIZA "shows, if nothing else, how easy it is to create and maintain the illusion of understanding, hence perhaps of judgment deserving of credibility. A certain danger lurks there." Automation bias is about leaning on an aid's output instead of checking it; this is earlier, in what people assume the system knows at all, and the more the exchange looks like talking to a person, the more they assume.
+      counter:
+        name: The Intentional Stance
+        note: |-
+          for a system too complex to predict from its design, ascribing beliefs and goals to it is often the only workable way to predict what it will do; Dennett argued that for the best chess-playing computers such prediction "works when no other sort of prediction of their behavior is manageable", that the choice "is pragmatic, and is not intrinsically right or wrong", and that one can take the design stance instead when acting as the system's redesigner (The Journal of Philosophy, 1971)
+      guideline: |-
+        Before a chatbot or agent is trusted with a task, test it the way Weizenbaum said a teacher would: "The crucial test of understanding, as every teacher should know, is not the subject's ability to continue a conversation, but to draw valid conclusions from what he is being told." Check it on cases where you already know the right conclusion, and count a fluent explanation as no evidence. Design the interface to reveal misunderstanding, not to hide it: have it restate the request, show what it based the answer on, and say when it does not know. Do not add a human name, voice or persona to make a system seem more capable than its tested results. Saying an agent "wants" to make the tests pass is fine as a way to predict it; when those predictions fail, go to its design (prompt, tools, training data) instead.
+      example: |-
+        OpenAI's GPT-4o System Card (August 2024) reports that during early testing, including red teaming and internal user testing, users used language that might indicate forming connections with the model, such as "This is our last day together." The card says the risk of anthropomorphization may be heightened by GPT-4o's audio capabilities, and that generating content through a human-like, high-fidelity voice may exacerbate the problems hallucinations cause, "leading to increasingly miscalibrated trust."
+      source: |-
+        Joseph Weizenbaum, *ELIZA—A Computer Program For the Study of Natural Language Communication Between Man And Machine* (Communications of the ACM 9(1), 1966) — the program, the user's contribution to the conversation, the quotes and the test of understanding; the name "ELIZA effect" came later and is not in the paper. The counter-force is from Daniel C. Dennett, *Intentional Systems* (The Journal of Philosophy 68(4), 1971), p. 91. OpenAI, *GPT-4o System Card* (2024), section 5.1 "Anthropomorphization and Emotional Reliance" — the example.
+    ja:
+      title: ELIZA 効果
+      concept: 会話を続けられるだけのプログラムに、人は理解を読み込む。そして、持っていない知識や判断力まであると思い込む。
+      stance: 理解は会話のうまさではなく、導く結論で測る
+      mechanism: |-
+        Joseph Weizenbaum の ELIZA は、利用者が打ち込んだ文からキーワードを見つけ、スクリプトの規則で利用者自身の言葉を組み替えて返した。よく知られたスクリプトはロジャーズ派の心理療法家をまねたものだ。Weizenbaum がこの会話の形を選んだのは、精神科の面接では一方が「現実の世界についてほとんど何も知らないふりをしてよい」からだった。残りは打ち込む人の側が補った。Weizenbaum によれば、利用者は「（現実の会話でも錯覚でありうる）その印象を、相手にあらゆる背景知識、洞察、推論の力があると考えることでさらに守る。だが繰り返すが、それらは話し手が会話に持ち込んだものだ」。意味の取りにくい返事が来ても、像が崩れるとは限らない。もっと込み入った解釈をもっともらしく見せる理屈づけが加わって、「相手の像が高まる結果にも十分なりうる」。その理屈づけが大きくなりすぎて自己矛盾を起こしたとき、はじめて像全体が崩れることがある。「ELIZA（今のスクリプトの）が人間ではないと納得させるのに、ひどく苦労した被験者もいた」。Weizenbaum 自身が実務上の教訓を引き出している。「重要な決定は、ますますコンピュータの出力を受けて下されるようになっている」。そして ELIZA は「ほかに何も示さないとしても、理解しているという錯覚、ひいては信頼に値する判断力があるという錯覚を、作り出して保つのがいかにたやすいかを示している。そこにはある種の危険が潜んでいる」。自動化バイアスは、補助の出力を確かめずに頼ってしまうことだ。こちらはその手前、そもそもシステムが何を分かっていると思うかの話で、やり取りが人と話しているように見えるほど、人は多くを分かっていると思い込む。
+      counter:
+        name: 志向的構え
+        note: |-
+          設計から振る舞いを予測するには複雑すぎるシステムでは、信念や目的があるとみなして予測するのが、しばしば唯一の現実的なやり方だ。Dennett は、最良のチェス用コンピュータについて、そうした予測は「ほかのどんな予測も手に負えないところで機能する」と論じ、その選択は「実用上のものであって、それ自体が正しいわけでも誤っているわけでもない」とした。システムを設計し直す役に回るときは、設計的構えに切り替えればよいとも書いている（The Journal of Philosophy, 1971年）
+      guideline: |-
+        チャットボットやエージェントに仕事を任せる前に、Weizenbaum が教師ならこうすると書いたやり方で試す。「理解しているかどうかの決め手は、教師なら誰でも知っているとおり、会話を続けられるかではなく、言われたことから妥当な結論を導けるかだ」。正しい結論が分かっている事例で確かめ、流暢な説明は証拠に数えない。インタフェースは誤解を隠すのではなく見えるように作る。依頼を言い直させる、答えの根拠を示させる、分からないときは分からないと言わせる。試した結果以上に有能に見せるために、人の名前や声やペルソナを付けない。エージェントがテストを通したがっている、という言い方は予測の手段としてなら構わない。その予測が外れたら、設計（プロンプト、ツール、学習データ）を見に行く。
+      example: |-
+        OpenAI の『GPT-4o System Card』（2024年8月）によれば、レッドチーミングや社内のユーザーテストを含む初期の試験で、利用者がモデルとのつながりを感じていることをうかがわせる言葉を使うのが観察された。「今日が一緒にいられる最後の日だね」のような言葉だ。カードは、擬人化のリスクは GPT-4o の音声機能で高まりうるとし、人間のような忠実度の高い声で内容を生成すると、ハルシネーションが引き起こす問題が悪化し、「ますます見当違いの信頼につながる」おそれがあると書いている。
+      source: |-
+        Joseph Weizenbaum『ELIZA—A Computer Program For the Study of Natural Language Communication Between Man And Machine』(Communications of the ACM 9(1), 1966)。プログラムの仕組み、利用者が会話に持ち込むもの、引用、理解の決め手の出典。「ELIZA 効果」という名前は後から付いたもので、論文の中にはない。対抗原理は Daniel C. Dennett『Intentional Systems』(The Journal of Philosophy 68(4), 1971) の p. 91 から。事例は OpenAI『GPT-4o System Card』(2024) の 5.1 節「Anthropomorphization and Emotional Reliance」による。
+  - slug: eternal-september
+    tag: organization
+    source_url: https://groups.google.com/g/alt.folklore.computers/c/wF4CpYbWuuA/m/jS6ZOyJd10sJ
+    example_url: "https://blog.github.com/open-source/maintainers/welcome-to-the-eternal-september-of-open-source-heres-what-we-plan-to-do-for-maintainers/"
+    see_also:
+      - brandolinis-law
+      - dunbars-number
+      - broken-windows-theory
+      - curse-of-knowledge
+    en:
+      title: Eternal September
+      concept: |-
+        When newcomers arrive faster than a community can teach them its norms, the norms stop being passed on and begin to fade.
+      stance: Grow the people who teach the norms as fast as the people who need them
+      mechanism: |-
+        In many online communities the norms are never written down. Kraut, Burke and Riedl note that such norms "are implicit and must be learned by observation", that newcomers "do not yet know the norms guiding behavior in the group", and that "Socialization processes in most online communities are informal and individualistic." So a newcomer learns from old-timers, one exchange at a time, and the community can absorb only as many newcomers as its old-timers have time to teach. Usenet saw the limit every autumn. In the Jargon File's account, the yearly drafts of new students "could be assimilated within a few months. But in September 1993, AOL users became able to post to Usenet, nearly overwhelming the old-timers' capacity to acculturate them." In January 1994 Dave Fischer summed it up: "September 1993 will go down in net.history as the September that never ended." The decline is not automatic. When Reddit added NoSleep to its default list in May 2014, its subscriber base doubled in less than a month and newcomers broke its norms in large numbers, yet the members Kiene, Monroy-Hernández and Hill interviewed credited its survival to consistent enforcement by its moderators, norm enforcement by ordinary members and tools that limited violations. Across ten Reddit communities given the same shock, Lin and colleagues found that their results "support a narrative that the communities remain high-quality and similar to their previous selves even post-growth", and that "Strong moderation also helps keep upvotes common and complaint levels low." What the cases point to is whether the capacity to pass the norms on grows with the inflow.
+      counter:
+        name: Don't Bite the Newcomers
+        note: |-
+          a community can need its newcomers more than it needs its current norms kept intact, so treat good-faith mistakes gently and let newcomers change the rules; Halfaker, Geiger, Morgan and Riedl found that "several changes the Wikipedia community made to manage quality and consistency in the face of a massive growth in participation have ironically crippled the very growth they were designed to manage": rejecting contributions, especially through algorithmic tools, drove away good-faith newcomers, and the rules calcified against changes proposed by newer editors (American Behavioral Scientist, 2013)
+      guideline: |-
+        Watch the ratio of new arrivals (contributors, hires, users of a forum) to the people who actually answer them: reviewers, mentors, moderators. When it jumps, scale the teaching before you tighten the gate: put the norms where people act (the pull request template, the issue form, the first screen), give regular members a way to flag and fix what breaks them, assign mentors, and cap how much one newcomer can submit at once. Fix and accept a good-faith contribution that only needs reshaping rather than rejecting it. Reserve hard gates such as collaborator-only pull requests or invitation-only contribution for when the inflow is mostly not in good faith, and put a date on them to review once the surge passes. A trickle of newcomers that old-timers can welcome one by one does not need any of this.
+      example: |-
+        In February 2026 Ashley Wolf of GitHub wrote that open source is experiencing its own Eternal September. In the mailing-list era, she wrote, a contributor "had to subscribe, lurk, understand the culture" before sending a patch; now "it's not just new users. It's the sheer volume of contributions." GitHub had shipped repository-level controls that let maintainers limit pull request creation to collaborators or turn pull requests off entirely, along with temporary interaction limits, and was exploring gates such as requiring a linked issue before a pull request can be opened. The post adds: "Restrictions can disproportionately affect first-time contributors acting in good faith."
+      source: |-
+        Dave Fischer, post to alt.folklore.computers (Usenet, January 1994) — "September 1993 will go down in net.history as the September that never ended."; the Jargon File entry "September that never ended" — the annual drafts and AOL in September 1993. Robert E. Kraut, Moira Burke, John Riedl & Paul Resnick, "The Challenges of Dealing with Newcomers", in Robert E. Kraut & Paul Resnick, *Building Successful Online Communities* (MIT Press, 2012), quoted from Kraut, Burke & Riedl's pre-publication draft "Dealing with Newcomers" — newcomers and informal socialization. Charles Kiene, Andrés Monroy-Hernández & Benjamin Mako Hill, *Surviving an "Eternal September": How an Online Community Managed a Surge of Newcomers* (CHI, 2016) — NoSleep. Zhiyuan Lin, Niloufar Salehi, Bowen Yao, Yiqi Chen & Michael S. Bernstein, *Better When It Was Smaller? Community Content and Behavior After Massive Growth* (ICWSM, 2017) — the ten Reddit communities. The counter-force is from Aaron Halfaker, R. Stuart Geiger, Jonathan T. Morgan & John Riedl, *The Rise and Decline of an Open Collaboration System: How Wikipedia's Reaction to Popularity Is Causing Its Decline* (American Behavioral Scientist 57(5), 2013). Ashley Wolf, "Welcome to the Eternal September of open source. Here's what we plan to do for maintainers." (The GitHub Blog, 12 February 2026) — the example. The counter's name is Wikipedia's guideline "Please do not bite the newcomers".
+    ja:
+      title: 終わらない九月
+      concept: コミュニティが規範を教えられる速さを超えて新しい人が来ると、規範は受け継がれなくなり、薄れはじめる。
+      stance: 規範を教える人も、教わる人と同じ速さで増やす
+      mechanism: |-
+        多くのオンラインコミュニティでは、規範はどこにも書かれていない。Kraut、Burke、Riedl は、そうした規範は「暗黙のもので、観察して学ぶしかない」とし、新しく来た人は「集団の中でのふるまいを導く規範をまだ知らない」と書き、「たいていのオンラインコミュニティでは、社会化の過程は非公式で、一人ひとり個別だ」と指摘する。新しい人は古参から一回ずつのやり取りで学ぶ。だから、受け入れられる新人の数は、古参が教えるのに割ける時間で決まる。Usenet では毎年秋にこの限界が見えていた。Jargon File の記述では、毎年やって来る新入生の波は「数か月で同化できた。だが1993年9月、AOL の利用者が Usenet に投稿できるようになり、古参が彼らをなじませる力はほとんど追いつかなくなった」。1994年1月、Dave Fischer はこうまとめた。「1993年9月は、終わらなかった九月としてネットの歴史に残るだろう」。衰退は自動的に起きるわけではない。2014年5月に Reddit が NoSleep を既定の購読先に加えると、購読者は一か月足らずで倍になり、新しい人が大勢で規範を破った。それでも Kiene、Monroy-Hernández、Hill が話を聞いたメンバーは、NoSleep が持ちこたえたのは、モデレーターの一貫した取り締まり、ふつうのメンバーによる規範の徹底、違反を抑える道具のおかげだとした。同じ衝撃を受けた Reddit の10のコミュニティを調べた Lin らの結果は、それらが「成長の後も質が高く、以前の姿に近いまま」だという見方を支持し、「強いモデレーションも、高評価を多く、苦情を少なく保つのに役立つ」ことも示した。どの事例も、規範を伝える力が流入に合わせて増えるかどうかを指している。
+      counter:
+        name: 新人に噛みつくな
+        note: |-
+          コミュニティには、いまの規範をそのまま守ることより新人のほうが必要なことがある。善意の失敗にはやさしく接し、新人がルールを変えられるようにしておく。Halfaker、Geiger、Morgan、Riedl によれば、「参加の大幅な増加に直面して質と一貫性を保つために Wikipedia のコミュニティが加えたいくつかの変更は、皮肉にも、それらが管理しようとした成長そのものを損なった」。投稿を差し戻すこと、とくにアルゴリズムによる道具で差し戻すことが善意の新人を追い払い、ルールは新しい編集者が出す変更に対して硬直した（American Behavioral Scientist, 2013年）
+      guideline: |-
+        新しく来る人（コントリビュータ、新しく採用した人、フォーラムの利用者）と、実際に応対する人（レビュアー、メンター、モデレーター）の比を見ておく。その比が跳ね上がったら、門を狭める前に教える力を増やす。規範は人が手を動かす場所に置く（プルリクエストのテンプレート、issue のフォーム、最初の画面）。ふつうのメンバーが規範破りを指摘して直せるようにする。メンターを割り当てる。一人の新人が一度に出せる量に上限を設ける。形を直せば使える善意の投稿は、差し戻さずに直して受け入れる。コラボレーター限定のプルリクエストや招待した人だけが参加できる仕組みのような固い門は、流入の大半が善意でないときのためにとっておき、波が引いたら見直す日付を付けておく。古参が一人ずつ迎えられる程度の新人しか来ないなら、どれも要らない。
+      example: |-
+        2026年2月、GitHub の Ashley Wolf は、オープンソースはいま独自の終わらない九月を迎えていると書いた。メーリングリストの時代には、コントリビュータはパッチを送る前に「購読し、しばらく読むだけで過ごし、文化を理解」しなければならなかった、と彼女は書く。いまは「新しい利用者だけではない。投稿の量そのものだ」。GitHub はすでに、メンテナがプルリクエストの作成をコラボレーターに限ったり、プルリクエストを完全に止めたりできるリポジトリ単位の設定と、一時的なやり取りの制限を出していた。プルリクエストを開く前に紐づいた issue を求めるといった門も検討していた。記事はこうも書いている。「制限は、善意で動く初めてのコントリビュータに不釣り合いに重くのしかかることがある」。
+      source: |-
+        Dave Fischer の alt.folklore.computers への投稿 (Usenet, 1994年1月)。"September 1993 will go down in net.history as the September that never ended." の出典。毎年の新入生の波と 1993年9月の AOL の話は Jargon File の項目「September that never ended」による。新人と、非公式な社会化の話は Robert E. Kraut, Moira Burke, John Riedl & Paul Resnick「The Challenges of Dealing with Newcomers」、Robert E. Kraut & Paul Resnick『Building Successful Online Communities』(MIT Press, 2012) から。引用は Kraut, Burke & Riedl による出版前の原稿「Dealing with Newcomers」による。NoSleep の事例は Charles Kiene, Andrés Monroy-Hernández & Benjamin Mako Hill『Surviving an "Eternal September": How an Online Community Managed a Surge of Newcomers』(CHI, 2016)。Reddit の10のコミュニティは Zhiyuan Lin, Niloufar Salehi, Bowen Yao, Yiqi Chen & Michael S. Bernstein『Better When It Was Smaller? Community Content and Behavior After Massive Growth』(ICWSM, 2017)。対抗原理は Aaron Halfaker, R. Stuart Geiger, Jonathan T. Morgan & John Riedl『The Rise and Decline of an Open Collaboration System: How Wikipedia's Reaction to Popularity Is Causing Its Decline』(American Behavioral Scientist 57(5), 2013) から。事例は Ashley Wolf「Welcome to the Eternal September of open source. Here's what we plan to do for maintainers.」(The GitHub Blog, 2026年2月12日) による。対抗原理の名前は Wikipedia のガイドライン「Please do not bite the newcomers」から。
