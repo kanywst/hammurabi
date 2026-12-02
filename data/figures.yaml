@@ -801,6 +801,7 @@ figures:
     license: "CC BY-SA 3.0"
     author: "Dick Lyon"
     page: "https://commons.wikimedia.org/wiki/File:Ivan_Sutherland_at_CHM.jpg"
+    focus: { x: 0.5, y: 0.4, zoom: 1.05 }
   - slug: zero-one-infinity-rule
     kind: none
   - slug: heisenbug-hypothesis
@@ -828,12 +829,11 @@ figures:
     focus: { x: 0.48, y: 0.22, zoom: 2.2 }
   - slug: dogfooding
     kind: person
-    name: "Paul Maritz"
-    image: "https://upload.wikimedia.org/wikipedia/commons/7/74/Paul_Maritz%2C_CEO_of_VMWare_%283239016392%29.jpg"
-    license: "CC BY 2.0"
-    author: "Robert Scoble"
-    page: "https://commons.wikimedia.org/wiki/File:Paul_Maritz,_CEO_of_VMWare_(3239016392).jpg"
-    focus: { x: 0.42, y: 0.28, zoom: 1.6 }
+    name: "Donald Knuth"
+    image: "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a5/Donald_Ervin_Knuth_%28cropped%29.jpg/500px-Donald_Ervin_Knuth_%28cropped%29.jpg"
+    license: "CC BY-SA 2.0"
+    author: "Alex Handy"
+    page: "https://commons.wikimedia.org/wiki/File:Donald_Ervin_Knuth_(cropped).jpg"
   - slug: bad-fix-injection
     kind: person
     name: "Fred Brooks"
