@@ -794,3 +794,73 @@ figures:
     author: "Sam Barnes/Web Summit via Sportsfile"
     page: "https://commons.wikimedia.org/wiki/File:Tim_Berners-Lee_at_the_2025_Web_Summit_(Cropped).jpg"
     focus: { x: 0.44, y: 0.4, zoom: 1.3 }
+  - slug: wheel-of-reincarnation
+    kind: person
+    name: "Ivan Sutherland"
+    image: "https://upload.wikimedia.org/wikipedia/commons/5/5c/Ivan_Sutherland_at_CHM.jpg"
+    license: "CC BY-SA 3.0"
+    author: "Dick Lyon"
+    page: "https://commons.wikimedia.org/wiki/File:Ivan_Sutherland_at_CHM.jpg"
+  - slug: zero-one-infinity-rule
+    kind: none
+  - slug: heisenbug-hypothesis
+    kind: person
+    name: "Jim Gray"
+    image: "https://upload.wikimedia.org/wikipedia/commons/7/76/Jim_Gray_Computing_in_the_21st_Century_2006.jpg"
+    license: "CC BY-SA 3.0 US"
+    author: "Microsoft Research"
+    page: "https://commons.wikimedia.org/wiki/File:Jim_Gray_Computing_in_the_21st_Century_2006.jpg"
+    focus: { x: 0.62, y: 0.5, zoom: 2.5 }
+  - slug: synchronization-of-periodic-messages
+    kind: person
+    name: "Van Jacobson"
+    image: "https://upload.wikimedia.org/wikipedia/commons/0/05/Van_Jacobson.jpg"
+    license: "Public domain"
+    author: "SimonLyall at English Wikipedia"
+    page: "https://commons.wikimedia.org/wiki/File:Van_Jacobson.jpg"
+  - slug: no-silver-bullet
+    kind: person
+    name: "Fred Brooks"
+    image: "https://upload.wikimedia.org/wikipedia/commons/b/b9/Fred_Brooks_%28cropped_square%29.jpg"
+    license: "CC BY-SA 3.0"
+    author: "SD&M (www.sdm.de)"
+    page: "https://commons.wikimedia.org/wiki/File:Fred_Brooks_(cropped_square).jpg"
+    focus: { x: 0.48, y: 0.22, zoom: 2.2 }
+  - slug: dogfooding
+    kind: person
+    name: "Paul Maritz"
+    image: "https://upload.wikimedia.org/wikipedia/commons/7/74/Paul_Maritz%2C_CEO_of_VMWare_%283239016392%29.jpg"
+    license: "CC BY 2.0"
+    author: "Robert Scoble"
+    page: "https://commons.wikimedia.org/wiki/File:Paul_Maritz,_CEO_of_VMWare_(3239016392).jpg"
+    focus: { x: 0.42, y: 0.28, zoom: 1.6 }
+  - slug: bad-fix-injection
+    kind: person
+    name: "Fred Brooks"
+    image: "https://upload.wikimedia.org/wikipedia/commons/b/b9/Fred_Brooks_%28cropped_square%29.jpg"
+    license: "CC BY-SA 3.0"
+    author: "SD&M (www.sdm.de)"
+    page: "https://commons.wikimedia.org/wiki/File:Fred_Brooks_(cropped_square).jpg"
+    focus: { x: 0.48, y: 0.22, zoom: 2.2 }
+  - slug: mum-effect
+    kind: person
+    name: "Mark Keil"
+  - slug: infant-mortality-of-change
+    kind: scene
+    name: "Ground crew making a routine overhaul of a Civil Air Patrol plane, Bar Harbor, Maine, 1943"
+    image: "https://upload.wikimedia.org/wikipedia/commons/1/17/Civil_Air_Patrol_Base%2C_Bar_Harbor%2C_Maine._Ground_crew_making_a_routine_overhaul_of_a_patrol_plane%2C_Coastal_Patrol_-20_LCCN2017878764.jpg"
+    license: "Public domain"
+    author: "John Collier Jr. (Office of War Information, Library of Congress)"
+    page: "https://commons.wikimedia.org/wiki/File:Civil_Air_Patrol_Base,_Bar_Harbor,_Maine._Ground_crew_making_a_routine_overhaul_of_a_patrol_plane,_Coastal_Patrol_-20_LCCN2017878764.jpg"
+    focus: { x: 0.42, y: 0.5, zoom: 1.2 }
+  - slug: eliza-effect
+    kind: person
+    name: "Joseph Weizenbaum"
+    image: "https://upload.wikimedia.org/wikipedia/commons/f/fd/Weizenbaum_1982.jpg"
+    license: "Public domain"
+    author: "Rochester Institute of Technology"
+    page: "https://commons.wikimedia.org/wiki/File:Weizenbaum_1982.jpg"
+    focus: { x: 0.5, y: 0.25, zoom: 1.6 }
+  - slug: eternal-september
+    kind: person
+    name: "Dave Fischer"
