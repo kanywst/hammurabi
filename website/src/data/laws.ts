@@ -1517,7 +1517,7 @@ export const laws: Law[] = [
       },
       "guideline": "Estimate from what similar past work actually took, not from how this work looks today. Write down, at the start, which scope you will cut when the date is at risk, and re-estimate when a milestone lands rather than only at the end.",
       "example": "When NASA re-planned the James Webb Space Telescope in 2011, it set an October 2018 launch and built in 13 months of funded schedule reserve, later raised to 14. By early 2018 the GAO reported that the project had used all of that reserve on technical problems such as an anomaly in vibration testing, had moved launch to a window at least five months later, and was likely to slip further.",
-      "source": "Douglas Hofstadter, *Gödel, Escher, Bach: an Eternal Golden Braid* (Basic Books, 1979) — where the law is stated."
+      "source": "Douglas Hofstadter, *Gödel, Escher, Bach: an Eternal Golden Braid* (Basic Books, 1979) — where the law is stated. Stanley Gill, \"Computers in Great Britain\" (*Computers and Automation*, November 1954) — a forerunner, Hartree's Law, which Douglas Hartree stated in 1947: \"the difference between the date on which any given machine will be completed, and the date of making the observation, is a constant\"."
     },
     "ja": {
       "title": "ホフスタッターの法則",
@@ -1530,7 +1530,7 @@ export const laws: Law[] = [
       },
       "guideline": "見積りは、今どう見えるかではなく、似た過去の作業に実際にかかった時間から出す。期限が危うくなったときに削るスコープは最初に書いておく。終盤だけでなく、マイルストーンを終えるたびに見積り直す。",
       "example": "2011年に NASA がジェイムズ・ウェッブ宇宙望遠鏡の計画を立て直したとき、打ち上げを2018年10月とし、予算の裏づけのある13か月のスケジュール予備を組み込んだ。予備はのちに14か月に増えた。それでも2018年初めの GAO 報告によれば、振動試験での異常などの技術的問題で予備を使い切り、打ち上げは少なくとも5か月遅い時期にずれ込み、さらに遅れる見込みだった。",
-      "source": "Douglas Hofstadter『ゲーデル、エッシャー、バッハ — あるいは不思議の環 (Gödel, Escher, Bach)』(Basic Books, 1979)。この法則が述べられた箇所の出典。"
+      "source": "Douglas Hofstadter『ゲーデル、エッシャー、バッハ — あるいは不思議の環 (Gödel, Escher, Bach)』(Basic Books, 1979)。この法則が述べられた箇所の出典。Stanley Gill「Computers in Great Britain」(*Computers and Automation*, 1954年11月) は、先駆けにあたるハートリーの法則を伝える。Douglas Hartree が1947年に述べたもので、「どの機械についても、完成するとされる日と、その観測をした日との差は一定である」というものだ。"
     }
   },
   {
@@ -2589,7 +2589,7 @@ export const laws: Law[] = [
       },
       "guideline": "Write the obvious code first. Only optimize hot paths that a profiler proves are bottlenecks. Leave the other 97% of the code simple — that's where the next maintainer will live.",
       "example": "For years GTA Online took minutes to load. In 2021 a player who goes by t0st profiled it and found that almost all the time went to two plain pieces of code: a parser that called sscanf, and through it strlen, again and again over a 10 MB JSON file, and a duplicate check that compared each of 63,000 items against every item before it. Patching just those two spots cut his load time from about six minutes to 1 minute 50 seconds, and Rockstar shipped a fix in March 2021.",
-      "source": "Donald E. Knuth, *Structured Programming with go to Statements* (Computing Surveys, 1974)."
+      "source": "Donald E. Knuth, *Structured Programming with go to Statements* (Computing Surveys, 1974). Jon Bentley, \"Bumper-Sticker Computer Science\", *Programming Pearls* (CACM 28(9), September 1985) — Michael Jackson's two rules of program optimization: \"Don't do it.\" and, for experts only, \"Don't do it yet.\""
     },
     "ja": {
       "title": "早すぎる最適化",
@@ -2602,7 +2602,7 @@ export const laws: Law[] = [
       },
       "guideline": "まず素直なコードを書く。最適化するのは、プロファイラでボトルネックだと確かめたホットパスだけにする。残り97%のクリティカルでないコードは単純なまま残す。次のメンテナーが日々触るのはそこだ。",
       "example": "GTA Online は長年、読み込みに何分もかかっていた。2021年、t0st と名乗るプレイヤーがプロファイルを取ると、時間のほとんどは平凡な2か所のコードで使われていた。10MB の JSON を読むパーサーが sscanf を、その中で strlen を何度も呼んでいたことと、6万3,000件の項目を1件ずつそれまでの全項目と比べる重複チェックだ。この2か所を直すだけで読み込みは約6分から1分50秒に縮み、Rockstar も2021年3月に修正を出した。",
-      "source": "Donald E. Knuth『Structured Programming with go to Statements』(Computing Surveys, 1974)。"
+      "source": "Donald E. Knuth『Structured Programming with go to Statements』(Computing Surveys, 1974)。同じ助言は Michael Jackson の最適化の規則にもある。第一の規則は「するな (Don't do it.)」、第二の規則は熟練者向けで「まだするな (Don't do it yet.)」。Jon Bentley『Programming Pearls』の回「Bumper-Sticker Computer Science」(CACM 28(9), 1985年9月) に載っている。"
     }
   },
   {
@@ -3001,7 +3001,7 @@ export const laws: Law[] = [
         "note": "the last 10% is sometimes not worth doing; polish nobody uses and edge cases nobody hits can be cut, and the hard part is deciding which"
       },
       "guideline": "When something looks \"almost done,\" assume an entire second project remains: the last-10% of hardening, edge cases, and integration. Schedule it explicitly instead of treating it as a rounding error.",
-      "source": "Tom Cargill (Bell Labs); popularized by Jon Bentley, *Programming Pearls* (CACM, 1985)."
+      "source": "Tom Cargill (Bell Labs); popularized by Jon Bentley, \"Bumper-Sticker Computer Science\", *Programming Pearls* (CACM 28(9), September 1985), where it is called the \"Rule of Credibility\"."
     },
     "ja": {
       "title": "90対90の法則",
@@ -3013,7 +3013,7 @@ export const laws: Law[] = [
         "note": "最後の1割は、やる価値がないこともある。誰も使わない仕上げや誰も踏まないエッジケースは削れる。難しいのは、どれを削るかの判断だ"
       },
       "guideline": "「ほぼ完成」に見えたら、プロジェクトがもう一つ丸ごと残っていると考える。残りの10%にあたる堅牢化、エッジケース、統合だ。誤差として片づけず、スケジュールにはっきり組み込む。",
-      "source": "Tom Cargill (Bell Labs)。Jon Bentley が『Programming Pearls』(CACM, 1985) で広めた。"
+      "source": "Tom Cargill (Bell Labs)。Jon Bentley が『Programming Pearls』の回「Bumper-Sticker Computer Science」(CACM 28(9), 1985年9月) で「Rule of Credibility（信憑性の法則）」の名で広めた。"
     }
   },
   {
@@ -3708,25 +3708,25 @@ export const laws: Law[] = [
       "title": "Normal Accident Theory",
       "concept": "In complex, tightly coupled systems, accidents are built into the structure.",
       "stance": "Loosen the coupling before you add more safeguards",
-      "mechanism": "In systems that are both interactively complex and tightly coupled, small independent failures interact in ways no designer anticipated and propagate faster than operators can intervene — so accidents become a property of the structure, not bad luck.",
+      "mechanism": "In systems that are both interactively complex and tightly coupled, small independent failures interact in ways no designer anticipated and propagate faster than operators can intervene — so accidents become a property of the structure, not bad luck. Adding redundancy does not escape this. Scott Sagan notes that \"each additional engine on an aircraft both increases the likelihood that the redundant engine will keep the plane in the air if all others fail in flight and increases the probability that a single engine will cause an accident\", because \"[i]n complex systems, independence in theory (or in design) is not necessarily independence in fact.\"",
       "counter": {
         "name": "High-Reliability Organizations",
         "note": "organizations such as aircraft carriers and air-traffic control run tightly coupled, complex systems with very few accidents, through redundancy, deference to expertise and constant attention to small failures"
       },
       "guideline": "Reduce coupling — add buffers, timeouts, bulkheads, and circuit breakers — and cut complexity before adding more safety interlocks, which themselves add interactions.",
-      "source": "Charles Perrow, *Normal Accidents: Living with High-Risk Technologies* (Basic Books, 1984)."
+      "source": "Charles Perrow, *Normal Accidents: Living with High-Risk Technologies* (Basic Books, 1984). Scott D. Sagan, \"The Problem of Redundancy Problem: Why More Nuclear Security Forces May Produce Less Nuclear Security\" (*Risk Analysis* 24(4), 2004) — redundancy as a source of common-mode errors."
     },
     "ja": {
       "title": "通常事故理論",
       "concept": "複雑で密に結合したシステムでは、事故は構造そのものから生じる。",
       "stance": "安全装置を足す前に、結合を緩める",
-      "mechanism": "相互作用が複雑で、しかも密に結合した系では、独立した小さな故障が設計者の予想しない形で絡み合い、運用者が手を打つより速く広がる。そのため事故は運の悪さではなく、構造がもつ性質になる。",
+      "mechanism": "相互作用が複雑で、しかも密に結合した系では、独立した小さな故障が設計者の予想しない形で絡み合い、運用者が手を打つより速く広がる。そのため事故は運の悪さではなく、構造がもつ性質になる。冗長化も例外ではない。Scott Sagan によれば、航空機にエンジンを1基足すと、ほかが止まっても飛び続けられる見込みは上がるが、どれか1基が事故を起こす確率も上がる。「複雑なシステムでは、理論上（設計上）の独立は、必ずしも実際の独立ではない」からだ。",
       "counter": {
         "name": "高信頼性組織（HRO）",
         "note": "空母や航空管制のような組織は、冗長性、専門性への敬意、小さな失敗への絶え間ない注意によって、密結合で複雑な系をごく少ない事故で動かしている"
       },
       "guideline": "安全のための連動装置を足す前に、バッファ、タイムアウト、バルクヘッド、サーキットブレーカで結合を緩め、複雑さを減らす。連動装置そのものも相互作用を増やす。",
-      "source": "Charles Perrow『Normal Accidents: Living with High-Risk Technologies』(Basic Books, 1984)。"
+      "source": "Charles Perrow『Normal Accidents: Living with High-Risk Technologies』(Basic Books, 1984)。冗長化が共通モード故障を生む点は Scott D. Sagan「The Problem of Redundancy Problem: Why More Nuclear Security Forces May Produce Less Nuclear Security」(*Risk Analysis* 24(4), 2004) から。"
     }
   },
   {
@@ -6845,25 +6845,25 @@ export const laws: Law[] = [
       "title": "Rule of Least Power",
       "concept": "The more powerful the language that data, configuration or rules are written in, the less anything else can analyse, transform or reuse them.",
       "stance": "Write it as data first, and reach for code only when data runs out",
-      "mechanism": "The W3C TAG finding states it as \"Powerful languages inhibit information reuse.\" Languages range from plain description such as HTML or the contents of a database, through limited logic such as access control lists and regular expressions, to imperative, Turing-complete languages such as Java or C. The price of that power is that \"you typically cannot determine what a program in a Turing-complete language will do without actually running it.\" Information in a simple declarative form can be styled, indexed and analysed by tools its author never planned for. The finding contrasts weather data published in RDF, which a user can turn into a table, average or plot, with the same data inside a Java applet, which a search engine, without other information, cannot even tell is about weather. Less powerful languages are also usually easier to secure, and the security problems they do have are easier to find.",
+      "mechanism": "The W3C TAG finding states it as \"Powerful languages inhibit information reuse.\" Languages range from plain description such as HTML or the contents of a database, through limited logic such as access control lists and regular expressions, to imperative, Turing-complete languages such as Java or C. The price of that power is that \"you typically cannot determine what a program in a Turing-complete language will do without actually running it.\" Information in a simple declarative form can be styled, indexed and analysed by tools its author never planned for. The finding contrasts weather data published in RDF, which a user can turn into a table, average or plot, with the same data inside a Java applet, which a search engine, without other information, cannot even tell is about weather. Less powerful languages are also usually easier to secure, and the security problems they do have are easier to find. Nor does Turing-completeness make anything easy: Alan Perlis warned in 1982, \"Beware of the Turing tar-pit in which everything is possible but nothing of interest is easy.\"",
       "counter": {
         "name": "Embrace Programmatic Configuration",
         "note": "the Borg, Omega and Kubernetes authors at Google found that configuration-management systems \"tend to invent a domain-specific configuration language that (eventually) becomes Turing complete\", with weaker tools such as debuggers and unit test frameworks; their answer is to \"embrace the inevitability of programmatic configuration\": keep the data in a simple format such as JSON or YAML and change it with a real programming language (ACM Queue, 2016)"
       },
       "guideline": "For configuration, policy and published data, start with a declarative format such as plain JSON or a schema-checked YAML file, and move up one step at a time: a restricted expression language such as CEL or a regular expression before a general-purpose language. When a declarative file starts growing conditionals, loops or templating by convention, stop and choose a language on purpose, restricted or general, instead of letting the format turn into one. Logic that really is a program belongs in code.",
-      "source": "Tim Berners-Lee & Noah Mendelsohn (eds.), *The Rule of Least Power* (W3C TAG Finding, 23 February 2006) — the principle, the range of languages, the weather example and the quotes; adapted from the Principle of Least Power in Berners-Lee's *Axioms of Web Architecture* (1998). Brendan Burns, Brian Grant, David Oppenheimer, Eric Brewer & John Wilkes, *Borg, Omega, and Kubernetes* (ACM Queue 14(1), 2016) — the counter-force."
+      "source": "Tim Berners-Lee & Noah Mendelsohn (eds.), *The Rule of Least Power* (W3C TAG Finding, 23 February 2006) — the principle, the range of languages, the weather example and the quotes; adapted from the Principle of Least Power in Berners-Lee's *Axioms of Web Architecture* (1998). Brendan Burns, Brian Grant, David Oppenheimer, Eric Brewer & John Wilkes, *Borg, Omega, and Kubernetes* (ACM Queue 14(1), 2016) — the counter-force. Alan J. Perlis, \"Epigrams on Programming\" (SIGPLAN Notices 17(9), September 1982), epigram 54 — the Turing tar-pit."
     },
     "ja": {
       "title": "最小パワーの原則",
       "concept": "データ、設定、ルールを書く言語が強力になるほど、ほかのものがそれを分析し、変換し、再利用することは難しくなる。",
       "stance": "まずデータとして書き、足りなくなってからコードにする",
-      "mechanism": "W3C の TAG（技術アーキテクチャグループ）は所見『The Rule of Least Power』で「強力な言語は情報の再利用を妨げる」と述べる。言語には幅がある。HTML やデータベースの中身のような純粋な記述から、アクセス制御リストや正規表現のような限られた論理を経て、Java や C のような命令型でチューリング完全な言語まで並ぶ。強さの代わりに失うものがある。「チューリング完全な言語のプログラムが何をするかは、ふつう実際に動かしてみないと分からない」。単純で宣言的な形で書かれた情報は、作者が想定しなかった道具でも見た目を変え、索引を作り、分析できる。所見は、RDF で公開された気象データと、同じデータを載せた Java アプレットを比べる。前者は利用者が表にし、平均をとり、グラフにできる。後者だと、検索エンジンはほかに手がかりがなければ、気象のデータかどうかさえ分からない。強力でない言語はふつう安全にしやすく、残るセキュリティの問題も見つけやすい。",
+      "mechanism": "W3C の TAG（技術アーキテクチャグループ）は所見『The Rule of Least Power』で「強力な言語は情報の再利用を妨げる」と述べる。言語には幅がある。HTML やデータベースの中身のような純粋な記述から、アクセス制御リストや正規表現のような限られた論理を経て、Java や C のような命令型でチューリング完全な言語まで並ぶ。強さの代わりに失うものがある。「チューリング完全な言語のプログラムが何をするかは、ふつう実際に動かしてみないと分からない」。単純で宣言的な形で書かれた情報は、作者が想定しなかった道具でも見た目を変え、索引を作り、分析できる。所見は、RDF で公開された気象データと、同じデータを載せた Java アプレットを比べる。前者は利用者が表にし、平均をとり、グラフにできる。後者だと、検索エンジンはほかに手がかりがなければ、気象のデータかどうかさえ分からない。強力でない言語はふつう安全にしやすく、残るセキュリティの問題も見つけやすい。チューリング完全だからといって、使いやすくなるわけでもない。Alan Perlis は1982年に「チューリングのタールピットに気をつけよ。そこでは何でもできるが、面白いことは何ひとつ簡単ではない」と書いた。",
       "counter": {
         "name": "プログラムで書く設定を受け入れる",
         "note": "Google で Borg、Omega、Kubernetes を作った著者たちによれば、設定管理の仕組みは「やがてチューリング完全になる」設定用の独自言語を作りがちで、その言語はデバッガや単体テストの枠組みのような道具が弱い。彼らの答えは、プログラムで書く設定は避けられないと受け入れることだ。データは JSON や YAML のような単純な形式に置き、それを変えるのは本物のプログラミング言語でやる（ACM Queue, 2016年）"
       },
       "guideline": "設定、ポリシー、公開するデータは、素の JSON やスキーマで検証する YAML のような宣言的な形式から始め、一段ずつ上げる。汎用言語の前に、CEL のような制限された式言語や正規表現を検討する。宣言的なファイルに、取り決めだけで条件分岐やループやテンプレートを持ち込み始めたら、そこで止めて、制限された言語か汎用言語かを意図して選ぶ。形式がなし崩しに言語になっていくのを放っておかない。本当にプログラムであるロジックはコードに書く。",
-      "source": "Tim Berners-Lee & Noah Mendelsohn 編『The Rule of Least Power』(W3C TAG Finding, 2006年2月23日)。原則、言語の幅、気象データの例、引用の出典。Berners-Lee『Axioms of Web Architecture』(1998) の Principle of Least Power をもとにしている。対抗原理は Brendan Burns, Brian Grant, David Oppenheimer, Eric Brewer & John Wilkes『Borg, Omega, and Kubernetes』(ACM Queue 14(1), 2016) から。"
+      "source": "Tim Berners-Lee & Noah Mendelsohn 編『The Rule of Least Power』(W3C TAG Finding, 2006年2月23日)。原則、言語の幅、気象データの例、引用の出典。Berners-Lee『Axioms of Web Architecture』(1998) の Principle of Least Power をもとにしている。対抗原理は Brendan Burns, Brian Grant, David Oppenheimer, Eric Brewer & John Wilkes『Borg, Omega, and Kubernetes』(ACM Queue 14(1), 2016) から。チューリングのタールピットは Alan J. Perlis「Epigrams on Programming」(SIGPLAN Notices 17(9), 1982年9月) の54番。"
     }
   }
 ];
