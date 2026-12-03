@@ -83,6 +83,7 @@ situations:
       - shirky-principle
       - mcnamara-fallacy
       - twymans-law
+      - incentive-compatibility
   - key: cannot-decide
     en: The decision is stuck
     ja: 決めきれない
@@ -112,6 +113,7 @@ situations:
       - psychological-safety
       - heisenbug-hypothesis
       - bad-fix-injection
+      - metastable-failures
   - key: reliability-vs-speed
     en: Reliability versus shipping speed
     ja: 信頼性と開発速度がぶつかる
@@ -138,6 +140,7 @@ situations:
       - kingmans-formula
       - wheel-of-reincarnation
       - synchronization-of-periodic-messages
+      - tragedy-of-the-commons
   - key: legacy-code
     en: Deleting or rewriting old code
     ja: 古いコードを消す・作り直す
@@ -170,6 +173,8 @@ situations:
       - rule-of-least-power
       - zero-one-infinity-rule
       - eliza-effect
+      - incentive-compatibility
+      - tragedy-of-the-commons
   - key: new-product
     en: Starting something new
     ja: 新しいものを作り始める
@@ -185,6 +190,7 @@ situations:
       - most-ideas-fail
       - no-silver-bullet
       - dogfooding
+      - optimizers-curse
   - key: choosing-tech
     en: Choosing a technology
     ja: 技術を選ぶ
@@ -197,6 +203,7 @@ situations:
       - rule-of-least-power
       - wheel-of-reincarnation
       - no-silver-bullet
+      - optimizers-curse
   - key: distributed
     en: Building a distributed system
     ja: 分散システムを組む
@@ -212,6 +219,7 @@ situations:
       - end-to-end-arguments
       - heisenbug-hypothesis
       - synchronization-of-periodic-messages
+      - metastable-failures
   - key: access-control
     en: Designing permissions and secrets
     ja: 権限と秘密を設計する
@@ -242,6 +250,7 @@ situations:
       - working-backwards
       - last-responsible-moment
       - mcnamara-fallacy
+      - optimizers-curse
   - key: overloaded
     en: Too much work, too many interruptions
     ja: 仕事と割り込みが多すぎる
@@ -1090,6 +1099,7 @@ laws:
       - genchi-genbutsu
       - mcnamara-fallacy
       - twymans-law
+      - incentive-compatibility
     en:
       title: Goodhart's Law
       concept: A number stops measuring well once people are rewarded for moving it.
@@ -1358,6 +1368,7 @@ laws:
       - most-ideas-fail
       - mcnamara-fallacy
       - twymans-law
+      - optimizers-curse
     en:
       title: Survivorship Bias
       concept: Conclusions drawn only from successes ignore the failures that used the same strategy.
@@ -1432,6 +1443,7 @@ laws:
     see_also:
       - goodharts-law
       - jevons-paradox
+      - incentive-compatibility
     en:
       title: Cobra Effect
       concept: An incentive meant to reduce a problem rewards people for producing more of it.
@@ -1589,6 +1601,7 @@ laws:
       - ringelmann-effect
       - blameless-postmortem
       - bus-factor
+      - tragedy-of-the-commons
     en:
       title: Bystander Effect
       concept: The more people who see a problem, the less likely any one of them is to act on it.
@@ -3568,6 +3581,7 @@ laws:
       - constant-work
       - fallacies-of-distributed-computing
       - heisenbug-hypothesis
+      - metastable-failures
     en:
       title: Static Stability
       concept: |-
@@ -3613,6 +3627,7 @@ laws:
       - ironies-of-automation
       - chaos-engineering
       - heisenbug-hypothesis
+      - metastable-failures
     en:
       title: Avoid Fallback
       concept: |-
@@ -3656,6 +3671,7 @@ laws:
       - avoid-fallback
       - zero-one-infinity-rule
       - synchronization-of-periodic-messages
+      - metastable-failures
     en:
       title: Constant Work
       concept: |-
@@ -3695,6 +3711,7 @@ laws:
       - goodharts-law
       - you-build-it-you-run-it
       - context-not-control
+      - tragedy-of-the-commons
     en:
       title: Mechanisms, Not Good Intentions
       concept: |-
@@ -4878,6 +4895,7 @@ laws:
       - cost-of-delay
       - working-backwards
       - wicked-problems
+      - optimizers-curse
     en:
       title: Most Ideas Fail
       concept: |-
@@ -4918,6 +4936,7 @@ laws:
       - parkinsons-law
       - makers-schedule
       - synchronization-of-periodic-messages
+      - metastable-failures
     en:
       title: Kingman's Formula
       concept: As a server's utilization approaches 100%, the time work spends waiting for it climbs steeply, and variability in arrivals and service multiplies the climb.
@@ -5036,6 +5055,7 @@ laws:
       - survivorship-bias
       - most-ideas-fail
       - mcnamara-fallacy
+      - optimizers-curse
     en:
       title: Twyman's Law
       concept: When real effects that large are rare, a metric that moves surprisingly far is more often a bug in the measurement or the analysis than a real effect.
@@ -5118,6 +5138,7 @@ laws:
       - leaky-abstractions
       - fallacies-of-distributed-computing
       - wheel-of-reincarnation
+      - incentive-compatibility
     en:
       title: End-to-End Arguments
       concept: A function that only the endpoints can get fully right has to be built at the endpoints anyway, so building it into the layers below mostly adds cost.
@@ -5273,6 +5294,7 @@ laws:
       - chaos-engineering
       - swiss-cheese-model
       - synchronization-of-periodic-messages
+      - metastable-failures
     en:
       title: Heisenbug Hypothesis
       concept: Software that has been tested and has run in production for a while fails, by Jim Gray's conjecture, mostly on rare conditions of timing, load or hardware, so a retry from a clean state often succeeds; the bugs that fail every time are the ones redundancy cannot hide.
@@ -5314,6 +5336,7 @@ laws:
       - kingmans-formula
       - tail-at-scale
       - heisenbug-hypothesis
+      - metastable-failures
     en:
       title: Synchronization of Periodic Messages
       concept: Periodic work on separate machines (timers, polls, routing updates, retries, scheduled jobs) does not stay spread out on its own; weak coupling and shared triggers pull it into step, and the switch from smooth to spiky load is abrupt.
@@ -5642,3 +5665,173 @@ laws:
         2026年2月、GitHub の Ashley Wolf は、オープンソースはいま独自の終わらない九月を迎えていると書いた。メーリングリストの時代には、コントリビュータはパッチを送る前に「購読し、しばらく読むだけで過ごし、文化を理解」しなければならなかった、と彼女は書く。いまは「新しい利用者だけではない。投稿の量そのものだ」。GitHub はすでに、メンテナがプルリクエストの作成をコラボレーターに限ったり、プルリクエストを完全に止めたりできるリポジトリ単位の設定と、一時的なやり取りの制限を出していた。プルリクエストを開く前に紐づいた issue を求めるといった門も検討していた。記事はこうも書いている。「制限は、善意で動く初めてのコントリビュータに不釣り合いに重くのしかかることがある」。
       source: |-
         Dave Fischer の alt.folklore.computers への投稿 (Usenet, 1994年1月)。"September 1993 will go down in net.history as the September that never ended." の出典。毎年の新入生の波と 1993年9月の AOL の話は Jargon File の項目「September that never ended」による。新人と、非公式な社会化の話は Robert E. Kraut, Moira Burke, John Riedl & Paul Resnick「The Challenges of Dealing with Newcomers」、Robert E. Kraut & Paul Resnick『Building Successful Online Communities』(MIT Press, 2012) から。引用は Kraut, Burke & Riedl による出版前の原稿「Dealing with Newcomers」による。NoSleep の事例は Charles Kiene, Andrés Monroy-Hernández & Benjamin Mako Hill『Surviving an "Eternal September": How an Online Community Managed a Surge of Newcomers』(CHI, 2016)。Reddit の10のコミュニティは Zhiyuan Lin, Niloufar Salehi, Bowen Yao, Yiqi Chen & Michael S. Bernstein『Better When It Was Smaller? Community Content and Behavior After Massive Growth』(ICWSM, 2017)。対抗原理は Aaron Halfaker, R. Stuart Geiger, Jonathan T. Morgan & John Riedl『The Rise and Decline of an Open Collaboration System: How Wikipedia's Reaction to Popularity Is Causing Its Decline』(American Behavioral Scientist 57(5), 2013) から。事例は Ashley Wolf「Welcome to the Eternal September of open source. Here's what we plan to do for maintainers.」(The GitHub Blog, 2026年2月12日) による。対抗原理の名前は Wikipedia のガイドライン「Please do not bite the newcomers」から。
+  - slug: incentive-compatibility
+    tag: incentives
+    source_url: https://www.nobelprize.org/uploads/2018/06/advanced-economicsciences2007.pdf
+    example_url: "https://research.google.com/pubs/archive/43438.pdf"
+    see_also:
+      - goodharts-law
+      - cobra-effect
+      - tragedy-of-the-commons
+      - end-to-end-arguments
+    en:
+      title: Incentive Compatibility
+      concept: |-
+        When a shared allocator hands out resources according to what each user reports about their own needs, the reports drift toward whatever wins the most, unless telling the truth is each user's best move.
+      stance: Before you trust a self-report, ask what the reporter gains by shading it
+      mechanism: |-
+        Hurwicz treated an economic mechanism as an exchange of messages: each participant starts out knowing only about itself, sends a message, and a fixed rule turns everyone's messages into an outcome. The 2007 prize committee put the catch plainly: "There is no presumption that the agents will tell the truth; they will be truthful only if it is in their self-interest." Samuelson had seen it for public goods, where "it is in the selfish interest of each person to give false signals", and in his Nobel lecture Hurwicz, formalising Samuelson's point about one such mechanism, wrote that "if all other players have told the truth, and it is now your turn, you will in general gain by misrepresenting your preferences." Hurwicz (1972) introduced the property that removes the temptation; in the committee's formulation, a mechanism is incentive-compatible if it is a dominant strategy for each participant to report his private information truthfully. A scheduler, a quota system and a severity field are mechanisms of this kind, and the people filling in the request are the only ones who know what they need. Unlike a measure in Goodhart's Law, the number here is the reporter's own private information: nobody else can check it before the allocation is made. The DRF authors, drawing on anecdotal evidence from cloud operators, write that "it is common for users to attempt to manipulate schedulers": in one of Yahoo!'s Hadoop MapReduce datacenters a user who found the map slots contended launched all his jobs as long reduce phases that did, in his own code, the work MapReduce does in its map phase, and at another big search company that gave dedicated machines only to users who could guarantee high utilization, users sprinkled their code with infinite loops to inflate it. The fix is in the rule, not the users: "DRF is strategy-proof, as a user cannot increase her allocation by lying about her requirements", and Savage and his co-authors showed how to modify TCP so that "a receiver can only reduce the data transfer rate by misbehaving, thereby eliminating the incentive to do so." Truthfulness has a price: according to the committee, Hurwicz (1972) also proved that, under some weak assumptions, no incentive-compatible mechanism in a standard exchange economy that leaves nobody worse off for taking part can produce Pareto-optimal outcomes.
+      counter:
+        name: Cooperation Through Reciprocity
+        note: |-
+          when the same people will deal with each other again, cooperation can hold without a rule that forces it; Axelrod and Hamilton show that once TIT FOR TAT, "cooperation based on reciprocity", is established, "it can resist invasion by any possible mutant strategy provided that the individuals who interact have a sufficiently large probability, w, of meeting again", while for two individuals "destined never to meet again" the only solution is to defect always; by this entry's reading, a few teams who share a cluster and meet every week can take each other's requests at their word and answer padding in the next round, at less cost than building the mechanism (Science, 1981)
+      guideline: |-
+        List every number users report that decides what they get: CPU and memory requests, quota, job priority, ticket severity. For each one, ask what a user gains by overstating it, then make overstating cost the person who does it: charge quota against what is requested rather than what is used, reclaim what is requested but sits idle, and measure real usage instead of trusting the declared figure. Prefer allocation rules under which lying cannot help, such as DRF, to rules that reward whoever asks for the most. Where the users are anonymous or far away, as receivers on the Internet are, assume they will shade. Where a few teams who meet every week share the resource, skip the strategy-proof machinery: take their requests at their word, look at real usage together, and raise any padding at the next meeting, so that padding costs the padder in the next round.
+      example: |-
+        Google's 2015 paper on Borg, its cluster manager, says that although Google encourages users to buy no more quota than they need, many overbuy because it insulates them against future shortages, and Google responds by over-selling quota at lower priorities. Some users also request more resources than their tasks will use, because Borg will normally kill a task that uses more RAM or disk than it asked for. When early versions of Borg isolated tasks poorly, some users inflated their resource requests to reduce the number of tasks Borg could schedule next to theirs, lowering utilization; resource reclamation clawed back some of the surplus, but not all.
+      source: |-
+        Leonid Hurwicz, "On informationally decentralized systems", in C. B. McGuire & R. Radner (eds.), *Decision and Organization* (North-Holland, 1972) — the notion of incentive compatibility and the impossibility result, as summarised by the Prize Committee of the Royal Swedish Academy of Sciences, *Mechanism Design Theory: Scientific background on the Sveriges Riksbank Prize in Economic Sciences in Memory of Alfred Nobel 2007* (15 October 2007), which is also the source of the definition, "There is no presumption that the agents will tell the truth" and the Samuelson quotation. Leonid Hurwicz, *But Who Will Guard the Guardians?* (Prize Lecture, 8 December 2007) — "you will in general gain by misrepresenting your preferences". Ali Ghodsi, Matei Zaharia, Benjamin Hindman, Andy Konwinski, Scott Shenker & Ion Stoica, *Dominant Resource Fairness: Fair Allocation of Multiple Resource Types* (NSDI, 2011) — the Yahoo! and search-company anecdotes and strategy-proofness. Stefan Savage, Neal Cardwell, David Wetherall & Tom Anderson, *TCP Congestion Control with a Misbehaving Receiver* (ACM SIGCOMM Computer Communication Review 29(5), 1999) — the TCP modification that removes the incentive. Abhishek Verma, Luis Pedrosa, Madhukar Korupolu, David Oppenheimer, Eric Tune & John Wilkes, *Large-scale cluster management at Google with Borg* (EuroSys, 2015) — the example. The counter-force is Robert Axelrod & William D. Hamilton, *The Evolution of Cooperation* (Science 211(4489), 1981).
+    ja:
+      title: インセンティブ両立性
+      concept: 共有の資源を、利用者が自分について申告した内容で配る仕組みでは、申告はいちばん得になる方向へずれていく。正直に申告することが各自にとって最善の手になっていない限り、そうなる。
+      stance: 自己申告を信じる前に、ずらすと何が得かを問う
+      mechanism: |-
+        Hurwicz は経済のメカニズムを、メッセージのやりとりとして捉えた。参加者ははじめ、それぞれ自分のことしか知らず、メッセージを送る。決まった規則が、全員のメッセージから結果を決める。2007年の選考委員会は、その落とし穴をはっきり書いている。「エージェントが真実を語るという前提はない。真実を語るのは、それが自分の利益になるときだけだ」。Samuelson は公共財についてこれに気づいていた。「誰にとっても、偽りの信号を送ることが利己的な利益になる」。Hurwicz 自身もノーベル賞講演で、そうしたメカニズムの一つについての Samuelson の指摘を定式化し、「ほかの全員が真実を告げていて、いまあなたの番なら、たいていは自分の選好を偽ったほうが得をする」と書いている。この誘惑を消す性質を持ち込んだのは、Hurwicz の1972年の論文だ。委員会の言い方では、自分の私的な情報を正直に報告することがどの参加者にとっても支配戦略になっているとき、そのメカニズムはインセンティブ両立的だという。スケジューラ、クォータの仕組み、重大度の欄はどれもこの種のメカニズムで、自分に何が要るかを知っているのは申請を書く本人だけだ。グッドハートの法則の指標と違い、ここでの数字は申告する本人しか知らない私的な情報で、割り当てを決める前に誰かが確かめることはできない。DRF の著者らはクラウド運用者から聞いた話をもとに、「利用者がスケジューラを操作しようとするのはよくあることだ」と書く。Yahoo! のある Hadoop MapReduce データセンターでは、map のスロットが混んでいると気づいた利用者が、自分のジョブをすべて長い reduce フェーズとして投入し、MapReduce が map フェーズでやる仕事をその中で自前でこなした。高い利用率を約束できる利用者にだけ専用マシンを与えた別の大手検索企業では、利用者が利用率をかさ上げするためにコードのあちこちへ無限ループを仕込んだ。直すのは利用者ではなく規則のほうだ。「DRF は耐戦略的だ。利用者が要求について嘘をついても、自分の割り当てを増やせない」。Savage らは TCP の直し方を示し、「受信側は不正をしても転送速度を下げることしかできず、不正をする動機がなくなる」ようにした。正直さにも代価がある。委員会によれば、Hurwicz は同じ論文で、いくつかの弱い仮定のもとで、標準的な交換経済では、参加して損をする人を出さないインセンティブ両立的なメカニズムで、パレート最適な結果を出せるものはないことも証明した。
+      counter:
+        name: 互恵による協力
+        note: |-
+          同じ相手とまた付き合うことになるなら、協力を強制する規則がなくても、協力は続きうる。Axelrod と Hamilton は、「互恵にもとづく協力」である TIT FOR TAT がいったん定着すれば、「互いに関わる個体がふたたび出会う確率 w が十分に大きい限り、どんな突然変異の戦略の侵入にも耐えられる」ことを示した。一方で「二度と出会わない」二者にとっては、常に裏切るのが唯一の解だ。本項の読みでは、毎週顔を合わせる数チームでクラスタを分け合うなら、仕組みを作るより、申告をそのまま受けて水増しには次の回で応えるほうが安くつく（Science, 1981年）
+      guideline: |-
+        利用者が申告し、それで取り分が決まる数字をすべて書き出す。CPU とメモリの要求量、クォータ、ジョブの優先度、チケットの重大度などだ。それぞれについて、多めに申告すると何が得かを考え、多めに申告した本人に代価がかかるようにする。クォータは使った量でなく要求した量で差し引く。要求したまま使っていない分は回収する。申告された数字を信じるのでなく、実際の使用量を測る。割り当ての規則は、多く求めた人ほど得をするものより、DRF のように嘘をついても得をしないものを選ぶ。インターネット上の受信側のように、利用者が匿名か遠い相手なら、申告はずらされると考える。毎週顔を合わせる数チームで資源を分け合うなら、耐戦略的な仕組みまでは作らない。申告はそのまま受け、実際の使用量を一緒に見て、水増しがあれば次の場で取り上げる。水増しすれば次の回で本人が損をする形にしておく。
+      example: |-
+        Google が2015年に発表したクラスタ管理システム Borg の論文によれば、Google は必要以上のクォータを買わないよう利用者に勧めているが、将来の不足に備えられるので多くの利用者は買いすぎる。Google は低い優先度のクォータを売りすぎることで、これに対応している。タスクが実際に使うより多くの資源を要求する利用者もいる。要求より多くの RAM やディスクを使ったタスクを、Borg はふつう強制終了するからだ。初期の Borg はタスクの隔離が弱く、一部の利用者は自分のタスクの隣に置かれるタスクを減らすために資源の要求をかさ上げし、利用率を下げた。資源の回収で余った分の一部は取り戻せたが、すべてではなかった。
+      source: |-
+        Leonid Hurwicz「On informationally decentralized systems」、C. B. McGuire & R. Radner 編『Decision and Organization』(North-Holland, 1972)。インセンティブ両立性の概念と不可能性の結果の出典で、本項はスウェーデン王立科学アカデミーの賞選考委員会『Mechanism Design Theory: Scientific background on the Sveriges Riksbank Prize in Economic Sciences in Memory of Alfred Nobel 2007』(2007年10月15日) の要約による。定義、"There is no presumption that the agents will tell the truth"、Samuelson の引用も同じ文書から。Leonid Hurwicz『But Who Will Guard the Guardians?』(ノーベル賞講演, 2007年12月8日)。"you will in general gain by misrepresenting your preferences" の出典。Ali Ghodsi, Matei Zaharia, Benjamin Hindman, Andy Konwinski, Scott Shenker & Ion Stoica『Dominant Resource Fairness: Fair Allocation of Multiple Resource Types』(NSDI, 2011)。Yahoo! と検索企業の話、耐戦略性の出典。Stefan Savage, Neal Cardwell, David Wetherall & Tom Anderson『TCP Congestion Control with a Misbehaving Receiver』(ACM SIGCOMM Computer Communication Review 29(5), 1999)。不正の動機をなくす TCP の改変の出典。Abhishek Verma, Luis Pedrosa, Madhukar Korupolu, David Oppenheimer, Eric Tune & John Wilkes『Large-scale cluster management at Google with Borg』(EuroSys, 2015)。事例の出典。対抗原理は Robert Axelrod & William D. Hamilton『The Evolution of Cooperation』(Science 211(4489), 1981) から。
+  - slug: tragedy-of-the-commons
+    tag: incentives
+    source_url: https://doi.org/10.1126/science.162.3859.1243
+    example_url: "https://diff.wikimedia.org/2025/04/01/how-crawlers-impact-the-operations-of-the-wikimedia-projects/"
+    see_also:
+      - incentive-compatibility
+      - mechanisms-not-good-intentions
+      - bystander-effect
+    en:
+      title: Tragedy of the Commons
+      concept: |-
+        When a resource is open to everyone and nobody manages it, each user keeps the whole gain from using a little more while the cost is spread over all of them, so use keeps growing until the resource is worse for everyone.
+      stance: Expect a shared resource with no rules to be used up faster than anyone meant
+      mechanism: |-
+        Hardin took the scenario from William Forster Lloyd's 1833 pamphlet and opened it with "Picture a pasture open to all." Each herdsman asks what one more animal is worth to him. He receives all the proceeds from selling it, so his gain is nearly +1, but "the effects of overgrazing are shared by all the herdsmen", so his part of the loss is "only a fraction of -1." Every herdsman reaches the same answer, and "Freedom in a commons brings ruin to all." Pollution is the same sum in reverse: each polluter's share of the cost of the waste he discharges into the commons is less than the cost of treating it first. Asking people to hold back rewards whoever ignores the request: "we accept compulsory taxes because we recognize that voluntary taxes would favor the conscienceless." Besides private property "or something formally like it", Hardin's remedy was "mutual coercion, mutually agreed upon by the majority of the people affected", on the model of parking meters: "Not prohibition, but carefully biased options are what we offer him." In 1998 he wrote that "to judge from the critical literature, the weightiest mistake" in the essay "was the omission of the modifying adjective 'unmanaged.'" A shared CI runner pool, a staging database, a team's cloud account and a free public API behave the same way when nobody manages them: each job, query or crawler keeps its own speed-up and spreads its cost over everyone else. The NTP Pool Project says it was started in 2003 "as a response to the rapidly increasing resource consumption at the popular NTP servers and the problem of these servers then closing their operations."
+      counter:
+        name: Governing the Commons
+        note: |-
+          users who can talk to each other often govern a shared resource themselves, without an owner or a regulator; Ostrom writes that "Public investigators purposely keep prisoners separated so they cannot communicate. The users of a common-pool resource are not so limited.", and of the case studies her team analysed she reports that "In all self-organized systems, we found that users had created boundary rules", along with rules for dividing what the resource yields, monitoring and local sanctions; the bleak prediction found "substantial support" where people "do not know one another, cannot communicate effectively" (Nobel lecture, 2009)
+      guideline: |-
+        For each shared resource (CI runners, a staging environment, a shared database, a team cloud account, a public API), name who sets its rules and write down three of them: who may use it, how much one user may take at a time (a quota, a rate limit, a concurrency cap), and what happens to whoever goes over, starting mild and getting stricter on repeat. Show usage per team or per client so the cost lands on whoever causes it, and give each large outside user its own key or endpoint, as the NTP Pool does with its vendor zones. When the users are a few teams who talk to each other, let them write these rules together rather than handing them down; when they are anonymous or outside, such as crawlers or devices in the field, set the limits yourself before you publish the endpoint.
+      example: |-
+        In April 2025 the Wikimedia Foundation reported that, since January 2024, bandwidth used for downloading multimedia had grown by 50%, largely from automated programs scraping Wikimedia Commons images to feed AI models. At least 65% of the traffic reaching its core datacenters, the most expensive kind to serve, came from bots, although bots made up about 35% of pageviews; the higher baseline, the post says, leaves less room for surges such as the one after Jimmy Carter's death in December 2024, when many people playing a 1.5-hour video of his 1980 debate with Ronald Reagan doubled the network traffic and for about an hour a few of Wikimedia's connections to the Internet filled up entirely. The Foundation summed it up as "Our content is free, our infrastructure is not" and set out to put boundaries around automatic content consumption.
+      source: |-
+        Garrett Hardin, *The Tragedy of the Commons* (Science 162(3859), 1968) — the pasture, the herdsman's sum, pollution, voluntary taxes, mutual coercion and parking meters; the essay's own subject is population growth, where it argues for "relinquishing the freedom to breed"; this entry uses only its model of the commons. Hardin credits the scenario to William Forster Lloyd's pamphlet of 1833. Garrett Hardin, *Extensions of "The Tragedy of the Commons"* (Science 280(5364), 1998) — the missing word "unmanaged". NTP Pool Project, *The NTP Pool for vendors* (ntppool.org) — why the pool was started, and its vendor zones. Birgit Mueller, Chris Danis & Giuseppe Lavagetto (Wikimedia Foundation), *How crawlers impact the operations of the Wikimedia projects* (Diff, 1 April 2025) — the example. The counter-force is Elinor Ostrom, *Beyond Markets and States: Polycentric Governance of Complex Economic Systems* (Prize Lecture, 8 December 2009), which also lists the updated design principles from her *Governing the Commons* (Cambridge University Press, 1990); the "do not know one another" line is her quotation of Elinor Ostrom, Roy Gardner & James Walker, *Rules, Games, and Common-Pool Resources* (University of Michigan Press, 1994).
+    ja:
+      title: 共有地の悲劇
+      concept: 誰にでも開かれ、誰も管理していない資源では、少し多く使った得は使った本人がすべて受け取り、費用は全員に薄く広がる。だから使う量は増え続け、やがて資源は全員にとって悪くなる。
+      stance: ルールのない共有資源は、使いすぎられると見ておく
+      mechanism: |-
+        Hardin は William Forster Lloyd の1833年の小冊子から筋書きを借り、「誰にでも開かれた牧草地を思い浮かべてほしい」と書き出した。牛飼いはそれぞれ、牛をもう一頭増やすと自分にどれだけ得かを考える。売った代金はすべて自分のものなので、得はほぼ +1 になる。だが「過放牧の影響は牛飼い全員で分け合う」ので、その牛飼いが負う損は「-1 のほんの一部にすぎない」。どの牛飼いも同じ答えにたどり着き、「共有地での自由は、全員に破滅をもたらす」。汚染は同じ計算の裏返しだ。共有地に流した廃棄物の費用のうち自分が負う分は、先に処理する費用より小さい。控えるよう頼むだけでは、頼みを聞かない者が得をする。「自発的な税は良心のない者を利するとわかっているから、私たちは強制的な税を受け入れる」。Hardin は私有財産「あるいはそれに形の上で似たもの」のほかに、「影響を受ける人々の大多数が合意した、相互の強制」を処方に挙げ、手本にパーキングメーターを使った。「禁止ではなく、注意深く傾けた選択肢」を差し出す。1998年に Hardin は、批判の文献から判断すると、元の論文の「いちばん重い誤り」は「管理されていない」という形容詞を落としたことだったと書いた。共有の CI ランナー、ステージングのデータベース、チームのクラウドアカウント、無料の公開 API も、誰も管理していなければ同じように動く。ジョブもクエリもクローラも、速くなった分は自分のものにし、費用はほかの全員に広げる。NTP Pool Project は、自分たちが2003年に始まったのは「人気の NTP サーバで資源の消費が急速に増え、それらのサーバが運用をやめていくという問題への対応」だったと書いている。
+      counter:
+        name: コモンズを治める
+        note: |-
+          互いに話し合える利用者は、持ち主や規制する役所がいなくても、共有の資源を自分たちで治めることが多い。Ostrom は「取調官は、囚人どうしが話せないようわざと引き離しておく。共有資源の利用者には、そんな制約はない」と書く。彼女のチームが分析した事例研究について、彼女は「自分たちで組織した仕組みではどれも」利用者が誰が使えるかの境界のルール、資源から得られる分の分け方のルール、監視、地元での制裁を自ら作っていたと書く。人々が「互いを知らず、うまく話し合えない」場合には、悲観的な予測が「かなりの支持」を得た（ノーベル賞講演, 2009年）
+      guideline: |-
+        共有の資源（CI ランナー、ステージング環境、共有データベース、チームのクラウドアカウント、公開 API）ごとに、ルールを決めるのが誰かをはっきりさせ、三つのルールを書く。誰が使えるか。一人が一度にどれだけ取れるか（クォータ、レート制限、同時実行数の上限）。超えた人がどうなるか。罰は軽く始め、繰り返すほど重くする。使用量はチームやクライアントごとに見えるようにし、費用が原因を作った側にかかるようにする。大口の外部利用者には、NTP Pool がベンダーゾーンでやっているように、専用のキーかエンドポイントを渡す。利用者が互いに話し合える数チームなら、ルールは上から渡さず一緒に書いてもらう。クローラや出荷済みの機器のように、利用者が匿名か外部なら、エンドポイントを公開する前に自分で上限を決める。
+      example: |-
+        2025年4月、Wikimedia Foundation は、2024年1月以降マルチメディアのダウンロードに使われる帯域が50%増え、その多くは AI モデルに画像を与えるために Wikimedia Commons を収集する自動プログラムによるものだと報告した。配信がいちばん高くつくコアデータセンターまで届くトラフィックの少なくとも65%がボットからで、ページビュー全体ではボットの割合は約35%にすぎない。記事によれば、底上げされた平常時の負荷のせいで急増に対応する余裕が減っている。2024年12月に Jimmy Carter が亡くなったあとは、多くの人が1980年の Ronald Reagan との討論会の1時間半の動画を再生してネットワークのトラフィックが平常の倍になり、約1時間、Wikimedia のインターネット接続のいくつかが完全に埋まった。Foundation はこれを「コンテンツは無料だが、インフラは無料ではない」とまとめ、自動的なコンテンツの消費に境界を設ける取り組みを始めた。
+      source: |-
+        Garrett Hardin『The Tragedy of the Commons』(Science 162(3859), 1968)。牧草地、牛飼いの損得の計算、汚染、自発的な税、相互の強制、パーキングメーターの出典。この論文の主題は人口の増加で、そこでは「産む自由を手放す」ことを説いている。本項が使うのは共有地のモデルだけだ。Hardin は、筋書きを William Forster Lloyd の1833年の小冊子から借りたと書いている。Garrett Hardin「Extensions of "The Tragedy of the Commons"」(Science 280(5364), 1998)。抜け落ちた "unmanaged" という語の出典。NTP Pool Project「The NTP Pool for vendors」(ntppool.org)。プールが始まった理由とベンダーゾーンの出典。Birgit Mueller, Chris Danis & Giuseppe Lavagetto (Wikimedia Foundation)「How crawlers impact the operations of the Wikimedia projects」(Diff, 2025年4月1日)。事例の出典。対抗原理は Elinor Ostrom『Beyond Markets and States: Polycentric Governance of Complex Economic Systems』(ノーベル賞講演, 2009年12月8日) から。講演は著書『Governing the Commons』(Cambridge University Press, 1990) の設計原理の改訂版も挙げている。「互いを知らず」の一文は、講演が引く Elinor Ostrom, Roy Gardner & James Walker『Rules, Games, and Common-Pool Resources』(University of Michigan Press, 1994) の言葉。
+  - slug: optimizers-curse
+    tag: decision
+    source_url: https://jimsmith.host.dartmouth.edu/wp-content/uploads/2022/04/The_Optimizers_Curse.pdf
+    example_url: "https://medium.com/airbnb-engineering/selection-bias-in-online-experimentation-c3d67795cceb"
+    see_also:
+      - survivorship-bias
+      - twymans-law
+      - most-ideas-fail
+    en:
+      title: Optimizer's Curse
+      concept: |-
+        When you choose the best-looking option from several noisy estimates, the winner's estimate is biased high even if every estimate was honest, so what you chose will on average do worse than the number that chose it.
+      stance: Expect the option you picked to fall short of the number that picked it
+      mechanism: |-
+        James Smith and Robert Winkler start from a decision analysis that estimates the value of each alternative and recommends the highest: "We show that if we take these value estimates at face value and select accordingly, we should expect the value of the chosen alternative to be less than its estimate, even if the value estimates are unbiased." Every estimate carries some error, and an alternative whose value happens to be overestimated is more likely to come out on top, so ranking picks up error along with value. In their simplest case, three alternatives of equal true value with independent, normally distributed, unbiased estimates, the top estimate overstates its true value by 85% of the estimates' standard deviation on average; with ten alternatives the gap is 154%. It shrinks as the true values pull apart and as the estimates get more accurate, and grows with the number of alternatives compared. In a simulation that took 38 decision analyses at Kodak as the truth, $487 million of value added, and gave each estimate an error of 10%, the average claimed value added came to $678 million. The disappointment comes "not because of any inherent bias in the estimates themselves, but because of the selection process itself." The authors call it an analogue of the winner's curse in auctions that potentially affects "all kinds of intelligent decision making", not only bidding. Their correction is Bayesian: combine each estimate with a prior and shrink it, more when it is noisy, and that can change the ranking, because "alternatives whose values are hard to estimate may be passed over by alternatives with lower, but more accurate, value estimates." Machine learning meets the same force when it tunes hyper-parameters: Cawley and Talbot show that optimising a noisy cross-validation score can over-fit the model selection step and gives an "optimistic bias" if the same data then reports performance, so "model selection must be treated as an integral part of the model fitting process". Unlike Twyman's Law, nothing here is a bug: every number can be honest, and the winner is still inflated.
+      counter:
+        name: Optimism Under Uncertainty
+        note: |-
+          when the same choice comes round again and each try teaches you something, give the options you know least about a bonus instead of marking them down; upper-confidence-bound selection ranks options by how good they could plausibly be, and Sutton and Barto write that "It would be better to select among the non-greedy actions according to their potential for actually being optimal, taking into account both how close their estimates are to being maximal and the uncertainties in those estimates" (Reinforcement Learning: An Introduction, 2nd ed., 2018); shrinkage pushes the other way and passes over exactly those options
+      guideline: |-
+        When you pick a winner from many candidates (A/B variants, benchmark runs, hyper-parameter settings, vendor bake-offs, competing proposals), do not report the winner's number as what you will get. Measure it again on data that played no part in picking it: a holdout group, an untouched test set, a confirmation run. Where you cannot, mark the estimate down toward what you expected before looking, more when the measurement was noisy and when there were many candidates. If the winner beats the rest by far more than the noise, the correction is small and not worth the trouble. For a cheap choice you will make again, such as which variant to try next, explore the uncertain option instead.
+      example: |-
+        Over a couple of months, an Airbnb team launched six experiments that had each shown a statistically significant lift on the team's target metric. Their measured effects added up to 7.2%, while the holdout group kept out of all six showed 4%. Among several possible causes, including plain noise (the post notes the two numbers may not differ significantly) and seasonality, the team singled out selection bias, the winner's curse, as one that "exists in almost all online experimentation platforms", built a correction into its experiment reporting framework, and adjusted the total to 5.3%.
+      source: |-
+        James E. Smith & Robert L. Winkler, *The Optimizer's Curse: Skepticism and Postdecision Surprise in Decision Analysis* (Management Science 52(3), 2006) — the result that choosing the highest of conditionally unbiased estimates leads to expected disappointment, the expected-disappointment figures, the Kodak simulation, the link to the winner's curse (Capen, Clapp & Campbell, 1971, as cited in the paper) and Bayesian shrinkage. Gavin C. Cawley & Nicola L. C. Talbot, *On Over-fitting in Model Selection and Subsequent Selection Bias in Performance Evaluation* (Journal of Machine Learning Research 11, 2010) — the same effect in hyper-parameter tuning. Milan Shen & Minyong Lee, "Selection Bias in Online Experimentation" (The Airbnb Tech Blog, 2017; the paper version is Minyong R. Lee & Milan Shen, KDD 2018) — the example. The counter-force is Richard S. Sutton & Andrew G. Barto, *Reinforcement Learning: An Introduction* (MIT Press, 2nd ed., 2018), §2.7, upper-confidence-bound action selection.
+    ja:
+      title: 最適化者の呪い
+      concept: |-
+        誤差のある見積りをいくつか並べていちばん良く見えるものを選ぶと、どの見積りも正直に出したものでも、勝った案の見積りは高めに偏る。だから選んだ案は平均すると、選ぶ決め手になった数字に届かない。
+      stance: 選んだ案は、選ばせた数字に届かないと見ておく
+      mechanism: |-
+        James Smith と Robert Winkler は、案ごとの価値を見積もっていちばん高いものを勧める意思決定分析から話を始める。「見積りを額面どおりに受け取ってそれに従って選ぶと、見積りが偏っていなくても、選んだ案の価値は見積りより低くなると予想すべきだと示す」。どの見積りにも誤差があり、たまたま高く見積もられた案ほど一位になりやすい。だから順位づけは、価値と一緒に誤差も拾ってしまう。いちばん単純な例では、本当の価値が等しい三つの案を、互いに独立で正規分布に従う偏りのない見積りで比べると、一位の見積りは本当の価値を、平均で見積りの標準偏差の85%ぶん上回る。案が十個なら154%になる。この差は、本当の価値どうしが離れているほど、見積りが正確なほど小さくなり、比べる案の数が増えるほど大きくなる。Kodak の38件の意思決定分析を正解とみなし（付加価値の合計は4億8,700万ドル）、それぞれの見積りに10%の誤差を加えたシミュレーションでは、主張される付加価値の平均は6億7,800万ドルになった。期待が外れる理由は「見積りそのものに偏りがあるからではなく、選ぶという過程そのもののせいだ」。著者らはこれをオークションの勝者の呪いにあたるものと呼び、入札に限らず「あらゆる知的な意思決定」に及びうると書く。対策はベイズ的だ。それぞれの見積りを事前の見込みと組み合わせて縮め、誤差の大きい見積りほど強く縮める。これで順位が変わることもある。「価値を見積もりにくい案は、見積りは低いがより正確な案に抜かれることがある」。機械学習でもハイパーパラメータを調整するときに同じ力が働く。Cawley と Talbot によれば、ばらつきのある交差検証のスコアを最適化すると、モデル選択の段階が過学習を起こしうる。同じデータで性能を報告すれば「楽観的な偏り」が出る。だから「モデル選択は、モデルを当てはめる過程の一部として扱わなければならない」。トワイマンの法則とは違い、ここにはバグがない。数字がすべて正直でも、勝者の数字は膨らんでいる。
+      counter:
+        name: 不確かさには楽観で臨む
+        note: |-
+          同じ選択が何度も回ってきて、試すたびに何かがわかるなら、よくわかっていない案ほど、割り引くのではなく上乗せして評価する。上側信頼限界による選択は、どこまで良くありうるかで案を並べる。Sutton と Barto は「貪欲でない行動のなかからは、見積りが最大にどれだけ近いかと、その見積りの不確かさの両方を考えに入れて、本当に最適である見込みに応じて選ぶほうがよい」と書いている（『Reinforcement Learning: An Introduction』第2版, 2018年）。縮める補正は逆向きに働き、まさにそういう案を見送らせる
+      guideline: |-
+        多くの候補から勝者を選んだとき（A/B テストの案、ベンチマークの実行、ハイパーパラメータの設定、ベンダーの比較、競合する企画）、勝者の数字をそのまま得られる効果として報告しない。選ぶのに使っていないデータで測り直す。ホールドアウト群、手をつけていないテストセット、確認のための再実験だ。それができないときは、結果を見る前に予想していた値に向けて見積りを割り引く。測定の誤差が大きいほど、候補が多いほど強く割り引く。勝者がほかを誤差よりはるかに大きく引き離しているなら、補正は小さく、手間をかけるまでもない。次にどの案を試すかのように、安くて何度も繰り返す選択なら、割り引くより不確かな案を試す。
+      example: |-
+        Airbnb のあるチームは2か月ほどのあいだに、それぞれチームの目標指標で統計的に有意な改善を示した六つの実験をリリースした。測った効果を足すと7.2%だったが、六つのどれも受けていないホールドアウト群で測ると4%だった。ただの誤差（記事は二つの数字に有意な差がないかもしれないと断っている）や季節性などいくつかの原因を挙げたうえで、チームは選択バイアス、つまり勝者の呪いを「ほぼすべてのオンライン実験基盤に存在する」原因として取り上げた。補正を実験レポートの基盤に組み込み、合計を5.3%に直した。
+      source: |-
+        James E. Smith & Robert L. Winkler『The Optimizer's Curse: Skepticism and Postdecision Surprise in Decision Analysis』(Management Science 52(3), 2006)。条件付きで偏りのない見積りから最大のものを選ぶと期待外れになるという結果、期待外れの大きさの数値、Kodak のシミュレーション、勝者の呪い (Capen, Clapp & Campbell, 1971, 論文での引用による) とのつながり、ベイズ的な縮小の出典。Gavin C. Cawley & Nicola L. C. Talbot『On Over-fitting in Model Selection and Subsequent Selection Bias in Performance Evaluation』(Journal of Machine Learning Research 11, 2010)。ハイパーパラメータ調整で起きる同じ現象の出典。Milan Shen & Minyong Lee「Selection Bias in Online Experimentation」(The Airbnb Tech Blog, 2017。論文版は Minyong R. Lee & Milan Shen, KDD 2018)。事例の出典。対抗原理は Richard S. Sutton & Andrew G. Barto『Reinforcement Learning: An Introduction』(MIT Press, 第2版, 2018) の 2.7 節、上側信頼限界による行動選択から。
+  - slug: metastable-failures
+    tag: distributed-systems
+    source_url: https://sigops.org/s/conferences/hotos/2021/papers/hotos21-s11-bronson.pdf
+    example_url: "https://aws.amazon.com/message/5467D2/"
+    see_also:
+      - constant-work
+      - static-stability
+      - avoid-fallback
+      - heisenbug-hypothesis
+      - synchronization-of-periodic-messages
+      - kingmans-formula
+    en:
+      title: Metastable Failures
+      concept: |-
+        A system run efficiently below its advertised capacity can be knocked by a brief trigger into an overload that its own retries, cache misses or failovers keep going after the trigger is gone, until someone pushes hard enough to break it, by shedding load, turning retries off or rebooting.
+      stance: Ask what kept the outage going, not only what started it
+      mechanism: |-
+        Nathan Bronson, Abutalib Aghayev, Aleksey Charapko and Timothy Zhu describe failures in open systems with an uncontrolled source of load, in which "a trigger causes the system to enter a bad state that persists even when the trigger is removed." A system starts stable. Once load passes a threshold, "implicit and invisible", it is vulnerable: still healthy, and "many production systems choose to run in the vulnerable state all the time because it has much higher efficiency than the stable state." A trigger, such as a network blip, a lost cache or a load spike, then causes a temporary overload, and a sustaining effect, often extra work or a drop in efficiency, holds the system there. In their retry case, a database answers fast below 300 queries per second and the application, at 280, retries any query that takes longer than a second; after a 10-second network outage the retries keep the load at 560, every query times out, and the system recovers only if load drops below 150 or retries below 20 per second. In the cache case, a 90% hit rate lets a 300-QPS database serve 3,000 QPS, but if the cache is lost while load is above 300 QPS the database overloads and the cache never refills, because the application that fills it times out: "losing a cache with a 90% hit-rate causes a 10× query amplification." So "the root cause of these failures is often features that improve the efficiency or reliability of the system", and the authors place the root cause in the sustaining loop, not the trigger, although outages tend to be blamed on the trigger first. Lexiang Huang and colleagues then went through public incident reports and found 21 such failures; with one case from inside Twitter they studied 22 at 11 organizations. At least 4 of 15 major AWS outages in the last decade were among them, and retries sustained more than half of the failures studied. Static stability and constant work are designs that avoid this; this entry is the failure they guard against, a loop that outlives its cause.
+      counter:
+        name: Heisenbug Hypothesis
+        note: |-
+          most production software faults are soft and go away when the operation is retried from a clean state, so retries and failover turn failures users would have seen into nothing on an ordinary day; Gray's conjecture that a retried operation "will usually not fail the second time" is the case for them, and every retry budget, shed or pause that bounds them lets through some of the soft faults they would otherwise have hidden
+      guideline: |-
+        For every mechanism that adds work when something goes wrong (retries at each layer, failover, cache misses that fall through to the database, slow error handling), write down its worst-case amplification and put a bound on it: a retry budget, lower priority for retried requests, a cheap error path, a cache that keeps filling after the caller has given up. Find the load at which the system still recovers by itself after a trigger, by injecting one (a dropped cache, a short partition) in a load test at realistic scale, and alert on a metric that stays high after the trigger ends, such as queueing delay or the timeout rate. Keep a switch that sheds load or pauses retries, because the loop holds until something cuts the load far below where the trigger found it. In the postmortem, ask what kept the outage going. Where load stays well below that recovery point, plain retries with backoff are fine.
+      example: |-
+        At 2:19 a.m. PDT on September 20, 2015, a brief network disruption hit some of DynamoDB's storage servers in US-East. Some servers' membership lists had grown large enough that the metadata service was already near the time limit to return them; renewals failed, servers took themselves out of service, and "Unavailable servers continued to retry requests for membership data, maintaining high load on the metadata service", while the customer error rate settled at about 55%. AWS could not add capacity because the overloaded metadata service would not accept the administrative requests; at 5:06 a.m. it paused requests to the service, which "decreased retry activity", then added capacity and had DynamoDB serving most customers again by 7:10 a.m.
+      source: |-
+        Nathan Bronson, Abutalib Aghayev, Aleksey Charapko & Timothy Zhu, *Metastable Failures in Distributed Systems* (HotOS, 2021) — the definition, the stable, vulnerable and metastable states, the retry and look-aside cache cases, running in the vulnerable state for efficiency, and the sustaining effect as the root cause. Lexiang Huang et al., *Metastable Failures in the Wild* (OSDI, 2022) — 22 failures at 11 organizations, 21 of them from public incident reports and one from inside Twitter, at least 4 of 15 major AWS outages, and retries as the most common sustaining effect. Amazon Web Services, *Summary of the Amazon DynamoDB Service Disruption and Related Impacts in the US-East Region* (2015) — the example. The counter-force is the Heisenbug Hypothesis, from Jim Gray, *Why Do Computers Stop and What Can Be Done About It?* (Tandem Technical Report 85.7, 1985).
+    ja:
+      title: メタステーブル障害
+      concept: |-
+        公称の容量より下で効率よく回しているシステムでも、短いきっかけで過負荷に押し込まれることがある。そうなると、システム自身の再試行、キャッシュミス、フェイルオーバーが、きっかけが消えたあとも過負荷を続けさせる。負荷を捨てる、再試行を止める、再起動するといった強い手を誰かが打つまで抜け出せない。
+      stance: 障害が何で始まったかだけでなく、何で続いたかを問う
+      mechanism: |-
+        Nathan Bronson、Abutalib Aghayev、Aleksey Charapko、Timothy Zhu は、負荷の出どころを制御できないオープンなシステムで、「きっかけによってシステムが悪い状態に入り、きっかけを取り除いてもその状態が続く」障害を描いた。システムは安定した状態から始まる。負荷が「暗黙の、目に見えない」しきい値を超えると、脆弱な状態になる。まだ健全で、「多くの本番システムは、安定した状態よりはるかに効率がよいので、脆弱な状態でずっと動かすことを選んでいる」。そこへネットワークの一瞬の途切れ、キャッシュの喪失、負荷の急増のようなきっかけが一時的な過負荷を起こし、持続効果（多くは仕事の増幅か効率の低下）がシステムをその状態に留める。再試行の例では、データベースは毎秒300クエリ未満なら速く答える。アプリケーションは毎秒280クエリで動いていて、1秒以内に返らないクエリを再試行する。10秒のネットワーク障害のあと、再試行が負荷を毎秒560に保ち、すべてのクエリがタイムアウトする。回復するのは、負荷が毎秒150未満か、再試行が毎秒20未満に下がったときだけだ。キャッシュの例では、ヒット率90%のおかげで毎秒300クエリのデータベースが毎秒3,000をさばける。だが毎秒300を超える負荷でキャッシュを失うとデータベースが過負荷になり、キャッシュは二度と埋まらない。キャッシュを埋める役のアプリケーションがタイムアウトしてしまうからだ。「ヒット率90%のキャッシュを失うと、クエリは10倍に増幅される」。つまり「こうした障害の根本原因は、システムの効率や信頼性を高める機能であることが多い」。著者らは根本原因を、きっかけではなく持続させるループに置く。障害は最初はきっかけのせいにされがちだ。その後 Lexiang Huang らは公開された障害報告を調べてこうした障害を21件見つけ、Twitter 社内の1件を加えた11組織22件を分析した。過去10年の AWS の大きな障害15件のうち少なくとも4件がこれで、調べた障害の半数以上は再試行が持続させていた。静的安定性や一定の作業量は、これを避けるための設計だ。本項はそれらが防ごうとしている障害そのもの、原因より長生きするループを扱う。
+      counter:
+        name: ハイゼンバグ仮説
+        note: |-
+          本番のソフトウェアの障害の大半は一時的で、きれいな状態からやり直せば消える。だから再試行とフェイルオーバーは、ふだんの日には利用者に見えたはずの失敗を何もなかったことにしてくれる。やり直した操作は「二度目はたいてい失敗しない」という Gray の推測が、その根拠だ。再試行の予算、負荷の切り捨て、一時停止で上限をかけるたびに、本来なら隠せたはずの一時的な障害の一部が利用者に届く
+      guideline: |-
+        何かがうまくいかないときに仕事を増やす仕組み（各層の再試行、フェイルオーバー、データベースまで落ちてくるキャッシュミス、遅いエラー処理）ごとに、最悪の増幅率を書き出し、上限を設ける。再試行の予算を決める、再試行したリクエストの優先度を下げる、エラー処理の経路を軽くする、呼び出し側があきらめてもキャッシュは埋め続ける、といった形だ。本番に近い規模の負荷試験できっかけ（キャッシュの消失、短いネットワーク分断）を起こし、システムが自力で戻れる負荷を確かめる。きっかけが終わっても高いままの指標、たとえば待ち行列の遅延やタイムアウト率にアラートを置く。ループは、きっかけが来たときよりずっと低い水準まで負荷が下がるまで続くので、負荷を捨てるか再試行を止めるスイッチを用意しておく。ポストモーテムでは、何が障害を続けさせたかを問う。負荷がその回復できる水準より十分低いところでは、バックオフ付きのふつうの再試行で構わない。
+      example: |-
+        2015年9月20日の太平洋夏時間午前2時19分、US-East の DynamoDB のストレージサーバの一部を短いネットワーク障害が襲った。一部のサーバのメンバーシップ情報はすでに大きくなっていて、メタデータサービスはそれを返す制限時間ぎりぎりで動いていた。更新に失敗したサーバは自分をサービスから外し、「使えなくなったサーバはメンバーシップ情報の要求を再試行し続け、メタデータサービスに高い負荷をかけ続けた」。顧客のリクエストのエラー率は約55%で落ち着いた。過負荷のメタデータサービスが管理用のリクエストを受け付けないので、AWS は容量を足せなかった。午前5時6分にメタデータサービスへの要求を一時止めると「再試行が減り」、そこで容量を足して、午前7時10分にはほとんどの顧客が DynamoDB をまた使えるようになった。
+      source: |-
+        Nathan Bronson, Abutalib Aghayev, Aleksey Charapko & Timothy Zhu『Metastable Failures in Distributed Systems』(HotOS, 2021)。定義、安定・脆弱・メタステーブルの三つの状態、再試行とルックアサイドキャッシュの例、効率のために脆弱な状態で動かすこと、持続効果を根本原因とみなす考え方の出典。Lexiang Huang ほか『Metastable Failures in the Wild』(OSDI, 2022)。11組織22件（うち21件は公開された障害報告から、1件は Twitter 社内の事例）、AWS の大きな障害15件のうち少なくとも4件、最も多い持続効果が再試行だったことの出典。Amazon Web Services「Summary of the Amazon DynamoDB Service Disruption and Related Impacts in the US-East Region」(2015)。事例の出典。対抗原理はハイゼンバグ仮説で、Jim Gray『Why Do Computers Stop and What Can Be Done About It?』(Tandem Technical Report 85.7, 1985) から。
