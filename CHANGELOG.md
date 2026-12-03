@@ -1,5 +1,24 @@
 # Changelog
 
+## [2.11.0](https://github.com/kanywst/hammurabi/compare/v2.10.1...v2.11.0) (2026-12-03)
+
+
+### Added to the codex
+
+* **codex:** add eleven laws from a Jargon File scout ([#242](https://github.com/kanywst/hammurabi/issues/242)) ([c691620](https://github.com/kanywst/hammurabi/commit/c691620e438b375e050014a455c3e94ec6ab7760))
+* **codex:** add End-to-End Arguments and Rule of Least Power ([#229](https://github.com/kanywst/hammurabi/issues/229)) ([8c7111b](https://github.com/kanywst/hammurabi/commit/8c7111b794b92b4ddc5744d063f1994b1f710f6d))
+* **codex:** add Incentive Compatibility, Tragedy of the Commons, Optimizer's Curse and Metastable Failures ([#247](https://github.com/kanywst/hammurabi/issues/247)) ([aa925ca](https://github.com/kanywst/hammurabi/commit/aa925ca102c29a8919c95746bffe38fb913e34b7))
+
+
+### Corrections
+
+* **deps:** drop the minimatch pin in website and update typescript-eslint ([#231](https://github.com/kanywst/hammurabi/issues/231)) ([99cfdbd](https://github.com/kanywst/hammurabi/commit/99cfdbd4cae9a5eeeb2bf10ab7cfda9ed49769f7))
+
+
+### Documentation
+
+* **codex:** cite earlier primary sources found in a Jargon File scout ([#241](https://github.com/kanywst/hammurabi/issues/241)) ([8517a67](https://github.com/kanywst/hammurabi/commit/8517a67a8bd2de7b9df5efbbade7cbfe3f4d5694))
+
 ## [2.10.1](https://github.com/kanywst/hammurabi/compare/v2.10.0...v2.10.1) (2026-11-08)
 
 
