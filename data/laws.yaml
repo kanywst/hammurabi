@@ -5811,7 +5811,7 @@ laws:
       counter:
         name: Heisenbug Hypothesis
         note: |-
-          most production software faults are soft and go away when the operation is retried from a clean state, so retries and failover turn failures users would have seen into nothing on an ordinary day; Gray's conjecture that a retried operation "will usually not fail the second time" is the case for them, and stripping them out to stay out of the vulnerable state gives up that everyday protection
+          most production software faults are soft and go away when the operation is retried from a clean state, so retries and failover turn failures users would have seen into nothing on an ordinary day; Gray's conjecture that a retried operation "will usually not fail the second time" is the case for them, and every retry budget, shed or pause that bounds them lets through some of the soft faults they would otherwise have hidden
       guideline: |-
         For every mechanism that adds work when something goes wrong (retries at each layer, failover, cache misses that fall through to the database, slow error handling), write down its worst-case amplification and put a bound on it: a retry budget, lower priority for retried requests, a cheap error path, a cache that keeps filling after the caller has given up. Find the load at which the system still recovers by itself after a trigger, by injecting one (a dropped cache, a short partition) in a load test at realistic scale, and alert on a metric that stays high after the trigger ends, such as queueing delay or the timeout rate. Keep a switch that sheds load or pauses retries, because the loop holds until something cuts the load far below where the trigger found it. In the postmortem, ask what kept the outage going. Where load stays well below that recovery point, plain retries with backoff are fine.
       example: |-
@@ -5828,7 +5828,7 @@ laws:
       counter:
         name: ハイゼンバグ仮説
         note: |-
-          本番のソフトウェアの障害の大半は一時的で、きれいな状態からやり直せば消える。だから再試行とフェイルオーバーは、ふだんの日には利用者に見えたはずの失敗を何もなかったことにしてくれる。やり直した操作は「二度目はたいてい失敗しない」という Gray の推測が、その根拠だ。脆弱な状態を避けようとこれらの仕組みを外せば、その日常の守りを手放すことになる
+          本番のソフトウェアの障害の大半は一時的で、きれいな状態からやり直せば消える。だから再試行とフェイルオーバーは、ふだんの日には利用者に見えたはずの失敗を何もなかったことにしてくれる。やり直した操作は「二度目はたいてい失敗しない」という Gray の推測が、その根拠だ。再試行の予算、負荷の切り捨て、一時停止で上限をかけるたびに、本来なら隠せたはずの一時的な障害の一部が利用者に届く
       guideline: |-
         何かがうまくいかないときに仕事を増やす仕組み（各層の再試行、フェイルオーバー、データベースまで落ちてくるキャッシュミス、遅いエラー処理）ごとに、最悪の増幅率を書き出し、上限を設ける。再試行の予算を決める、再試行したリクエストの優先度を下げる、エラー処理の経路を軽くする、呼び出し側があきらめてもキャッシュは埋め続ける、といった形だ。本番に近い規模の負荷試験できっかけ（キャッシュの消失、短いネットワーク分断）を起こし、システムが自力で戻れる負荷を確かめる。きっかけが終わっても高いままの指標、たとえば待ち行列の遅延やタイムアウト率にアラートを置く。ループは、きっかけが来たときよりずっと低い水準まで負荷が下がるまで続くので、負荷を捨てるか再試行を止めるスイッチを用意しておく。ポストモーテムでは、何が障害を続けさせたかを問う。負荷がその回復できる水準より十分低いところでは、バックオフ付きのふつうの再試行で構わない。
       example: |-
