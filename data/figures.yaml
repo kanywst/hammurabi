@@ -864,3 +864,23 @@ figures:
   - slug: eternal-september
     kind: person
     name: "Dave Fischer"
+  - slug: incentive-compatibility
+    kind: person
+    name: "Leonid Hurwicz"
+    image: "https://upload.wikimedia.org/wikipedia/commons/a/a0/Leonid_Hurwicz.jpg"
+    license: "CC BY 3.0"
+    author: "Dong Oh (University of Minnesota)"
+    page: "https://commons.wikimedia.org/wiki/File:Leonid_Hurwicz.jpg"
+    focus: { x: 0.47, y: 0.36, zoom: 1.5 }
+  - slug: tragedy-of-the-commons
+    kind: person
+    name: "Garrett Hardin"
+    image: "https://upload.wikimedia.org/wikipedia/commons/5/54/Garrett_Hardin_author_photo_on_Nature_and_man%27s_fate_%281959%29.jpg"
+    license: "Public domain"
+    author: "Kate Dole"
+    page: "https://commons.wikimedia.org/wiki/File:Garrett_Hardin_author_photo_on_Nature_and_man%27s_fate_(1959).jpg"
+    focus: { x: 0.45, y: 0.22, zoom: 2.0 }
+  - slug: optimizers-curse
+    kind: none
+  - slug: metastable-failures
+    kind: none
