@@ -89,8 +89,8 @@ jobs:
 
             hammurabi is a codex of engineering laws, each with its counter-force, a field
             guideline and a primary source. `data/laws.yaml` is the only source of truth;
-            README.md, translations/ja.md and website/src/data/laws.ts are generated from
-            it by scripts/generate.mjs. The site is under website/.
+            README.md, translations/ja.md, codex/ and website/src/data/laws.ts are generated
+            from it by scripts/generate.mjs. The site is under website/.
 
             Do not repeat what CI already does. Lint, types, the build, the codex schema
             and the generated-file drift check all run on this PR already. Reviewing the
