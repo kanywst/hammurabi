@@ -6,7 +6,7 @@ Corrections are the most valuable thing you can send. A law credited to the wron
 
 **`data/laws.yaml` and `data/figures.yaml` are the only content files you edit.**
 
-`README.md`, `translations/ja.md` and `website/src/data/laws.ts` are generated from them. CI regenerates them and fails if what you committed differs, so editing them by hand cannot merge.
+`README.md`, `translations/ja.md`, the article files under `codex/` and `website/src/data/laws.ts` are generated from them. CI regenerates them and fails if what you committed differs, so editing them by hand cannot merge.
 
 ```bash
 npm install

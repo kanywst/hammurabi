@@ -8,7 +8,7 @@
 
 **Codex changes**
 
-- [ ] I edited `data/laws.yaml` only — not `README.md`, `translations/ja.md` or `website/src/data/laws.ts`
+- [ ] I edited `data/laws.yaml` only — not `README.md`, `translations/ja.md`, `codex/` or `website/src/data/laws.ts`
 - [ ] `npm run validate` passes
 - [ ] `npm run generate` was run and its output is committed
 - [ ] The source is the primary one — the paper, book, letter, RFC or talk itself — and `npm run check:links` resolves it
