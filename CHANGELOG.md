@@ -1,5 +1,12 @@
 # Changelog
 
+## [2.11.1](https://github.com/kanywst/hammurabi/compare/v2.11.0...v2.11.1) (2026-12-14)
+
+
+### Documentation
+
+* move full articles out of the README into per-category files ([#259](https://github.com/kanywst/hammurabi/issues/259)) ([7eb8d3a](https://github.com/kanywst/hammurabi/commit/7eb8d3ae23d0cad4012b10cc21baa5835d19d891))
+
 ## [2.11.0](https://github.com/kanywst/hammurabi/compare/v2.10.1...v2.11.0) (2026-12-03)
 
 
