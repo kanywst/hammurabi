@@ -8,7 +8,7 @@
  * figure. The site draws them with CSS custom properties; a file loaded through
  * an <img> cannot see those, so the tokens are substituted for literal values —
  * once against a dark ground and once against a light one, since GitHub renders
- * the README in whichever theme the reader chose.
+ * the markdown in whichever theme the reader chose.
  *
  * Requires a site build first:
  *   npm --prefix website run build && npm run generate:diagrams

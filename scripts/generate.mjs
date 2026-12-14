@@ -1,13 +1,18 @@
 #!/usr/bin/env node
 /**
- * data/laws.yaml -> README.md, translations/ja.md, website/src/data/laws.ts
+ * data/laws.yaml -> README.md, translations/ja.md, codex/<locale>/<category>.md,
+ * website/src/data/laws.ts
+ *
+ * The README and translations/ja.md are the front door: what the codex is, where
+ * to start, and an index. The articles themselves are written to one file per
+ * category under codex/, so no single page grows past what GitHub will render.
  *
  * Run with --check to fail instead of writing when a target is out of date.
  * That is what CI uses, so a pull request that edits a generated file by hand,
  * or edits the data without regenerating, cannot merge.
  */
-import { existsSync, readFileSync, writeFileSync } from 'node:fs';
-import { join } from 'node:path';
+import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { join, posix } from 'node:path';
 import { anchor, article, heading, loadFigures, requireCodex, ROOT, SITE_URL } from './lib/codex.mjs';
 
 /* Figures, if `npm run generate:diagrams` has been run. They are optional so a
@@ -29,10 +34,10 @@ const escapeAttr = (text) =>
  * A figure that follows the reader's GitHub theme. An SVG loaded through <img>
  * cannot see the page's colours, so there are two files and <picture> picks.
  */
-function figure(law, locale, depth) {
+function figure(law, locale) {
   const entry = diagrams[law.slug]?.[locale];
   if (!entry) return null;
-  const base = depth === 0 ? './assets/diagrams' : '../assets/diagrams';
+  const base = '../../assets/diagrams';
   return [
     '<picture>',
     `  <source media="(prefers-color-scheme: dark)" srcset="${base}/${law.slug}-${locale}-dark.svg">`,
@@ -64,13 +69,21 @@ const COPY = {
     backToIndex: 'Back to the index',
     bySituation: 'Start from a situation',
     columns: 'Columns',
+    byCategory: 'Read by category',
     allLaws: 'All laws',
+    lawCount: (n) => `${n} ${n === 1 ? 'law' : 'laws'}`,
+    readOnSite: 'Read on the site',
+    other: { label: '日本語', locale: 'ja' },
   },
   ja: {
     indexHead: ['§', '法則', 'カテゴリ', '核心'],
     bySituation: '状況から引く',
     columns: 'コラム',
+    byCategory: 'カテゴリから読む',
     allLaws: 'すべての法則',
+    lawCount: (n) => `${n} 条`,
+    readOnSite: 'サイトで読む',
+    other: { label: 'English', locale: 'en' },
     concept: '概念',
     stance: '心得',
     mechanism: 'メカニズム',
@@ -85,7 +98,30 @@ const COPY = {
   },
 };
 
-function indexTable(laws, tags, locale) {
+/* Where things live, relative to the page that links to them. The landing
+   page (README.md or translations/ja.md) and the category files sit at
+   different depths, so every link is built from here. */
+const LANDING = { en: 'README.md', ja: 'translations/ja.md' };
+const categoryPath = (locale, tag) => `codex/${locale}/${tag}.md`;
+
+function relative(from, to) {
+  const path = posix.relative(posix.dirname(from), to);
+  return path.startsWith('.') ? path : `./${path}`;
+}
+
+/** A link to a law's article from the page at `from`. Within the same file
+ *  it is just the anchor. */
+function lawHref(law, locale, from) {
+  const target = categoryPath(locale, law.tag);
+  const hash = `#${anchor(heading(law, locale))}`;
+  return target === from ? hash : `${relative(from, target)}${hash}`;
+}
+
+function sitePage(locale, path) {
+  return `${SITE_URL}${locale === 'en' ? '' : `/${locale}`}/${path}`;
+}
+
+function indexTable(laws, tags, locale, from) {
   const t = COPY[locale];
   const rows = laws.map((law) => {
     const title = heading(law, locale);
@@ -93,8 +129,8 @@ function indexTable(laws, tags, locale) {
     const cell = (text) => text.replace(/\|/g, '\\|');
     const cells = [
       `\`${article(law.number)}\``,
-      `[${cell(title)}](#${anchor(title)})`,
-      cell(tags[law.tag][locale]),
+      `[${cell(title)}](${lawHref(law, locale, from)})`,
+      `[${cell(tags[law.tag][locale])}](${relative(from, categoryPath(locale, law.tag))})`,
       cell(law[locale].concept),
     ];
     return `| ${cells.join(' | ')} |`;
@@ -106,7 +142,7 @@ function indexTable(laws, tags, locale) {
   ].join('\n');
 }
 
-function entry(law, tags, locale, bySlug, depth) {
+function entry(law, tags, locale, bySlug, from) {
   const t = COPY[locale];
   const loc = law[locale];
   const stop = locale === 'ja' ? '。' : '.';
@@ -115,9 +151,9 @@ function entry(law, tags, locale, bySlug, depth) {
     : `**${loc.counter.name}**${stop}`;
 
   const lines = [
-    `### ${heading(law, locale)}`,
+    `## ${heading(law, locale)}`,
     '',
-    `\`§ ${article(law.number)}\` · ${tags[law.tag][locale]}`,
+    `\`§ ${article(law.number)}\` · ${tags[law.tag][locale]} · [${COPY[locale].readOnSite} ↗](${sitePage(locale, `laws/${law.slug}/`)})`,
     '',
     `- **${t.concept}:** ${loc.concept}`,
     `- **${t.stance}:** ${loc.stance}`,
@@ -131,24 +167,23 @@ function entry(law, tags, locale, bySlug, depth) {
   if (law.see_also.length > 0) {
     const refs = law.see_also.map((slug) => {
       const other = bySlug.get(slug);
-      const title = heading(other, locale);
-      return `[${title}](#${anchor(title)})`;
+      return `[${heading(other, locale)}](${lawHref(other, locale, from)})`;
     });
     lines.push(`- **${t.seeAlso}:** ${refs.join(' · ')}`);
   }
 
-  const drawn = figure(law, locale, depth);
+  const drawn = figure(law, locale);
   if (drawn) lines.push('', drawn);
 
   return lines.join('\n');
 }
 
-function situationList(situations, bySlug, locale) {
+function situationList(situations, bySlug, locale, from) {
   return situations
     .map((situation) => {
       const refs = situation.laws.map((slug) => {
-        const title = heading(bySlug.get(slug), locale);
-        return `[${title}](#${anchor(title)})`;
+        const law = bySlug.get(slug);
+        return `[${heading(law, locale)}](${lawHref(law, locale, from)})`;
       });
       return `- **${situation[locale]}:** ${refs.join(' · ')}`;
     })
@@ -157,37 +192,80 @@ function situationList(situations, bySlug, locale) {
 
 /** Columns are read on the site, where each law has a note on why it comes
  *  next; here they are the title and the order. */
-function columnList(collections, bySlug, locale) {
+function columnList(collections, bySlug, locale, from) {
   return collections
     .map((column) => {
-      const page = `${SITE_URL}${locale === 'en' ? '' : `/${locale}`}/columns/${column.key}/`;
+      const page = sitePage(locale, `columns/${column.key}/`);
       const refs = column.laws.map(({ slug }) => {
-        const title = heading(bySlug.get(slug), locale);
-        return `[${title}](#${anchor(title)})`;
+        const law = bySlug.get(slug);
+        return `[${heading(law, locale)}](${lawHref(law, locale, from)})`;
       });
       return `- **[${column[locale].title}](${page}):** ${refs.join(' → ')}`;
     })
     .join('\n');
 }
 
-function codexSection(laws, tags, situations, collections, locale, depth) {
+/** Categories in the order they are declared in laws.yaml, skipping any
+ *  that no law uses yet. */
+function usedCategories(laws, tags) {
+  return Object.keys(tags).filter((tag) => laws.some((law) => law.tag === tag));
+}
+
+function categoryList(laws, tags, locale, from) {
+  const t = COPY[locale];
+  return usedCategories(laws, tags)
+    .map((tag) => {
+      const n = laws.filter((law) => law.tag === tag).length;
+      return `[${tags[tag][locale]}](${relative(from, categoryPath(locale, tag))}) (${t.lawCount(n)})`;
+    })
+    .join(' · ');
+}
+
+function codexSection(laws, tags, situations, collections, locale) {
   const bySlug = new Map(laws.map((l) => [l.slug, l]));
   const t = COPY[locale];
+  const from = LANDING[locale];
   return [
     WARNING,
     '',
     ...(situations.length > 0
-      ? [`**${t.bySituation}**`, '', situationList(situations, bySlug, locale), '']
+      ? [`**${t.bySituation}**`, '', situationList(situations, bySlug, locale, from), '']
       : []),
-    ...(collections.length > 0 ? [`**${t.columns}**`, '', columnList(collections, bySlug, locale), ''] : []),
+    ...(collections.length > 0
+      ? [`**${t.columns}**`, '', columnList(collections, bySlug, locale, from), '']
+      : []),
+    `**${t.byCategory}**`,
+    '',
+    categoryList(laws, tags, locale, from),
+    '',
     `**${t.allLaws}**`,
     '',
-    indexTable(laws, tags, locale),
+    indexTable(laws, tags, locale, from),
+  ].join('\n');
+}
+
+/** One category's articles, in full. */
+function categoryFile(laws, tags, locale, tag) {
+  const bySlug = new Map(laws.map((l) => [l.slug, l]));
+  const t = COPY[locale];
+  const from = categoryPath(locale, tag);
+  const members = laws.filter((law) => law.tag === tag);
+  const other = t.other;
+  return [
+    WARNING,
     '',
-    ...laws.flatMap((law) => [entry(law, tags, locale, bySlug, depth), '']),
+    `[${t.backToIndex}](${relative(from, LANDING[locale])}) · [${other.label}](../${other.locale}/${tag}.md)`,
+    '',
+    `# ${tags[tag][locale]}`,
+    '',
+    categoryList(laws, tags, locale, from),
+    '',
+    indexTable(members, tags, locale, from),
+    '',
+    ...members.flatMap((law) => [entry(law, tags, locale, bySlug, from), '']),
   ]
     .join('\n')
-    .trimEnd();
+    .trimEnd() + '\n';
 }
 
 /** The "laws-56" shield in the header is a fact about the data, so it is kept
@@ -392,25 +470,57 @@ export const lawBySlug: ReadonlyMap<string, Law> = new Map(
 
 const { tags, situations, collections, laws } = requireCodex();
 
+const categoryTargets = ['en', 'ja'].flatMap((locale) =>
+  usedCategories(laws, tags).map((tag) => ({
+    path: join(ROOT, categoryPath(locale, tag)),
+    build: () => categoryFile(laws, tags, locale, tag),
+  }))
+);
+
 const targets = [
-  { path: join(ROOT, 'README.md'), build: () => spliceMarkdown(join(ROOT, 'README.md'), codexSection(laws, tags, situations, collections, 'en', 0), laws.length) },
-  { path: join(ROOT, 'translations', 'ja.md'), build: () => spliceMarkdown(join(ROOT, 'translations', 'ja.md'), codexSection(laws, tags, situations, collections, 'ja', 1), laws.length) },
+  { path: join(ROOT, 'README.md'), build: () => spliceMarkdown(join(ROOT, 'README.md'), codexSection(laws, tags, situations, collections, 'en'), laws.length) },
+  { path: join(ROOT, 'translations', 'ja.md'), build: () => spliceMarkdown(join(ROOT, 'translations', 'ja.md'), codexSection(laws, tags, situations, collections, 'ja'), laws.length) },
+  ...categoryTargets,
   { path: join(ROOT, 'website', 'src', 'data', 'laws.ts'), build: () => websiteModule(laws, tags, situations, collections) },
 ];
+
+/* A category file left behind after its last law moved elsewhere would still
+   be served on GitHub with stale text, so it counts as out of date. */
+const expected = new Set(targets.map((target) => target.path));
+const orphans = ['en', 'ja'].flatMap((locale) => {
+  const dir = join(ROOT, 'codex', locale);
+  if (!existsSync(dir)) return [];
+  return readdirSync(dir)
+    .filter((name) => name.endsWith('.md'))
+    .map((name) => join(dir, name))
+    .filter((path) => !expected.has(path));
+});
 
 let stale = 0;
 for (const target of targets) {
   const next = target.build();
   const rel = target.path.slice(ROOT.length + 1);
   if (CHECK) {
-    const current = readFileSync(target.path, 'utf8');
+    const current = existsSync(target.path) ? readFileSync(target.path, 'utf8') : null;
     if (current !== next) {
       stale += 1;
       console.error(`stale: ${rel}`);
     }
   } else {
+    mkdirSync(join(target.path, '..'), { recursive: true });
     writeFileSync(target.path, next);
     console.log(`wrote: ${rel}`);
+  }
+}
+
+for (const path of orphans) {
+  const rel = path.slice(ROOT.length + 1);
+  if (CHECK) {
+    stale += 1;
+    console.error(`orphan: ${rel} (no law has this category any more)`);
+  } else {
+    rmSync(path);
+    console.log(`removed: ${rel}`);
   }
 }
 
