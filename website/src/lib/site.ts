@@ -15,9 +15,9 @@ export const OG_LOCALE: Record<Locale, string> = { en: 'en_US', ja: 'ja_JP' };
 
 /** The banner shared by pages that have no share card of their own. */
 export const SITE_IMAGE = {
-  url: `${SITE_URL}/banner.jpg`,
+  url: `${SITE_URL}/banner-stele.jpg`,
   width: 1600,
-  height: 643,
+  height: 640,
 };
 
 /** The two kinds of page that have their own URL under a locale. */
