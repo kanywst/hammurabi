@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { laws, type Locale } from '@/data/laws';
 import { hueFor, routeFor } from '@/lib/site';
 import LawsCodex from './LawsCodex';
+import Mark from './Mark';
 import Medallion from './Medallion';
 
 /**
@@ -16,7 +17,8 @@ export default function HomePage({ lang }: { lang: Locale }) {
   return (
     <div className="mx-auto max-w-[72rem] px-4 sm:px-6">
       <section className="pb-8 pt-10 sm:pt-14">
-        <h1 className="display text-[clamp(2.5rem,7vw,3.75rem)] leading-[1.05]">
+        <h1 className="display flex items-center gap-[0.25em] text-[clamp(2.5rem,7vw,3.75rem)] leading-[1.05]">
+          <Mark className="text-accent" />
           {t.intro.title}
         </h1>
         <p className="display mt-3 text-[clamp(1.25rem,3vw,1.625rem)] leading-snug text-ink-2">
