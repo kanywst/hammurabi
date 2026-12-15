@@ -1,5 +1,12 @@
 # Changelog
 
+## [2.11.3](https://github.com/kanywst/hammurabi/compare/v2.11.2...v2.11.3) (2026-12-15)
+
+
+### Documentation
+
+* **site:** show the stele mark beside the name in the header and hero ([#263](https://github.com/kanywst/hammurabi/issues/263)) ([7e3c7f7](https://github.com/kanywst/hammurabi/commit/7e3c7f77fc8da8fc71667b46172d489381336be0))
+
 ## [2.11.2](https://github.com/kanywst/hammurabi/compare/v2.11.1...v2.11.2) (2026-12-15)
 
 
