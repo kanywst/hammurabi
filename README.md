@@ -1,4 +1,4 @@
-<img src="./website/public/banner.jpg" alt="Hammurabi — Laws Every Engineer Should Know" width="100%" />
+<img src="./website/public/banner-stele.jpg" alt="Hammurabi — Laws Every Engineer Should Know" width="100%" />
 
 **Engineering laws, each with its counter-force.** Every article also carries a field guideline and a primary source.
 

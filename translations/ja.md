@@ -1,4 +1,4 @@
-<img src="../website/public/banner.jpg" alt="Hammurabi — Laws Every Engineer Should Know" width="100%" />
+<img src="../website/public/banner-stele.jpg" alt="Hammurabi — Laws Every Engineer Should Know" width="100%" />
 
 **エンジニアリングの法則と、その歯止め。** どの条にも、現場での指針と一次資料の出典を付けている。
 
