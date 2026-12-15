@@ -1,5 +1,12 @@
 # Changelog
 
+## [2.11.2](https://github.com/kanywst/hammurabi/compare/v2.11.1...v2.11.2) (2026-12-15)
+
+
+### Documentation
+
+* replace the header banner and favicon with a stele mark ([#261](https://github.com/kanywst/hammurabi/issues/261)) ([5314ef6](https://github.com/kanywst/hammurabi/commit/5314ef62fd3ccd12bd7728df81e88697a28ca14d))
+
 ## [2.11.1](https://github.com/kanywst/hammurabi/compare/v2.11.0...v2.11.1) (2026-12-14)
 
 
