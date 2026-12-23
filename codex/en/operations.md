@@ -4,7 +4,7 @@
 
 # Operations
 
-[Decision](./decision.md) (17 laws) · [Cognition](./cognition.md) (11 laws) · [Estimation](./estimation.md) (5 laws) · [Systems](./systems.md) (12 laws) · [Distributed Systems](./distributed-systems.md) (12 laws) · [Performance](./performance.md) (8 laws) · [Maintainability](./maintainability.md) (22 laws) · [Safety](./safety.md) (6 laws) · [Security](./security.md) (3 laws) · [Organization](./organization.md) (19 laws) · [Incentives](./incentives.md) (6 laws) · [Interaction](./interaction.md) (4 laws) · [Operations](./operations.md) (9 laws)
+[Decision](./decision.md) (17 laws) · [Cognition](./cognition.md) (11 laws) · [Estimation](./estimation.md) (5 laws) · [Systems](./systems.md) (12 laws) · [Distributed Systems](./distributed-systems.md) (13 laws) · [Performance](./performance.md) (8 laws) · [Maintainability](./maintainability.md) (22 laws) · [Safety](./safety.md) (6 laws) · [Security](./security.md) (3 laws) · [Organization](./organization.md) (20 laws) · [Incentives](./incentives.md) (6 laws) · [Interaction](./interaction.md) (4 laws) · [Operations](./operations.md) (9 laws)
 
 | § | Law | Category | The core idea |
 | --- | --- | --- | --- |
@@ -104,7 +104,7 @@
 - **Guideline:** Pick one dependency, write down what steady state should look like while it is down, and take it away in production during working hours with an abort switch and someone watching. Start with a small slice of traffic, widen only after the system holds, and do not experiment on a service you already expect to fall over.
 - **In practice:** In late September 2014, AWS rebooted about a tenth of its EC2 fleet on short notice to patch a Xen vulnerability. Of Netflix's 2,700+ production Cassandra nodes, 218 were rebooted and 22 did not come back, yet Netflix reported zero downtime that weekend. The team credited the Chaos Monkey runs against Cassandra it had started a year earlier, which had forced it to build the automation that detected and replaced the failed nodes. [account ↗](https://www.infoq.com/news/2014/10/netflix-cassandra)
 - **Source:** *Principles of Chaos Engineering* (principlesofchaos.org, last updated March 2019) — the definition, the steady-state hypothesis, running experiments in production and minimizing blast radius; Netflix Technology Blog, *5 Lessons We've Learned Using AWS* (2010) — the introduction of Chaos Monkey. — [source ↗](https://principlesofchaos.org/)
-- **See also:** [Murphy's Law](./safety.md#murphys-law) · [Fallacies of Distributed Computing](./distributed-systems.md#fallacies-of-distributed-computing) · [Avoid Fallback](./distributed-systems.md#avoid-fallback) · [Pesticide Paradox](./maintainability.md#pesticide-paradox) · [Heisenbug Hypothesis](./distributed-systems.md#heisenbug-hypothesis) · [Infant Mortality of Change](#infant-mortality-of-change)
+- **See also:** [Murphy's Law](./safety.md#murphys-law) · [Fallacies of Distributed Computing](./distributed-systems.md#fallacies-of-distributed-computing) · [Avoid Fallback](./distributed-systems.md#avoid-fallback) · [Pesticide Paradox](./maintainability.md#pesticide-paradox) · [Heisenbug Hypothesis](./distributed-systems.md#heisenbug-hypothesis) · [Infant Mortality of Change](#infant-mortality-of-change) · [Protocol Ossification](./distributed-systems.md#protocol-ossification)
 
 ## Dogfooding
 

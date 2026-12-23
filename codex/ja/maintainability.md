@@ -4,7 +4,7 @@
 
 # 保守性
 
-[意思決定](./decision.md) (17 条) · [認知](./cognition.md) (11 条) · [見積り](./estimation.md) (5 条) · [システム](./systems.md) (12 条) · [分散システム](./distributed-systems.md) (12 条) · [性能](./performance.md) (8 条) · [保守性](./maintainability.md) (22 条) · [安全工学](./safety.md) (6 条) · [セキュリティ](./security.md) (3 条) · [組織](./organization.md) (19 条) · [インセンティブ](./incentives.md) (6 条) · [ヒューマンインタフェース](./interaction.md) (4 条) · [運用](./operations.md) (9 条)
+[意思決定](./decision.md) (17 条) · [認知](./cognition.md) (11 条) · [見積り](./estimation.md) (5 条) · [システム](./systems.md) (12 条) · [分散システム](./distributed-systems.md) (13 条) · [性能](./performance.md) (8 条) · [保守性](./maintainability.md) (22 条) · [安全工学](./safety.md) (6 条) · [セキュリティ](./security.md) (3 条) · [組織](./organization.md) (20 条) · [インセンティブ](./incentives.md) (6 条) · [ヒューマンインタフェース](./interaction.md) (4 条) · [運用](./operations.md) (9 条)
 
 | § | 法則 | カテゴリ | 核心 |
 | --- | --- | --- | --- |
@@ -102,7 +102,7 @@
 - **対立概念:** **チェスタトンの柵** — YAGNI が認めるのは作らないことだけで、目的を確かめていないものを消すことまでは認めていない。
 - **判断の指針:** 実装するのは、いま実際にあるケースだけにする。一般化したくなったら、まず2つ目の具体的なケースを挙げる。挙げられないなら、それはパターンではなく当て推量だ。
 - **出典:** Ron Jeffries による Extreme Programming の実践ノート。"You Aren't Gonna Need It" として命名され、Kent Beck『Extreme Programming Explained』(1999) で広まった。 — [原典 ↗](https://ronjeffries.com/xprog/articles/practices/pracnotneed/)
-- **関連:** [チェスタトンの柵 (Chesterton's Fence)](./systems.md#チェスタトンの柵-chestertons-fence) · [ガルの法則 (Gall's Law)](./systems.md#ガルの法則-galls-law) · [ワーキング・バックワーズ (Working Backwards)](./decision.md#ワーキングバックワーズ-working-backwards) · [最終責任時点 (The Last Responsible Moment)](./decision.md#最終責任時点-the-last-responsible-moment)
+- **関連:** [チェスタトンの柵 (Chesterton's Fence)](./systems.md#チェスタトンの柵-chestertons-fence) · [ガルの法則 (Gall's Law)](./systems.md#ガルの法則-galls-law) · [ワーキング・バックワーズ (Working Backwards)](./decision.md#ワーキングバックワーズ-working-backwards) · [最終責任時点 (The Last Responsible Moment)](./decision.md#最終責任時点-the-last-responsible-moment) · [プロトコルの硬直化 (Protocol Ossification)](./distributed-systems.md#プロトコルの硬直化-protocol-ossification)
 
 ## KISS の原則 (KISS Principle)
 

@@ -4,7 +4,7 @@
 
 # Systems
 
-[Decision](./decision.md) (17 laws) · [Cognition](./cognition.md) (11 laws) · [Estimation](./estimation.md) (5 laws) · [Systems](./systems.md) (12 laws) · [Distributed Systems](./distributed-systems.md) (12 laws) · [Performance](./performance.md) (8 laws) · [Maintainability](./maintainability.md) (22 laws) · [Safety](./safety.md) (6 laws) · [Security](./security.md) (3 laws) · [Organization](./organization.md) (19 laws) · [Incentives](./incentives.md) (6 laws) · [Interaction](./interaction.md) (4 laws) · [Operations](./operations.md) (9 laws)
+[Decision](./decision.md) (17 laws) · [Cognition](./cognition.md) (11 laws) · [Estimation](./estimation.md) (5 laws) · [Systems](./systems.md) (12 laws) · [Distributed Systems](./distributed-systems.md) (13 laws) · [Performance](./performance.md) (8 laws) · [Maintainability](./maintainability.md) (22 laws) · [Safety](./safety.md) (6 laws) · [Security](./security.md) (3 laws) · [Organization](./organization.md) (20 laws) · [Incentives](./incentives.md) (6 laws) · [Interaction](./interaction.md) (4 laws) · [Operations](./operations.md) (9 laws)
 
 | § | Law | Category | The core idea |
 | --- | --- | --- | --- |
@@ -58,7 +58,7 @@
 - **Guideline:** "Internal" doesn't exist once you have users. Version and feature-flag what you promise; deliberately vary what you do not, so nobody can build on it in the first place.
 - **In practice:** In 2010 a Fedora 14 development build of glibc shipped a faster memcpy for some Intel CPUs that copied memory backward, and audio in Adobe's 64-bit Flash plugin turned to noise. Flash had been calling memcpy on overlapping buffers, which the C standard leaves undefined but the old forward copy had happened to handle. The bug thread split over whether glibc should keep the old behavior, with Linus Torvalds arguing memcpy should simply act like memmove. [account ↗](https://bugzilla.redhat.com/show_bug.cgi?id=638477)
 - **Source:** Hyrum Wright, *hyrumslaw.com*; canonicalized in *Software Engineering at Google* (Winters, Manshreck, Wright, 2020). — [source ↗](https://www.hyrumslaw.com/)
-- **See also:** [Postel's Law](./distributed-systems.md#postels-law) · [Principle of Least Astonishment](./interaction.md#principle-of-least-astonishment) · [Beyoncé Rule](./maintainability.md#beyoncé-rule) · [Churn Rule](./organization.md#churn-rule) · [One-Version Rule](./maintainability.md#one-version-rule)
+- **See also:** [Postel's Law](./distributed-systems.md#postels-law) · [Principle of Least Astonishment](./interaction.md#principle-of-least-astonishment) · [Beyoncé Rule](./maintainability.md#beyoncé-rule) · [Churn Rule](./organization.md#churn-rule) · [One-Version Rule](./maintainability.md#one-version-rule) · [Protocol Ossification](./distributed-systems.md#protocol-ossification)
 
 ## Lindy Effect
 
