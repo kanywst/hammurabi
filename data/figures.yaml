@@ -884,3 +884,10 @@ figures:
     kind: none
   - slug: metastable-failures
     kind: none
+  - slug: rough-consensus
+    kind: person
+    name: "David D. Clark"
+    image: "https://upload.wikimedia.org/wikipedia/commons/b/b2/David_D_Clark_in_office_%28cropped%29.jpg"
+    license: "CC BY 3.0"
+    author: "Garrett A. Wollman"
+    page: "https://commons.wikimedia.org/wiki/File:David_D_Clark_in_office_(cropped).jpg"
