@@ -4,7 +4,7 @@
 
 # 意思決定
 
-[意思決定](./decision.md) (16 条) · [認知](./cognition.md) (11 条) · [見積り](./estimation.md) (5 条) · [システム](./systems.md) (12 条) · [分散システム](./distributed-systems.md) (12 条) · [性能](./performance.md) (8 条) · [保守性](./maintainability.md) (22 条) · [安全工学](./safety.md) (6 条) · [セキュリティ](./security.md) (3 条) · [組織](./organization.md) (19 条) · [インセンティブ](./incentives.md) (6 条) · [ヒューマンインタフェース](./interaction.md) (4 条) · [運用](./operations.md) (9 条)
+[意思決定](./decision.md) (17 条) · [認知](./cognition.md) (11 条) · [見積り](./estimation.md) (5 条) · [システム](./systems.md) (12 条) · [分散システム](./distributed-systems.md) (12 条) · [性能](./performance.md) (8 条) · [保守性](./maintainability.md) (22 条) · [安全工学](./safety.md) (6 条) · [セキュリティ](./security.md) (3 条) · [組織](./organization.md) (19 条) · [インセンティブ](./incentives.md) (6 条) · [ヒューマンインタフェース](./interaction.md) (4 条) · [運用](./operations.md) (9 条)
 
 | § | 法則 | カテゴリ | 核心 |
 | --- | --- | --- | --- |
@@ -24,6 +24,7 @@
 | `111` | [大半のアイデアは失敗する (Most Ideas Fail)](#大半のアイデアは失敗する-most-ideas-fail) | [意思決定](./decision.md) | 大手 Web 企業のオンライン対照実験では、チームが自分たちでふるいにかけた後のアイデアでも、測ってみると大半は効果がないか逆効果で、どれがそうかを専門家が事前に見分けるのも苦手なことが多い。 |
 | `114` | [マクナマラの誤謬 (McNamara Fallacy)](#マクナマラの誤謬-mcnamara-fallacy) | [意思決定](./decision.md) | 判断は数えられるものに寄っていき、やがて数えられないものは存在しないかのように扱われる。 |
 | `132` | [最適化者の呪い (Optimizer's Curse)](#最適化者の呪い-optimizers-curse) | [意思決定](./decision.md) | 誤差のある見積りをいくつか並べていちばん良く見えるものを選ぶと、どの見積りも正直に出したものでも、勝った案の見積りは高めに偏る。だから選んだ案は平均すると、選ぶ決め手になった数字に届かない。 |
+| `134` | [ラフコンセンサスと動くコード (Rough Consensus and Running Code)](#ラフコンセンサスと動くコード-rough-consensus-and-running-code) | [意思決定](./decision.md) | 命令できる人のいない集団が設計を頭数で決めると、正しい技術的な反対が、答えをもらえないまま数で負けることがある。欠陥は設計に残る。 |
 
 ## タイプ 1／タイプ 2 の意思決定 (Type 1 vs Type 2 Decisions)
 
@@ -84,7 +85,7 @@
 - **対立概念:** **集団浅慮** — コミットを重んじる文化では、人は早いうちに反対するのをやめるようになる。黙って従う人が増えると、誤りに気づけたはずの異論が表に出てこない。
 - **判断の指針:** 反対意見は一度だけ、理由を添えて全部言う。そのうえで「反対だがコミットする」と言い、自分の案だったつもりで実行する。立場が上の人も同じようにする。チームに自分を説得させるのではなく、チームの判断を後押しする。ただし取り返しのつかない決定や、安全・倫理上のリスクがある決定では、黙ってコミットせずエスカレーションする。
 - **出典:** Jeff Bezos『2016 年 株主への手紙』(Amazon.com, Inc., 2017 年)。"use the phrase 'disagree and commit'" と Amazon Studios の例。語句自体は Amazon 以前からある。Karen Southwick『High Noon』(1999) は Sun Microsystems の Scott McNealy がこの語を使っていたと記している。Andy Grove の伝記を書いた Richard Tedlow は、Grove 時代の Intel の文化の一部として "constructive confrontation" と並べて "disagree and then commit" を挙げている (「Andy Grove: A Biographer's Tale」『HBS Working Knowledge』2006)。Netflix のカルチャーメモ (jobs.netflix.com の現行版) も "disagree then commit" という同じ決まりを "informed captain" のモデルの中で使う。重要な決定はそれぞれ名指しされた一人が、"farming for dissent" (異論を集めること) を経て下す。 — [原典 ↗](https://www.aboutamazon.com/news/company-news/2016-letter-to-shareholders)
-- **関連:** [タイプ 1／タイプ 2 の意思決定 (Type 1 vs Type 2 Decisions)](#タイプ-1タイプ-2-の意思決定-type-1-vs-type-2-decisions) · [パーキンソンの凡俗法則 (Law of Triviality)](./organization.md#パーキンソンの凡俗法則-law-of-triviality) · [信頼度で重みづけする意思決定 (Believability-Weighted Decisions)](#信頼度で重みづけする意思決定-believability-weighted-decisions) · [統制ではなく文脈を (Context, Not Control)](./organization.md#統制ではなく文脈を-context-not-control) · [最終責任時点 (The Last Responsible Moment)](#最終責任時点-the-last-responsible-moment)
+- **関連:** [タイプ 1／タイプ 2 の意思決定 (Type 1 vs Type 2 Decisions)](#タイプ-1タイプ-2-の意思決定-type-1-vs-type-2-decisions) · [パーキンソンの凡俗法則 (Law of Triviality)](./organization.md#パーキンソンの凡俗法則-law-of-triviality) · [信頼度で重みづけする意思決定 (Believability-Weighted Decisions)](#信頼度で重みづけする意思決定-believability-weighted-decisions) · [統制ではなく文脈を (Context, Not Control)](./organization.md#統制ではなく文脈を-context-not-control) · [最終責任時点 (The Last Responsible Moment)](#最終責任時点-the-last-responsible-moment) · [ラフコンセンサスと動くコード (Rough Consensus and Running Code)](#ラフコンセンサスと動くコード-rough-consensus-and-running-code)
 
 ## 退屈な技術を選べ (Choose Boring Technology)
 
@@ -132,7 +133,7 @@
 - **対立概念:** **群衆の知恵** — 判断が互いに独立していれば、均等な重みの単純な集計を上回るのは難しい (Galton が見た品評会の群衆の推定の中央値は、牛の重さとの差が 1% もなかった)。専門家を前もって選ぶのは、過去の実績が新しい問いにも通じるほうに賭けることだ。
 - **判断の指針:** 意見の割れる技術判断の前に、この種のものを作ったり運用したりした人は誰か、それはうまくいったかを確かめ、その人の見解を人数や肩書きより重く扱う。議論の前に意見を書面で集めて独立性を保ち、単純な集計と重みづけした集計の両方を見る。両者が食い違ったら、重みづけした側を自動的に勝たせず、掘り下げる。信頼度は、出荷したシステムやポストモーテムなど、確かめられる結果をもとに決める。チームの誰も経験したことのない問いでは、重みづけをやめる。
 - **出典:** Ray Dalio『Principles: Life & Work』(Simon & Schuster, 2017) の仕事の原則「Believability Weight Your Decision Making」(principles.com)。"the best decisions are made by an idea meritocracy with believability-weighted decision making"、最も信頼できる人の条件 "have repeatedly and successfully accomplished the thing in question"、"displays both the equal-weighted average and the believability-weighted results" という道具の出典。Netflix のカルチャーメモ (jobs.netflix.com の現行版) も "not all opinions are created equal" と同じことを言う。対抗原理は Francis Galton『Vox Populi』(Nature, 1907) から。 — [原典 ↗](https://www.principles.com/principles/633d5d13-8610-425f-ad62-cd62347d9165/)
-- **関連:** [反対してもコミットする (Disagree and Commit)](#反対してもコミットする-disagree-and-commit) · [ダニング・クルーガー効果 (Dunning-Kruger Effect)](./cognition.md#ダニングクルーガー効果-dunning-kruger-effect) · [パーキンソンの凡俗法則 (Law of Triviality)](./organization.md#パーキンソンの凡俗法則-law-of-triviality)
+- **関連:** [反対してもコミットする (Disagree and Commit)](#反対してもコミットする-disagree-and-commit) · [ダニング・クルーガー効果 (Dunning-Kruger Effect)](./cognition.md#ダニングクルーガー効果-dunning-kruger-effect) · [パーキンソンの凡俗法則 (Law of Triviality)](./organization.md#パーキンソンの凡俗法則-law-of-triviality) · [ラフコンセンサスと動くコード (Rough Consensus and Running Code)](#ラフコンセンサスと動くコード-rough-consensus-and-running-code)
 
 ## 遅延コスト (Cost of Delay)
 
@@ -219,3 +220,15 @@
 - **実例:** Airbnb のあるチームは2か月ほどのあいだに、それぞれチームの目標指標で統計的に有意な改善を示した六つの実験をリリースした。測った効果を足すと7.2%だったが、六つのどれも受けていないホールドアウト群で測ると4%だった。ただの誤差（記事は二つの数字に有意な差がないかもしれないと断っている）や季節性などいくつかの原因を挙げたうえで、チームは選択バイアス、つまり勝者の呪いを「ほぼすべてのオンライン実験基盤に存在する」原因として取り上げた。補正を実験レポートの基盤に組み込み、合計を5.3%に直した。 [記録 ↗](https://medium.com/airbnb-engineering/selection-bias-in-online-experimentation-c3d67795cceb)
 - **出典:** James E. Smith & Robert L. Winkler『The Optimizer's Curse: Skepticism and Postdecision Surprise in Decision Analysis』(Management Science 52(3), 2006)。条件付きで偏りのない見積りから最大のものを選ぶと期待外れになるという結果、期待外れの大きさの数値、Kodak のシミュレーション、勝者の呪い (Capen, Clapp & Campbell, 1971, 論文での引用による) とのつながり、ベイズ的な縮小の出典。Gavin C. Cawley & Nicola L. C. Talbot『On Over-fitting in Model Selection and Subsequent Selection Bias in Performance Evaluation』(Journal of Machine Learning Research 11, 2010)。ハイパーパラメータ調整で起きる同じ現象の出典。Milan Shen & Minyong Lee「Selection Bias in Online Experimentation」(The Airbnb Tech Blog, 2017。論文版は Minyong R. Lee & Milan Shen, KDD 2018)。事例の出典。対抗原理は Richard S. Sutton & Andrew G. Barto『Reinforcement Learning: An Introduction』(MIT Press, 第2版, 2018) の 2.7 節、上側信頼限界による行動選択から。 — [原典 ↗](https://jimsmith.host.dartmouth.edu/wp-content/uploads/2022/04/The_Optimizers_Curse.pdf)
 - **関連:** [生存者バイアス (Survivorship Bias)](./cognition.md#生存者バイアス-survivorship-bias) · [トワイマンの法則 (Twyman's Law)](./cognition.md#トワイマンの法則-twymans-law) · [大半のアイデアは失敗する (Most Ideas Fail)](#大半のアイデアは失敗する-most-ideas-fail)
+
+## ラフコンセンサスと動くコード (Rough Consensus and Running Code)
+
+`§ 134` · 意思決定 · [サイトで読む ↗](https://kanywst.github.io/hammurabi/ja/laws/rough-consensus/)
+
+- **概念:** 命令できる人のいない集団が設計を頭数で決めると、正しい技術的な反対が、答えをもらえないまま数で負けることがある。欠陥は設計に残る。
+- **心得:** 賛成の数を数えず、反対意見に答える
+- **メカニズム:** David Clark は1992年7月の IETF 会合のスライドに、信条としてこう書いた。「我々は王も大統領も投票も拒む。我々が信じるのは、ラフコンセンサスと動くコードだ」。IETF には参加者がいるだけで会員はいない。誰に票があるのかを決められないし、頭数は動員で増やせる。Pete Resnick の RFC 7282は、見る対象を人から論点に移した。ラフコンセンサスは「すべての論点に対処したとき」に成り立ち、「必ずしも受け入れる必要はない」。5人が「これではネットワークが輻輳する」と言い、誰もそれに答えていないなら、100人が「もう公開してよい」と言っても合意ではない。逆に、答えの出た論点は、100人を動員しても蒸し返せない。賛成かどうかを聞くと、全員の好みが返ってくる。「案 A ではどうしても困る人はいるか」と聞けば、効いてくる理由が出てくる。議論で分からないことは、動くコードが確かめる。RFC 7942は、公開前に実装する利点の一つに、そもそも仕様が理解できるものかどうかが分かることを挙げている。
+- **対立概念:** **コンセプトの完全性** — すべての反対に答えた設計でも、個々には良い案の寄せ集めで終わることがある。Brooks は、システムは「一組の設計思想を反映している」ほうがよいと考えた。そのためには、設計は「一人の頭脳か、互いに響き合うごく少数の頭脳から生まれなければならない」。一つのチームがシステム全体を持ち、アーキテクトを決められるなら、その人に決めさせる。
+- **判断の指針:** 互いに命令できないチームにまたがる設計では、未解決の反対意見を一覧に書き出し、一つずつ、設計を直すか、直さない理由を書いて閉じる。賛成の人を募るのではなく、どうしても困る点を聞く。挙手を使うのは、どこから議論を始めるかを選ぶときだけにする。反対に答えが出たかを判断する人を最初に一人決め、その判断に異議があるときの持ち込み先も決めておく。決定を告げる前に、残っている反対とそれへの答えを読み上げ、別の反対がないかを聞く。「もういい、好きにして」を納得とみなさない。インタフェースを固める前に、二つのチームが別々に実装し、互いにつないでみる。答えの出た反対が繰り返されるだけなら、先へ進む。
+- **出典:** Pete Resnick『On Consensus and Humming in the IETF』(RFC 7282, 2014)。論点に対処することと受け入れることの区別、100人と5人の例、どうしても困る点を聞くという問い方の出典。信条は David D. Clark『A Cloudy Crystal Ball: Visions of the Future』(IETF でのスライド, 1992年7月) の19枚目から。Yaron Sheffer & Adrian Farrel『Improving Awareness of Running Code』(RFC 7942, 2016) は、公開前に実装する利点の出典。対抗原理は Frederick P. Brooks Jr.『人月の神話』(原著 1975) 第4章から。 — [原典 ↗](https://www.rfc-editor.org/rfc/rfc7282.html)
+- **関連:** [反対してもコミットする (Disagree and Commit)](#反対してもコミットする-disagree-and-commit) · [信頼度で重みづけする意思決定 (Believability-Weighted Decisions)](#信頼度で重みづけする意思決定-believability-weighted-decisions) · [劣っている方が勝つ (Worse is Better)](./systems.md#劣っている方が勝つ-worse-is-better)

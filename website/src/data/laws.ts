@@ -207,7 +207,8 @@ export const situations: Situation[] = [
       "sunk-cost-fallacy",
       "narratives-not-slides",
       "believability-weighted-decisions",
-      "last-responsible-moment"
+      "last-responsible-moment",
+      "rough-consensus"
     ]
   },
   {
@@ -2142,7 +2143,8 @@ export const laws: Law[] = [
     "seeAlso": [
       "galls-law",
       "lindy-effect",
-      "second-system-effect"
+      "second-system-effect",
+      "rough-consensus"
     ],
     "featured": false,
     "figure": {
@@ -4755,7 +4757,8 @@ export const laws: Law[] = [
       "law-of-triviality",
       "believability-weighted-decisions",
       "context-not-control",
-      "last-responsible-moment"
+      "last-responsible-moment",
+      "rough-consensus"
     ],
     "featured": false,
     "figure": {
@@ -5942,7 +5945,8 @@ export const laws: Law[] = [
     "seeAlso": [
       "disagree-and-commit",
       "dunning-kruger-effect",
-      "law-of-triviality"
+      "law-of-triviality",
+      "rough-consensus"
     ],
     "featured": false,
     "figure": {
@@ -7724,6 +7728,56 @@ export const laws: Law[] = [
       "guideline": "何かがうまくいかないときに仕事を増やす仕組み（各層の再試行、フェイルオーバー、データベースまで落ちてくるキャッシュミス、遅いエラー処理）ごとに、最悪の増幅率を書き出し、上限を設ける。再試行の予算を決める、再試行したリクエストの優先度を下げる、エラー処理の経路を軽くする、呼び出し側があきらめてもキャッシュは埋め続ける、といった形だ。本番に近い規模の負荷試験できっかけ（キャッシュの消失、短いネットワーク分断）を起こし、システムが自力で戻れる負荷を確かめる。きっかけが終わっても高いままの指標、たとえば待ち行列の遅延やタイムアウト率にアラートを置く。ループは、きっかけが来たときよりずっと低い水準まで負荷が下がるまで続くので、負荷を捨てるか再試行を止めるスイッチを用意しておく。ポストモーテムでは、何が障害を続けさせたかを問う。負荷がその回復できる水準より十分低いところでは、バックオフ付きのふつうの再試行で構わない。",
       "example": "2015年9月20日の太平洋夏時間午前2時19分、US-East の DynamoDB のストレージサーバの一部を短いネットワーク障害が襲った。一部のサーバのメンバーシップ情報はすでに大きくなっていて、メタデータサービスはそれを返す制限時間ぎりぎりで動いていた。更新に失敗したサーバは自分をサービスから外し、「使えなくなったサーバはメンバーシップ情報の要求を再試行し続け、メタデータサービスに高い負荷をかけ続けた」。顧客のリクエストのエラー率は約55%で落ち着いた。過負荷のメタデータサービスが管理用のリクエストを受け付けないので、AWS は容量を足せなかった。午前5時6分にメタデータサービスへの要求を一時止めると「再試行が減り」、そこで容量を足して、午前7時10分にはほとんどの顧客が DynamoDB をまた使えるようになった。",
       "source": "Nathan Bronson, Abutalib Aghayev, Aleksey Charapko & Timothy Zhu『Metastable Failures in Distributed Systems』(HotOS, 2021)。定義、安定・脆弱・メタステーブルの三つの状態、再試行とルックアサイドキャッシュの例、効率のために脆弱な状態で動かすこと、持続効果を根本原因とみなす考え方の出典。Lexiang Huang ほか『Metastable Failures in the Wild』(OSDI, 2022)。11組織22件（うち21件は公開された障害報告から、1件は Twitter 社内の事例）、AWS の大きな障害15件のうち少なくとも4件、最も多い持続効果が再試行だったことの出典。Amazon Web Services「Summary of the Amazon DynamoDB Service Disruption and Related Impacts in the US-East Region」(2015)。事例の出典。対抗原理はハイゼンバグ仮説で、Jim Gray『Why Do Computers Stop and What Can Be Done About It?』(Tandem Technical Report 85.7, 1985) から。"
+    }
+  },
+  {
+    "slug": "rough-consensus",
+    "number": 134,
+    "tag": "decision",
+    "sourceUrl": "https://www.rfc-editor.org/rfc/rfc7282.html",
+    "exampleUrl": null,
+    "seeAlso": [
+      "disagree-and-commit",
+      "believability-weighted-decisions",
+      "worse-is-better"
+    ],
+    "featured": false,
+    "figure": {
+      "kind": "person",
+      "name": "David D. Clark",
+      "monogram": "DC",
+      "image": "/figures/rough-consensus.webp",
+      "logo": null,
+      "wide": false,
+      "credit": {
+        "author": "Garrett A. Wollman",
+        "license": "CC BY 3.0",
+        "page": "https://commons.wikimedia.org/wiki/File:David_D_Clark_in_office_(cropped).jpg"
+      }
+    },
+    "en": {
+      "title": "Rough Consensus and Running Code",
+      "concept": "When a group that nobody commands settles a design by counting heads, a valid technical objection can lose to numbers without ever being answered, and the design keeps the flaw.",
+      "stance": "Answer the objections; do not count the hands",
+      "mechanism": "David Clark's slides for the July 1992 IETF meeting put it as a creed: \"We reject: kings, presidents and voting. We believe in: rough consensus and running code.\" The IETF has participants rather than members, so there is no electorate to count, and a headcount can be packed. Pete Resnick's RFC 7282 moves the test from people to issues: rough consensus is reached \"when all issues are addressed, but not necessarily accommodated\". A hundred people saying a document is ready do not outweigh five who say it will congest the network, if nobody has answered the five. A hundred recruited voices do not reopen a point that has been answered either. Asking who agrees invites everyone's preference; asking \"Can anyone not live with choice A?\" brings out the reasons that matter. Running code checks what argument cannot: RFC 7942 lists, among the benefits of implementing before publication, finding out whether the specification can be understood at all.",
+      "counter": {
+        "name": "Conceptual Integrity",
+        "note": "a design that answers every objection can still be a pile of separate good ideas, and Brooks held that it is better for a system \"to reflect one set of design ideas\", which means the design \"must proceed from one mind, or from a very small number of agreeing resonant minds\"; when one team owns the whole system and can name an architect, let that person decide"
+      },
+      "guideline": "When a design has to hold across teams that cannot give each other orders, keep a written list of open objections and close each one with a change or a written reason for not changing. Ask what people cannot live with, not who is in favor. Use a show of hands only to choose where to start the discussion. Agree at the start on one person who judges whether an objection has been answered, and on where to appeal. Before calling the decision, name the remaining objection and the answer to it, and ask whether anyone has a different one. Do not take \"fine, do what you want\" as agreement. Before freezing an interface, have two teams implement it separately and make the two talk to each other. If an objection has been answered and only repeats, move on.",
+      "source": "Pete Resnick, *On Consensus and Humming in the IETF* (RFC 7282, 2014) — addressed but not necessarily accommodated, the hundred-against-five cases, and asking what people cannot live with. The creed is from David D. Clark, *A Cloudy Crystal Ball: Visions of the Future* (slides, IETF, July 1992), slide 19. Yaron Sheffer & Adrian Farrel, *Improving Awareness of Running Code* (RFC 7942, 2016) — the benefits of implementing before publication. The counter-force is from Frederick P. Brooks Jr., *The Mythical Man-Month* (1975), chapter 4."
+    },
+    "ja": {
+      "title": "ラフコンセンサスと動くコード",
+      "concept": "命令できる人のいない集団が設計を頭数で決めると、正しい技術的な反対が、答えをもらえないまま数で負けることがある。欠陥は設計に残る。",
+      "stance": "賛成の数を数えず、反対意見に答える",
+      "mechanism": "David Clark は1992年7月の IETF 会合のスライドに、信条としてこう書いた。「我々は王も大統領も投票も拒む。我々が信じるのは、ラフコンセンサスと動くコードだ」。IETF には参加者がいるだけで会員はいない。誰に票があるのかを決められないし、頭数は動員で増やせる。Pete Resnick の RFC 7282は、見る対象を人から論点に移した。ラフコンセンサスは「すべての論点に対処したとき」に成り立ち、「必ずしも受け入れる必要はない」。5人が「これではネットワークが輻輳する」と言い、誰もそれに答えていないなら、100人が「もう公開してよい」と言っても合意ではない。逆に、答えの出た論点は、100人を動員しても蒸し返せない。賛成かどうかを聞くと、全員の好みが返ってくる。「案 A ではどうしても困る人はいるか」と聞けば、効いてくる理由が出てくる。議論で分からないことは、動くコードが確かめる。RFC 7942は、公開前に実装する利点の一つに、そもそも仕様が理解できるものかどうかが分かることを挙げている。",
+      "counter": {
+        "name": "コンセプトの完全性",
+        "note": "すべての反対に答えた設計でも、個々には良い案の寄せ集めで終わることがある。Brooks は、システムは「一組の設計思想を反映している」ほうがよいと考えた。そのためには、設計は「一人の頭脳か、互いに響き合うごく少数の頭脳から生まれなければならない」。一つのチームがシステム全体を持ち、アーキテクトを決められるなら、その人に決めさせる"
+      },
+      "guideline": "互いに命令できないチームにまたがる設計では、未解決の反対意見を一覧に書き出し、一つずつ、設計を直すか、直さない理由を書いて閉じる。賛成の人を募るのではなく、どうしても困る点を聞く。挙手を使うのは、どこから議論を始めるかを選ぶときだけにする。反対に答えが出たかを判断する人を最初に一人決め、その判断に異議があるときの持ち込み先も決めておく。決定を告げる前に、残っている反対とそれへの答えを読み上げ、別の反対がないかを聞く。「もういい、好きにして」を納得とみなさない。インタフェースを固める前に、二つのチームが別々に実装し、互いにつないでみる。答えの出た反対が繰り返されるだけなら、先へ進む。",
+      "source": "Pete Resnick『On Consensus and Humming in the IETF』(RFC 7282, 2014)。論点に対処することと受け入れることの区別、100人と5人の例、どうしても困る点を聞くという問い方の出典。信条は David D. Clark『A Cloudy Crystal Ball: Visions of the Future』(IETF でのスライド, 1992年7月) の19枚目から。Yaron Sheffer & Adrian Farrel『Improving Awareness of Running Code』(RFC 7942, 2016) は、公開前に実装する利点の出典。対抗原理は Frederick P. Brooks Jr.『人月の神話』(原著 1975) 第4章から。"
     }
   }
 ];
