@@ -1,5 +1,12 @@
 # Changelog
 
+## [2.13.0](https://github.com/kanywst/hammurabi/compare/v2.12.0...v2.13.0) (2026-12-23)
+
+
+### Added to the codex
+
+* **codex:** add Protocol Ossification and Fork as Exit ([#278](https://github.com/kanywst/hammurabi/issues/278)) ([4cab9ac](https://github.com/kanywst/hammurabi/commit/4cab9acab08de99cf5b4a8a6922c2666eb5b5f52))
+
 ## [2.12.0](https://github.com/kanywst/hammurabi/compare/v2.11.3...v2.12.0) (2026-12-23)
 
 
