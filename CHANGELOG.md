@@ -1,5 +1,12 @@
 # Changelog
 
+## [2.12.0](https://github.com/kanywst/hammurabi/compare/v2.11.3...v2.12.0) (2026-12-23)
+
+
+### Added to the codex
+
+* **codex:** add Rough Consensus and Running Code ([#276](https://github.com/kanywst/hammurabi/issues/276)) ([1d54fed](https://github.com/kanywst/hammurabi/commit/1d54fed6cc5f41bc26320e17b335ccd04d2c6917))
+
 ## [2.11.3](https://github.com/kanywst/hammurabi/compare/v2.11.2...v2.11.3) (2026-12-15)
 
 
