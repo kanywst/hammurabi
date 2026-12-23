@@ -4,7 +4,7 @@
 
 # Maintainability
 
-[Decision](./decision.md) (17 laws) · [Cognition](./cognition.md) (11 laws) · [Estimation](./estimation.md) (5 laws) · [Systems](./systems.md) (12 laws) · [Distributed Systems](./distributed-systems.md) (12 laws) · [Performance](./performance.md) (8 laws) · [Maintainability](./maintainability.md) (22 laws) · [Safety](./safety.md) (6 laws) · [Security](./security.md) (3 laws) · [Organization](./organization.md) (19 laws) · [Incentives](./incentives.md) (6 laws) · [Interaction](./interaction.md) (4 laws) · [Operations](./operations.md) (9 laws)
+[Decision](./decision.md) (17 laws) · [Cognition](./cognition.md) (11 laws) · [Estimation](./estimation.md) (5 laws) · [Systems](./systems.md) (12 laws) · [Distributed Systems](./distributed-systems.md) (13 laws) · [Performance](./performance.md) (8 laws) · [Maintainability](./maintainability.md) (22 laws) · [Safety](./safety.md) (6 laws) · [Security](./security.md) (3 laws) · [Organization](./organization.md) (20 laws) · [Incentives](./incentives.md) (6 laws) · [Interaction](./interaction.md) (4 laws) · [Operations](./operations.md) (9 laws)
 
 | § | Law | Category | The core idea |
 | --- | --- | --- | --- |
@@ -102,7 +102,7 @@
 - **Counter:** **Chesterton's Fence** — YAGNI licenses you not to build something; it never licenses you to delete something whose purpose you have not established.
 - **Guideline:** Implement the case you actually have. When you feel the pull to generalize, name the second concrete case first — if you cannot, you do not have a pattern, you have a guess.
 - **Source:** Ron Jeffries, Extreme Programming practice notes; named "You Aren't Gonna Need It" and popularized in Kent Beck, *Extreme Programming Explained* (1999). — [source ↗](https://ronjeffries.com/xprog/articles/practices/pracnotneed/)
-- **See also:** [Chesterton's Fence](./systems.md#chestertons-fence) · [Gall's Law](./systems.md#galls-law) · [Working Backwards](./decision.md#working-backwards) · [The Last Responsible Moment](./decision.md#the-last-responsible-moment)
+- **See also:** [Chesterton's Fence](./systems.md#chestertons-fence) · [Gall's Law](./systems.md#galls-law) · [Working Backwards](./decision.md#working-backwards) · [The Last Responsible Moment](./decision.md#the-last-responsible-moment) · [Protocol Ossification](./distributed-systems.md#protocol-ossification)
 
 ## KISS Principle
 

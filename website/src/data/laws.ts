@@ -303,7 +303,8 @@ export const situations: Situation[] = [
       "zero-one-infinity-rule",
       "eliza-effect",
       "incentive-compatibility",
-      "tragedy-of-the-commons"
+      "tragedy-of-the-commons",
+      "protocol-ossification"
     ]
   },
   {
@@ -338,7 +339,8 @@ export const situations: Situation[] = [
       "rule-of-least-power",
       "wheel-of-reincarnation",
       "no-silver-bullet",
-      "optimizers-curse"
+      "optimizers-curse",
+      "fork-as-exit"
     ]
   },
   {
@@ -1269,7 +1271,8 @@ export const laws: Law[] = [
       "principle-of-least-astonishment",
       "beyonce-rule",
       "churn-rule",
-      "one-version-rule"
+      "one-version-rule",
+      "protocol-ossification"
     ],
     "featured": false,
     "figure": {
@@ -1418,7 +1421,8 @@ export const laws: Law[] = [
     "exampleUrl": "https://www.rfc-editor.org/rfc/rfc9413.html",
     "seeAlso": [
       "hyrums-law",
-      "fallacies-of-distributed-computing"
+      "fallacies-of-distributed-computing",
+      "protocol-ossification"
     ],
     "featured": false,
     "figure": {
@@ -3839,7 +3843,8 @@ export const laws: Law[] = [
       "chestertons-fence",
       "galls-law",
       "working-backwards",
-      "last-responsible-moment"
+      "last-responsible-moment",
+      "protocol-ossification"
     ],
     "featured": false,
     "figure": {
@@ -4758,7 +4763,8 @@ export const laws: Law[] = [
       "believability-weighted-decisions",
       "context-not-control",
       "last-responsible-moment",
-      "rough-consensus"
+      "rough-consensus",
+      "fork-as-exit"
     ],
     "featured": false,
     "figure": {
@@ -5185,7 +5191,8 @@ export const laws: Law[] = [
       "avoid-fallback",
       "pesticide-paradox",
       "heisenbug-hypothesis",
-      "infant-mortality-of-change"
+      "infant-mortality-of-change",
+      "protocol-ossification"
     ],
     "featured": false,
     "figure": {
@@ -7739,7 +7746,8 @@ export const laws: Law[] = [
     "seeAlso": [
       "disagree-and-commit",
       "believability-weighted-decisions",
-      "worse-is-better"
+      "worse-is-better",
+      "fork-as-exit"
     ],
     "featured": false,
     "figure": {
@@ -7778,6 +7786,108 @@ export const laws: Law[] = [
       },
       "guideline": "互いに命令できないチームにまたがる設計では、未解決の反対意見を一覧に書き出し、一つずつ、設計を直すか、直さない理由を書いて閉じる。賛成の人を募るのではなく、どうしても困る点を聞く。挙手を使うのは、どこから議論を始めるかを選ぶときだけにする。反対に答えが出たかを判断する人を最初に一人決め、その判断に異議があるときの持ち込み先も決めておく。決定を告げる前に、残っている反対とそれへの答えを読み上げ、別の反対がないかを聞く。「もういい、好きにして」を納得とみなさない。インタフェースを固める前に、二つのチームが別々に実装し、互いにつないでみる。答えの出た反対が繰り返されるだけなら、先へ進む。",
       "source": "Pete Resnick『On Consensus and Humming in the IETF』(RFC 7282, 2014)。論点に対処することと受け入れることの区別、100人と5人の例、どうしても困る点を聞くという問い方の出典。信条は David D. Clark『A Cloudy Crystal Ball: Visions of the Future』(IETF でのスライド, 1992年7月) の19枚目から。Yaron Sheffer & Adrian Farrel『Improving Awareness of Running Code』(RFC 7942, 2016) は、公開前に実装する利点の出典。Russell Housley, Dave Crocker & Eric Burger『Reducing the Standards Track to Two Maturity Levels』(RFC 6410, 2011) は、Internet Standard に「相互運用できる独立した実装が少なくとも二つ」あることを求めていて、二つのチームに実装させるという指針の元になっている。対抗原理は Frederick P. Brooks Jr.『人月の神話』(原著 1975) 第4章から。"
+    }
+  },
+  {
+    "slug": "protocol-ossification",
+    "number": 135,
+    "tag": "distributed-systems",
+    "sourceUrl": "https://www.rfc-editor.org/rfc/rfc9170.html",
+    "exampleUrl": "https://blog.cloudflare.com/why-tls-1-3-isnt-in-browsers-yet/",
+    "seeAlso": [
+      "hyrums-law",
+      "postels-law",
+      "chaos-engineering",
+      "yagni"
+    ],
+    "featured": false,
+    "figure": {
+      "kind": "scene",
+      "name": "A partly rusted hinge on a cast iron churchyard gate, Monkton, Kent",
+      "monogram": "PO",
+      "image": "/figures/protocol-ossification.webp",
+      "logo": null,
+      "wide": false,
+      "credit": {
+        "author": "Acabashi",
+        "license": "CC BY-SA 4.0",
+        "page": "https://commons.wikimedia.org/wiki/File:Cast_iron_church_gate_hinge_at_Monkton_Kent_England.jpg"
+      }
+    },
+    "en": {
+      "title": "Protocol Ossification",
+      "concept": "A part of a protocol that was designed to change but never does gets implemented as if it were fixed, and it tends to fail the first time someone needs it.",
+      "stance": "Keep using every extension point you want to keep",
+      "mechanism": "An implementer tests against the traffic that exists. If a version field has only ever held one value, code that rejects any other value passes every test, and the bug usually stays hidden until a new value is sent. By then the code is deployed, and \"The longer an intolerant implementation is deployed, the more difficult it is to correct.\" Middleboxes add more parties who made the same assumption and whom neither endpoint controls. So the Internet Architecture Board concluded in RFC 9170 that good design is not enough: \"Only by using the extension capabilities of a protocol is the availability of that capability assured.\" Header fields in email and HTTP stay easy to extend because new ones keep arriving. TCP Fast Open could not be deployed as intended, although very few network paths rejected it. Hyrum's Law is about behavior nobody promised; this is about a promise in the spec that stopped being true because nobody used it.",
+      "counter": {
+        "name": "YAGNI",
+        "note": "an extension point is itself speculative code, and keeping an unused one alive takes fake traffic, monitoring and tolerance for the failures it finds; where you control both ends and can upgrade them together, leave the extension point out and change the interface when the need arrives"
+      },
+      "guideline": "List the fields in your protocol or API that are meant to change: versions, enums, flags, optional fields. For each one, either send varied values from the first release or remove it. Reserve some meaningless values, send them at random, and require receivers to ignore them, which TLS calls GREASE. A field that carries only the highest version you support cannot be exercised this way; send a list of supported versions instead, so meaningless ones can be mixed in. Report the failures this turns up instead of silently falling back. Prefer one extension point that everything uses to several that are rarely used, and write down which parts will never change. Do this where other people's implementations sit between you and a change; inside one codebase, skip it.",
+      "example": "Cloudflare's account of the TLS 1.3 rollout says that when a client offered the new version number, many servers that spoke only TLS 1.2 disconnected instead of answering with 1.2, as the negotiation rules required; many measurements put the failure rate above 3%. The designers gave up on the old field: the client's first message went back to claiming TLS 1.2, and the real list of versions moved to a new extension. Browsers then found that some middleboxes broke the connection too. The post passes on Adam Langley's comparison to rust: a door that is rarely opened is more likely to have its hinge rust shut.",
+      "source": "Martin Thomson & Tommy Pauly, *Long-Term Viability of Protocol Extension Mechanisms* (RFC 9170, Internet Architecture Board, 2021) — disuse as the cause, active use as the remedy, greasing and its limits, fewer extension points, and the email, HTTP and TCP cases. David Benjamin, *Applying Generate Random Extensions And Sustain Extensibility (GREASE) to TLS Extensibility* (RFC 8701, 2020) — reserved values that receivers must ignore. The example is from *Why TLS 1.3 isn't in browsers yet* (Cloudflare Blog, 2017). The counter-force is YAGNI, from Extreme Programming."
+    },
+    "ja": {
+      "title": "プロトコルの硬直化",
+      "concept": "変えられるように設計したのに一度も変わらないプロトコルの部分は、固定値のつもりで実装される。そして、初めて必要になったときに動かないことが多い。",
+      "stance": "残したい拡張点は、ふだんから使い続ける",
+      "mechanism": "実装する人は、いま流れている通信を相手にテストする。バージョンの欄にいつも同じ値しか入っていなければ、ほかの値を拒むコードでもテストは全部通る。たいていは、新しい値が届くまで誰もバグに気づかない。気づいたときにはもう配備されていて、「不寛容な実装は、配備されている期間が長いほど直しにくくなる」。途中にあるミドルボックスも同じ思い込みで作られていて、通信の両端からは手が出せない。Internet Architecture Board は RFC 9170で、よい設計だけでは足りないと結論した。「プロトコルの拡張機能は、実際に使うことでしか、使える状態を保証できない」。メールや HTTP のヘッダーが今も拡張しやすいのは、新しいヘッダーが届き続けているからだ。TCP Fast Open は、受け付けない経路がごくわずかだったのに、狙いどおりには配備できなかった。ハイラムの法則は、誰も約束していない挙動の話だ。こちらは、仕様に書いた約束が、使われないうちに守られなくなる話だ。",
+      "counter": {
+        "name": "YAGNI",
+        "note": "拡張点そのものが、先回りして書いたコードだ。使わない拡張点を生かしておくには、ダミーの通信と監視が要り、見つかった失敗にも耐えなければならない。両端を自分で管理していて一緒に更新できるなら、拡張点は作らず、必要になったときにインタフェースを変える"
+      },
+      "guideline": "プロトコルや API の中で、変わる前提の欄を書き出す。バージョン、列挙値、フラグ、省略できる項目などだ。それぞれについて、最初のリリースからいろいろな値を送るか、欄ごとなくすかを決める。意味を持たない値をいくつか予約し、ランダムに送り、受信側には無視することを義務づける。TLS ではこれを GREASE と呼ぶ。対応する最高のバージョンを一つだけ送る欄は、この方法では試せない。対応バージョンの一覧を送る形にして、意味のない値を混ぜられるようにする。そこで見つかった失敗は、黙ってフォールバックせずに報告させる。めったに使わない拡張点をいくつも置くより、何にでも使う拡張点を一つにする。絶対に変えない部分も書いておく。これをやるのは、変更の途中に他人の実装が挟まるときだ。一つのコードベースの中なら要らない。",
+      "example": "TLS 1.3 の展開について Cloudflare が書いた記事によると、クライアントが新しいバージョン番号を提示すると、TLS 1.2 までしか話せないサーバーの多くが、交渉の決まりどおり 1.2 で答えずに接続を切った。多くの測定で、失敗率は3%を超えた。設計者たちは元の欄をあきらめた。クライアントの最初のメッセージは TLS 1.2 を名乗る形に戻し、本当のバージョン一覧は新しい拡張に移した。その後ブラウザは、一部のミドルボックスも接続を壊すことを知った。記事は、これをさびにたとえた Adam Langley の言葉を紹介している。めったに開けない扉ほど、蝶番がさびついて開かなくなりやすい。",
+      "source": "Martin Thomson & Tommy Pauly『Long-Term Viability of Protocol Extension Mechanisms』(RFC 9170, Internet Architecture Board, 2021)。使わないことが原因で、使い続けることが対策だという主張、GREASE とその限界、拡張点を減らすこと、メール、HTTP、TCP の例の出典。David Benjamin『Applying Generate Random Extensions And Sustain Extensibility (GREASE) to TLS Extensibility』(RFC 8701, 2020) は、受信側が無視すべき予約値の出典。事例は「Why TLS 1.3 isn't in browsers yet」(Cloudflare Blog, 2017) から。対抗原理は、エクストリーム・プログラミングの YAGNI。"
+    }
+  },
+  {
+    "slug": "fork-as-exit",
+    "number": 136,
+    "tag": "organization",
+    "sourceUrl": "https://www.hup.harvard.edu/books/9780674276604",
+    "exampleUrl": null,
+    "seeAlso": [
+      "rough-consensus",
+      "disagree-and-commit"
+    ],
+    "featured": false,
+    "figure": {
+      "kind": "person",
+      "name": "Albert O. Hirschman",
+      "monogram": "AH",
+      "image": "/figures/fork-as-exit.webp",
+      "logo": null,
+      "wide": false,
+      "credit": {
+        "author": "Sgt. Charles James (U.S. Army)",
+        "license": "Public domain",
+        "page": "https://commons.wikimedia.org/wiki/File:Albert_O._Hirschman,_1945_(cropped).jpg"
+      }
+    },
+    "en": {
+      "title": "Fork as Exit",
+      "concept": "The people who run a project have more reason to listen when its users could realistically take the code and leave.",
+      "stance": "Check that you could leave before you count on being heard",
+      "mechanism": "Albert Hirschman described two answers to an organization in decline: exit, which is leaving, and voice, which is complaining from inside. They can cancel or strengthen each other. When leaving is easy, fewer people bother to argue. For those who do, voice is \"appreciably strengthened if voice is backed up by the threat of exit\", and for voice to work best \"the threat of exit must be credible\". Robert Viseur and Amel Charleux read the open source fork as a form of exit that the license permits. The license makes the threat legal, not credible. Copying the repository takes a minute; the name, the release keys, the build infrastructure, the maintainers and the users' trust do not come with it. A project whose maintainers all work for one company can have an open license and still have users with nowhere to go.",
+      "counter": {
+        "name": "The Taboo Against Forking",
+        "note": "a fork \"spawns competing projects that cannot later exchange code, splitting the potential developer community\", and Eric Raymond recorded \"strong social pressure against forking projects\" except \"under plea of dire necessity\"; while the maintainers still answer objections, stay and argue, because a fork costs both sides"
+      },
+      "guideline": "Before you depend on an open source project, find out who owns the trademark, who holds the release keys, whether contributors sign an agreement that lets one company relicense their work, and whether anyone outside that company could maintain it. If the answer is nobody, treat it as a vendor product and plan the migration you would need. If you want a say in a project, put a maintainer on it before there is a dispute. If you run one, answer a serious fork proposal as you would an unanswered objection. Fork only when the objection has been refused and you have the people to maintain the result.",
+      "source": "Albert O. Hirschman, *Exit, Voice, and Loyalty* (Harvard University Press, 1970) — exit, voice, and the threat of exit. Robert Viseur & Amel Charleux, *Open Source Communities and Forks: A Rereading in the Light of Albert Hirschman's Writings* (IFIP AICT 624, 2021) — the fork as exit allowed by the license. The counter-force is from Eric S. Raymond, *Homesteading the Noosphere*, section \"Promiscuous Theory, Puritan Practice\"."
+    },
+    "ja": {
+      "title": "離脱としてのフォーク",
+      "concept": "利用者がコードを持って出ていくことが現実にできるほど、プロジェクトを動かす人たちには耳を傾ける理由ができる。",
+      "stance": "意見が通ると期待する前に、出ていけるかを確かめる",
+      "mechanism": "Albert Hirschman は、衰えていく組織への応じ方を二つに分けた。去る「離脱」と、中から不満を言う「発言」だ。この二つは打ち消し合うことも、強め合うこともある。簡単に去れるなら、わざわざ意見を言う人は減る。それでも言う人にとって、発言は「離脱の脅しに裏打ちされていれば、かなり強まる」。発言が最もよく効くには「離脱の脅しに信憑性がなければならない」。Robert Viseur と Amel Charleux は、オープンソースのフォークを、ライセンスが認めた離脱の一種として読み解いた。ただし、ライセンスで脅しは合法になっても、本気にされるとは限らない。リポジトリの複製は1分で済む。名前、リリース用の鍵、ビルドの基盤、メンテナー、利用者の信頼は付いてこない。メンテナーが全員同じ会社の社員なら、ライセンスがオープンでも、利用者に行き場がないことはある。",
+      "counter": {
+        "name": "フォークのタブー",
+        "note": "フォークは「あとからコードをやり取りできない競合プロジェクトを生み、開発者になりえた人たちのコミュニティを割る」。Eric Raymond は「プロジェクトのフォークには強い社会的圧力がかかる」と記し、例外は「やむにやまれぬ必要を訴える」場合だけだとした。メンテナーが反対意見に答えているうちは、残って議論する。フォークの代償は両方が払う"
+      },
+      "guideline": "オープンソースのプロジェクトに依存する前に、次を調べる。商標は誰のものか。リリース用の鍵は誰が持っているか。一社がライセンスを変えられるような契約に、貢献者が署名しているか。その会社の外に保守できる人がいるか。誰もいなければ、ベンダー製品として扱い、移行の計画を持っておく。プロジェクトに意見を通したいなら、もめる前からメンテナーを出しておく。運営する側なら、本気のフォークの提案には、まだ答えていない反対意見と同じように答える。フォークするのは、反対が退けられ、保守する人を確保できたときだけにする。",
+      "source": "Albert O. Hirschman『Exit, Voice, and Loyalty』(Harvard University Press, 1970。邦訳『離脱・発言・忠誠』)。離脱と発言、離脱の脅しの出典。Robert Viseur & Amel Charleux『Open Source Communities and Forks: A Rereading in the Light of Albert Hirschman's Writings』(IFIP AICT 624, 2021) は、フォークをライセンスが認めた離脱とみる読み方の出典。対抗原理は Eric S. Raymond『Homesteading the Noosphere』の「Promiscuous Theory, Puritan Practice」の節から。"
     }
   }
 ];

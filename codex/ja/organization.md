@@ -4,7 +4,7 @@
 
 # 組織
 
-[意思決定](./decision.md) (17 条) · [認知](./cognition.md) (11 条) · [見積り](./estimation.md) (5 条) · [システム](./systems.md) (12 条) · [分散システム](./distributed-systems.md) (12 条) · [性能](./performance.md) (8 条) · [保守性](./maintainability.md) (22 条) · [安全工学](./safety.md) (6 条) · [セキュリティ](./security.md) (3 条) · [組織](./organization.md) (19 条) · [インセンティブ](./incentives.md) (6 条) · [ヒューマンインタフェース](./interaction.md) (4 条) · [運用](./operations.md) (9 条)
+[意思決定](./decision.md) (17 条) · [認知](./cognition.md) (11 条) · [見積り](./estimation.md) (5 条) · [システム](./systems.md) (12 条) · [分散システム](./distributed-systems.md) (13 条) · [性能](./performance.md) (8 条) · [保守性](./maintainability.md) (22 条) · [安全工学](./safety.md) (6 条) · [セキュリティ](./security.md) (3 条) · [組織](./organization.md) (20 条) · [インセンティブ](./incentives.md) (6 条) · [ヒューマンインタフェース](./interaction.md) (4 条) · [運用](./operations.md) (9 条)
 
 | § | 法則 | カテゴリ | 核心 |
 | --- | --- | --- | --- |
@@ -27,6 +27,7 @@
 | `116` | [心理的安全性 (Psychological Safety)](#心理的安全性-psychological-safety) | [組織](./organization.md) | チームが学べるのは、メンバーが間違いを認め、助けを求め、異を唱えるときだ。人がそうしやすくなるのは、そうしても安全だと信じているときだ。 |
 | `126` | [マム効果 (Mum Effect)](#マム効果-mum-effect) | [組織](./organization.md) | プロジェクトが危ないと知っている人は、それを状況報告に書かないことが多い。だから悪い知らせは、方針を変えられる人のところに遅れて届くか、届かない。 |
 | `129` | [終わらない九月 (Eternal September)](#終わらない九月-eternal-september) | [組織](./organization.md) | コミュニティが規範を教えられる速さを超えて新しい人が来ると、規範は受け継がれなくなり、薄れはじめる。 |
+| `136` | [離脱としてのフォーク (Fork as Exit)](#離脱としてのフォーク-fork-as-exit) | [組織](./organization.md) | 利用者がコードを持って出ていくことが現実にできるほど、プロジェクトを動かす人たちには耳を傾ける理由ができる。 |
 
 ## パーキンソンの凡俗法則 (Law of Triviality)
 
@@ -272,3 +273,15 @@
 - **実例:** 2026年2月、GitHub の Ashley Wolf は、オープンソースはいま独自の終わらない九月を迎えていると書いた。メーリングリストの時代には、コントリビュータはパッチを送る前に「購読し、しばらく読むだけで過ごし、文化を理解」しなければならなかった、と彼女は書く。いまは「新しい利用者だけではない。投稿の量そのものだ」。GitHub はすでに、メンテナがプルリクエストの作成をコラボレーターに限ったり、プルリクエストを完全に止めたりできるリポジトリ単位の設定と、一時的なやり取りの制限を出していた。プルリクエストを開く前に紐づいた issue を求めるといった門も検討していた。記事はこうも書いている。「制限は、善意で動く初めてのコントリビュータに不釣り合いに重くのしかかることがある」。 [記録 ↗](https://blog.github.com/open-source/maintainers/welcome-to-the-eternal-september-of-open-source-heres-what-we-plan-to-do-for-maintainers/)
 - **出典:** Dave Fischer の alt.folklore.computers への投稿 (Usenet, 1994年1月)。"September 1993 will go down in net.history as the September that never ended." の出典。毎年の新入生の波と 1993年9月の AOL の話は Jargon File の項目「September that never ended」による。新人と、非公式な社会化の話は Robert E. Kraut, Moira Burke, John Riedl & Paul Resnick「The Challenges of Dealing with Newcomers」、Robert E. Kraut & Paul Resnick『Building Successful Online Communities』(MIT Press, 2012) から。引用は Kraut, Burke & Riedl による出版前の原稿「Dealing with Newcomers」による。NoSleep の事例は Charles Kiene, Andrés Monroy-Hernández & Benjamin Mako Hill『Surviving an "Eternal September": How an Online Community Managed a Surge of Newcomers』(CHI, 2016)。Reddit の10のコミュニティは Zhiyuan Lin, Niloufar Salehi, Bowen Yao, Yiqi Chen & Michael S. Bernstein『Better When It Was Smaller? Community Content and Behavior After Massive Growth』(ICWSM, 2017)。対抗原理は Aaron Halfaker, R. Stuart Geiger, Jonathan T. Morgan & John Riedl『The Rise and Decline of an Open Collaboration System: How Wikipedia's Reaction to Popularity Is Causing Its Decline』(American Behavioral Scientist 57(5), 2013) から。事例は Ashley Wolf「Welcome to the Eternal September of open source. Here's what we plan to do for maintainers.」(The GitHub Blog, 2026年2月12日) による。対抗原理の名前は Wikipedia のガイドライン「Please do not bite the newcomers」から。 — [原典 ↗](https://groups.google.com/g/alt.folklore.computers/c/wF4CpYbWuuA/m/jS6ZOyJd10sJ)
 - **関連:** [ブランドリーニの法則 (Brandolini's Law)](./cognition.md#ブランドリーニの法則-brandolinis-law) · [ダンバー数 (Dunbar's Number)](#ダンバー数-dunbars-number) · [割れ窓理論 (Broken Windows Theory)](./safety.md#割れ窓理論-broken-windows-theory) · [知識の呪い (Curse of Knowledge)](./cognition.md#知識の呪い-curse-of-knowledge)
+
+## 離脱としてのフォーク (Fork as Exit)
+
+`§ 136` · 組織 · [サイトで読む ↗](https://kanywst.github.io/hammurabi/ja/laws/fork-as-exit/)
+
+- **概念:** 利用者がコードを持って出ていくことが現実にできるほど、プロジェクトを動かす人たちには耳を傾ける理由ができる。
+- **心得:** 意見が通ると期待する前に、出ていけるかを確かめる
+- **メカニズム:** Albert Hirschman は、衰えていく組織への応じ方を二つに分けた。去る「離脱」と、中から不満を言う「発言」だ。この二つは打ち消し合うことも、強め合うこともある。簡単に去れるなら、わざわざ意見を言う人は減る。それでも言う人にとって、発言は「離脱の脅しに裏打ちされていれば、かなり強まる」。発言が最もよく効くには「離脱の脅しに信憑性がなければならない」。Robert Viseur と Amel Charleux は、オープンソースのフォークを、ライセンスが認めた離脱の一種として読み解いた。ただし、ライセンスで脅しは合法になっても、本気にされるとは限らない。リポジトリの複製は1分で済む。名前、リリース用の鍵、ビルドの基盤、メンテナー、利用者の信頼は付いてこない。メンテナーが全員同じ会社の社員なら、ライセンスがオープンでも、利用者に行き場がないことはある。
+- **対立概念:** **フォークのタブー** — フォークは「あとからコードをやり取りできない競合プロジェクトを生み、開発者になりえた人たちのコミュニティを割る」。Eric Raymond は「プロジェクトのフォークには強い社会的圧力がかかる」と記し、例外は「やむにやまれぬ必要を訴える」場合だけだとした。メンテナーが反対意見に答えているうちは、残って議論する。フォークの代償は両方が払う。
+- **判断の指針:** オープンソースのプロジェクトに依存する前に、次を調べる。商標は誰のものか。リリース用の鍵は誰が持っているか。一社がライセンスを変えられるような契約に、貢献者が署名しているか。その会社の外に保守できる人がいるか。誰もいなければ、ベンダー製品として扱い、移行の計画を持っておく。プロジェクトに意見を通したいなら、もめる前からメンテナーを出しておく。運営する側なら、本気のフォークの提案には、まだ答えていない反対意見と同じように答える。フォークするのは、反対が退けられ、保守する人を確保できたときだけにする。
+- **出典:** Albert O. Hirschman『Exit, Voice, and Loyalty』(Harvard University Press, 1970。邦訳『離脱・発言・忠誠』)。離脱と発言、離脱の脅しの出典。Robert Viseur & Amel Charleux『Open Source Communities and Forks: A Rereading in the Light of Albert Hirschman's Writings』(IFIP AICT 624, 2021) は、フォークをライセンスが認めた離脱とみる読み方の出典。対抗原理は Eric S. Raymond『Homesteading the Noosphere』の「Promiscuous Theory, Puritan Practice」の節から。 — [原典 ↗](https://www.hup.harvard.edu/books/9780674276604)
+- **関連:** [ラフコンセンサスと動くコード (Rough Consensus and Running Code)](./decision.md#ラフコンセンサスと動くコード-rough-consensus-and-running-code) · [反対してもコミットする (Disagree and Commit)](./decision.md#反対してもコミットする-disagree-and-commit)

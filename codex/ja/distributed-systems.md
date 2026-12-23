@@ -4,7 +4,7 @@
 
 # 分散システム
 
-[意思決定](./decision.md) (17 条) · [認知](./cognition.md) (11 条) · [見積り](./estimation.md) (5 条) · [システム](./systems.md) (12 条) · [分散システム](./distributed-systems.md) (12 条) · [性能](./performance.md) (8 条) · [保守性](./maintainability.md) (22 条) · [安全工学](./safety.md) (6 条) · [セキュリティ](./security.md) (3 条) · [組織](./organization.md) (19 条) · [インセンティブ](./incentives.md) (6 条) · [ヒューマンインタフェース](./interaction.md) (4 条) · [運用](./operations.md) (9 条)
+[意思決定](./decision.md) (17 条) · [認知](./cognition.md) (11 条) · [見積り](./estimation.md) (5 条) · [システム](./systems.md) (12 条) · [分散システム](./distributed-systems.md) (13 条) · [性能](./performance.md) (8 条) · [保守性](./maintainability.md) (22 条) · [安全工学](./safety.md) (6 条) · [セキュリティ](./security.md) (3 条) · [組織](./organization.md) (20 条) · [インセンティブ](./incentives.md) (6 条) · [ヒューマンインタフェース](./interaction.md) (4 条) · [運用](./operations.md) (9 条)
 
 | § | 法則 | カテゴリ | 核心 |
 | --- | --- | --- | --- |
@@ -20,6 +20,7 @@
 | `121` | [ハイゼンバグ仮説 (Heisenbug Hypothesis)](#ハイゼンバグ仮説-heisenbug-hypothesis) | [分散システム](./distributed-systems.md) | テストを経て本番でしばらく動いたソフトウェアが落ちるのは、Jim Gray の推測では、ほとんどがタイミングや負荷、ハードウェアのまれな状態のせいだ。だから状態をきれいにしてやり直せば、通ることが多い。毎回同じように落ちるバグは、冗長化しても隠せない。 |
 | `122` | [周期メッセージの同期 (Synchronization of Periodic Messages)](#周期メッセージの同期-synchronization-of-periodic-messages) | [分散システム](./distributed-systems.md) | 別々のマシンで動く周期的な仕事（タイマー、ポーリング、経路更新、再試行、定時ジョブ）は、放っておいてもばらけたままではいない。弱い結びつきと共通のきっかけが足並みをそろえさせ、なめらかな負荷が突然とがった負荷に変わる。 |
 | `133` | [メタステーブル障害 (Metastable Failures)](#メタステーブル障害-metastable-failures) | [分散システム](./distributed-systems.md) | 公称の容量より下で効率よく回しているシステムでも、短いきっかけで過負荷に押し込まれることがある。そうなると、システム自身の再試行、キャッシュミス、フェイルオーバーが、きっかけが消えたあとも過負荷を続けさせる。負荷を捨てる、再試行を止める、再起動するといった強い手を誰かが打つまで抜け出せない。 |
+| `135` | [プロトコルの硬直化 (Protocol Ossification)](#プロトコルの硬直化-protocol-ossification) | [分散システム](./distributed-systems.md) | 変えられるように設計したのに一度も変わらないプロトコルの部分は、固定値のつもりで実装される。そして、初めて必要になったときに動かないことが多い。 |
 
 ## ポステルの法則 (Postel's Law)
 
@@ -32,7 +33,7 @@
 - **判断の指針:** 送るものは仕様どおりにする。受け取る側の小さな逸脱は、文書化してログに残すときに限って境界で受け入れ、受け入れをやめる期日を決めておく。
 - **実例:** 堅牢性原則を見直すために2023年に Martin Thomson と David Schinazi が書いた RFC 9413は、広く使われていた一部の TLS サーバーが、空の拡張で終わる ClientHello を受け取ると接続を切っていた例を挙げている。TLS では拡張をどの順序で並べてもよいことになっている。仕様どおりに動くクライアントはこうしたサーバーとつながらず、その並び順を避けて回避するしかなかった。 [記録 ↗](https://www.rfc-editor.org/rfc/rfc9413.html)
 - **出典:** Jon Postel『RFC 761』(DoD Standard TCP, 1980 年 1 月) §2.10。"be conservative in what you do, be liberal in what you accept from others" の出典。同じ趣旨は『RFC 760』(IP) §3.2 に別の言い回しで、『RFC 793』(1981) に同文で再掲される。 — [原典 ↗](https://www.rfc-editor.org/rfc/rfc761)
-- **関連:** [ハイラムの法則 (Hyrum's Law)](./systems.md#ハイラムの法則-hyrums-law) · [分散コンピューティングの誤謬 (Fallacies of Distributed Computing)](#分散コンピューティングの誤謬-fallacies-of-distributed-computing)
+- **関連:** [ハイラムの法則 (Hyrum's Law)](./systems.md#ハイラムの法則-hyrums-law) · [分散コンピューティングの誤謬 (Fallacies of Distributed Computing)](#分散コンピューティングの誤謬-fallacies-of-distributed-computing) · [プロトコルの硬直化 (Protocol Ossification)](#プロトコルの硬直化-protocol-ossification)
 
 ## CAP定理 (CAP Theorem)
 
@@ -187,3 +188,16 @@
 - **実例:** 2015年9月20日の太平洋夏時間午前2時19分、US-East の DynamoDB のストレージサーバの一部を短いネットワーク障害が襲った。一部のサーバのメンバーシップ情報はすでに大きくなっていて、メタデータサービスはそれを返す制限時間ぎりぎりで動いていた。更新に失敗したサーバは自分をサービスから外し、「使えなくなったサーバはメンバーシップ情報の要求を再試行し続け、メタデータサービスに高い負荷をかけ続けた」。顧客のリクエストのエラー率は約55%で落ち着いた。過負荷のメタデータサービスが管理用のリクエストを受け付けないので、AWS は容量を足せなかった。午前5時6分にメタデータサービスへの要求を一時止めると「再試行が減り」、そこで容量を足して、午前7時10分にはほとんどの顧客が DynamoDB をまた使えるようになった。 [記録 ↗](https://aws.amazon.com/message/5467D2/)
 - **出典:** Nathan Bronson, Abutalib Aghayev, Aleksey Charapko & Timothy Zhu『Metastable Failures in Distributed Systems』(HotOS, 2021)。定義、安定・脆弱・メタステーブルの三つの状態、再試行とルックアサイドキャッシュの例、効率のために脆弱な状態で動かすこと、持続効果を根本原因とみなす考え方の出典。Lexiang Huang ほか『Metastable Failures in the Wild』(OSDI, 2022)。11組織22件（うち21件は公開された障害報告から、1件は Twitter 社内の事例）、AWS の大きな障害15件のうち少なくとも4件、最も多い持続効果が再試行だったことの出典。Amazon Web Services「Summary of the Amazon DynamoDB Service Disruption and Related Impacts in the US-East Region」(2015)。事例の出典。対抗原理はハイゼンバグ仮説で、Jim Gray『Why Do Computers Stop and What Can Be Done About It?』(Tandem Technical Report 85.7, 1985) から。 — [原典 ↗](https://sigops.org/s/conferences/hotos/2021/papers/hotos21-s11-bronson.pdf)
 - **関連:** [一定の作業量 (Constant Work)](#一定の作業量-constant-work) · [静的安定性 (Static Stability)](#静的安定性-static-stability) · [フォールバックを避ける (Avoid Fallback)](#フォールバックを避ける-avoid-fallback) · [ハイゼンバグ仮説 (Heisenbug Hypothesis)](#ハイゼンバグ仮説-heisenbug-hypothesis) · [周期メッセージの同期 (Synchronization of Periodic Messages)](#周期メッセージの同期-synchronization-of-periodic-messages) · [キングマンの公式 (Kingman's Formula)](./performance.md#キングマンの公式-kingmans-formula)
+
+## プロトコルの硬直化 (Protocol Ossification)
+
+`§ 135` · 分散システム · [サイトで読む ↗](https://kanywst.github.io/hammurabi/ja/laws/protocol-ossification/)
+
+- **概念:** 変えられるように設計したのに一度も変わらないプロトコルの部分は、固定値のつもりで実装される。そして、初めて必要になったときに動かないことが多い。
+- **心得:** 残したい拡張点は、ふだんから使い続ける
+- **メカニズム:** 実装する人は、いま流れている通信を相手にテストする。バージョンの欄にいつも同じ値しか入っていなければ、ほかの値を拒むコードでもテストは全部通る。たいていは、新しい値が届くまで誰もバグに気づかない。気づいたときにはもう配備されていて、「不寛容な実装は、配備されている期間が長いほど直しにくくなる」。途中にあるミドルボックスも同じ思い込みで作られていて、通信の両端からは手が出せない。Internet Architecture Board は RFC 9170で、よい設計だけでは足りないと結論した。「プロトコルの拡張機能は、実際に使うことでしか、使える状態を保証できない」。メールや HTTP のヘッダーが今も拡張しやすいのは、新しいヘッダーが届き続けているからだ。TCP Fast Open は、受け付けない経路がごくわずかだったのに、狙いどおりには配備できなかった。ハイラムの法則は、誰も約束していない挙動の話だ。こちらは、仕様に書いた約束が、使われないうちに守られなくなる話だ。
+- **対立概念:** **YAGNI** — 拡張点そのものが、先回りして書いたコードだ。使わない拡張点を生かしておくには、ダミーの通信と監視が要り、見つかった失敗にも耐えなければならない。両端を自分で管理していて一緒に更新できるなら、拡張点は作らず、必要になったときにインタフェースを変える。
+- **判断の指針:** プロトコルや API の中で、変わる前提の欄を書き出す。バージョン、列挙値、フラグ、省略できる項目などだ。それぞれについて、最初のリリースからいろいろな値を送るか、欄ごとなくすかを決める。意味を持たない値をいくつか予約し、ランダムに送り、受信側には無視することを義務づける。TLS ではこれを GREASE と呼ぶ。対応する最高のバージョンを一つだけ送る欄は、この方法では試せない。対応バージョンの一覧を送る形にして、意味のない値を混ぜられるようにする。そこで見つかった失敗は、黙ってフォールバックせずに報告させる。めったに使わない拡張点をいくつも置くより、何にでも使う拡張点を一つにする。絶対に変えない部分も書いておく。これをやるのは、変更の途中に他人の実装が挟まるときだ。一つのコードベースの中なら要らない。
+- **実例:** TLS 1.3 の展開について Cloudflare が書いた記事によると、クライアントが新しいバージョン番号を提示すると、TLS 1.2 までしか話せないサーバーの多くが、交渉の決まりどおり 1.2 で答えずに接続を切った。多くの測定で、失敗率は3%を超えた。設計者たちは元の欄をあきらめた。クライアントの最初のメッセージは TLS 1.2 を名乗る形に戻し、本当のバージョン一覧は新しい拡張に移した。その後ブラウザは、一部のミドルボックスも接続を壊すことを知った。記事は、これをさびにたとえた Adam Langley の言葉を紹介している。めったに開けない扉ほど、蝶番がさびついて開かなくなりやすい。 [記録 ↗](https://blog.cloudflare.com/why-tls-1-3-isnt-in-browsers-yet/)
+- **出典:** Martin Thomson & Tommy Pauly『Long-Term Viability of Protocol Extension Mechanisms』(RFC 9170, Internet Architecture Board, 2021)。使わないことが原因で、使い続けることが対策だという主張、GREASE とその限界、拡張点を減らすこと、メール、HTTP、TCP の例の出典。David Benjamin『Applying Generate Random Extensions And Sustain Extensibility (GREASE) to TLS Extensibility』(RFC 8701, 2020) は、受信側が無視すべき予約値の出典。事例は「Why TLS 1.3 isn't in browsers yet」(Cloudflare Blog, 2017) から。対抗原理は、エクストリーム・プログラミングの YAGNI。 — [原典 ↗](https://www.rfc-editor.org/rfc/rfc9170.html)
+- **関連:** [ハイラムの法則 (Hyrum's Law)](./systems.md#ハイラムの法則-hyrums-law) · [ポステルの法則 (Postel's Law)](#ポステルの法則-postels-law) · [カオスエンジニアリング (Chaos Engineering)](./operations.md#カオスエンジニアリング-chaos-engineering) · [YAGNI (YAGNI)](./maintainability.md#yagni-yagni)

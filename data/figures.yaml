@@ -891,3 +891,17 @@ figures:
     license: "CC BY 3.0"
     author: "Garrett A. Wollman"
     page: "https://commons.wikimedia.org/wiki/File:David_D_Clark_in_office_(cropped).jpg"
+  - slug: protocol-ossification
+    kind: scene
+    name: "A partly rusted hinge on a cast iron churchyard gate, Monkton, Kent"
+    image: "https://upload.wikimedia.org/wikipedia/commons/a/a7/Cast_iron_church_gate_hinge_at_Monkton_Kent_England.jpg"
+    license: "CC BY-SA 4.0"
+    author: "Acabashi"
+    page: "https://commons.wikimedia.org/wiki/File:Cast_iron_church_gate_hinge_at_Monkton_Kent_England.jpg"
+  - slug: fork-as-exit
+    kind: person
+    name: "Albert O. Hirschman"
+    image: "https://upload.wikimedia.org/wikipedia/commons/6/63/Albert_O._Hirschman%2C_1945_%28cropped%29.jpg"
+    license: "Public domain"
+    author: "Sgt. Charles James (U.S. Army)"
+    page: "https://commons.wikimedia.org/wiki/File:Albert_O._Hirschman,_1945_(cropped).jpg"
