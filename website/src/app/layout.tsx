@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import localFont from 'next/font/local';
 import './globals.css';
+import PageViews from '@/components/PageViews';
 import { translations } from '@/translations';
 import {
   alternatesFor,
@@ -80,7 +81,24 @@ export default function RootLayout({
   // the exported Japanese documents, and <HtmlLang> handles client navigation.
   return (
     <html lang={HTML_LANG[DEFAULT_LOCALE]} className={atkinson.variable}>
-      <body className="antialiased">{children}</body>
+      <head>
+        {/* Page views, counted without cookies. Every site shares one
+            GoatCounter account, so the host goes into the path. */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: 'window.goatcounter = { path: (p) => location.host + p };',
+          }}
+        />
+        <script
+          async
+          data-goatcounter="https://kanywst.goatcounter.com/count"
+          src="https://gc.zgo.at/count.js"
+        />
+      </head>
+      <body className="antialiased">
+        {children}
+        <PageViews />
+      </body>
     </html>
   );
 }
