@@ -1,12 +1,12 @@
 # Contributing to Hammurabi
 
-Corrections are the most valuable thing you can send. A law credited to the wrong person, a source that turns out to be a blog post quoting the real source, a guideline that does not survive contact with a real on-call rotation — those are the defects that matter here, and they are worth an issue on their own.
+Corrections are the most valuable thing you can send. A law credited to the wrong person, a source that turns out to be a blog post quoting the real one, or a guideline that fails in a real on-call rotation is worth an issue on its own.
 
 ## The one rule
 
 **`data/laws.yaml` and `data/figures.yaml` are the only content files you edit.**
 
-`README.md`, `translations/ja.md`, the article files under `codex/` and `website/src/data/laws.ts` are generated from them. CI regenerates them and fails if what you committed differs, so editing them by hand cannot merge.
+The law lists in `README.md` and `translations/ja.md`, the article files under `codex/` and `website/src/data/laws.ts` are generated from them. CI regenerates them and fails if what you committed differs.
 
 ```bash
 npm install
@@ -15,8 +15,7 @@ npm run generate      # rewrite every generated file
 npm run check:links   # verify every source URL still resolves
 ```
 
-If you change a diagram under `website/src/components/diagrams/`, the figures in
-the markdown are extracted from the built site, so they need rebuilding too:
+If you change a diagram under `website/src/components/diagrams/`, the figures in the markdown are extracted from the built site, so they need rebuilding too:
 
 ```bash
 npm --prefix website run build
@@ -24,8 +23,7 @@ npm run generate:diagrams     # re-cut assets/diagrams from the built pages
 npm run generate              # splice the new figures into the markdown
 ```
 
-CI checks this, so a diagram change cannot land without the markdown's copy of
-it following.
+CI checks this too.
 
 Run `npm run generate` before you commit, and commit its output alongside your data change.
 
@@ -35,14 +33,14 @@ A law earns a place if it meets all four:
 
 1. **It is a recurring force, not a preference.** Something that keeps happening to systems, teams or decisions whether or not anyone believes in it. "Use tabs" is a preference. Conway's Law is a force.
 2. **It has a real origin.** A named paper, book, letter, RFC or talk. Folklore is allowed (Eagleson's Law is folklore) but it must be labelled as folklore rather than dressed up with a fake citation.
-3. **It has a genuine counter-force.** Not a restatement of the law and not a caveat — a different principle that pushes the other way, and that a reasonable engineer would sometimes follow instead. If you cannot name one, the entry is probably a slogan rather than a law.
+3. **It has a genuine counter-force.** It has to be a different principle that pushes the other way, one a reasonable engineer would sometimes follow instead. A restatement of the law or a caveat does not count. If you cannot name one, the entry is probably a slogan rather than a law.
 4. **It survives the "so what" test.** The guideline has to tell somebody what to do differently on Monday.
 
 A law does *not* earn a place just because it is famous. If Hammurabi cannot say something the entry's own source does not, leave it out.
 
 ## Adding a law
 
-Append to the end of `laws:` in `data/laws.yaml`. Never insert into the middle — `§` numbers are assigned in file order, and inserting renumbers everything after it.
+Append to the end of `laws:` in `data/laws.yaml`. Never insert into the middle: `§` numbers are assigned in file order, and inserting renumbers everything after it.
 
 ```yaml
   - slug: some-law
@@ -75,8 +73,7 @@ Notes on the fields:
 - **`tag`** must already exist under `tags:` at the top of the file. Adding a category is fine, but a category with one member is usually a sign the law belongs in an existing one.
 - **`source_url`** must be `https` and should point at the primary source: the DOI, the RFC, the author's own page, the publisher's record. Not a summary, not a Medium post. Where the primary source is offline or paywalled, an encyclopedia entry that cites it properly is acceptable.
 - **`see_also`** must be reciprocated. If A lists B, B lists A — `npm run validate` warns when it is not.
-- **`ja`** is required. A law that only exists in one language leaves the two codices asserting different things, which is exactly the drift this repository is built to prevent. If you cannot write the Japanese, say so in the pull request and it can be filled in for you.
-
+- **`ja`** is required. If you cannot write the Japanese, say so in the pull request and it can be filled in for you.
 - **`example_url`** with an `example` in both `en` and `ja`: one real, documented case where the law played out (a public postmortem, an official report, the company's own write-up), in two or three sentences. Not a hypothetical. The link goes to the account itself, and the text says only what that account says. Optional, but all-or-nothing: `npm run validate` fails on a link without both texts or a text without a link.
 - **`featured: true`** puts a law in the "Editor's picks" at the top of the site. It is the maintainer's call; leave it out of contributed entries.
 - **`situations`** (top of the file) are the "start from a situation" entry points: a label in each locale and the laws worth reading for it. When a new law answers a situation that is already listed, add its slug there.
@@ -124,7 +121,7 @@ Open an issue or a pull request that says what the current citation claims, what
 
 ## Translations
 
-The site and the codex ship in English and Japanese. A new language means adding a locale to `data/laws.yaml`, `scripts/lib/codex.mjs`, `website/src/translations/index.ts` and a route under `website/src/app/`. That is a real amount of work — open an issue first so it does not get half-done.
+The site and the codex ship in English and Japanese. A new language means adding a locale to `data/laws.yaml`, `scripts/lib/codex.mjs`, `website/src/translations/index.ts` and a route under `website/src/app/`. That is a lot of work, so open an issue first.
 
 ## Style
 
