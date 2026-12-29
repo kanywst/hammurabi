@@ -1,49 +1,36 @@
-<img src="../website/public/banner-stele.jpg" alt="Hammurabi — Laws Every Engineer Should Know" width="100%" />
+<img src="../website/public/banner-stele.jpg" alt="Hammurabi: laws every engineer should know" width="100%" />
 
-**エンジニアリングの法則と、その歯止め。** どの条にも、現場での指針と一次資料の出典を付けている。
+# Hammurabi
 
-[![stars](https://img.shields.io/github/stars/kanywst/hammurabi?style=for-the-badge&color=1d47b8&labelColor=17181a)](https://github.com/kanywst/hammurabi/stargazers)
 [![laws](https://img.shields.io/badge/%E6%B3%95%E5%89%87-136-1d47b8?style=for-the-badge&labelColor=17181a)](#法典)
-[![site](https://img.shields.io/badge/%E6%B3%95%E5%85%B8%E3%82%92%E8%AA%AD%E3%82%80-1d47b8?style=for-the-badge&labelColor=17181a)](https://kanywst.github.io/hammurabi/ja/)
 [![license](https://img.shields.io/badge/content-CC%20BY--SA%204.0-5c5f64?style=for-the-badge&labelColor=17181a)](../LICENSE)
 
 [English](../README.md) • **日本語**
 
----
+Hammurabi は、エンジニアの仕事にまつわる法則を、認知心理学・安全工学・システム設計から集めたものです。どの条文にも、その法則の歯止めになる原理、実際にやること、出典へのリンクを付けています。
 
-**データとして使う:** すべての法則を [JSON](https://kanywst.github.io/hammurabi/api/laws.json)、Markdown (`/ja/laws/<slug>/index.md`)、[llms.txt](https://kanywst.github.io/hammurabi/llms.txt)、[RSS](https://kanywst.github.io/hammurabi/ja/feed.xml) で公開している。どれも CC BY-SA 4.0。
+**サイト: <https://kanywst.github.io/hammurabi/ja/>**（英語版は [/](https://kanywst.github.io/hammurabi/)）
 
-## Hammurabi とは？
-
-複雑性が増し続ける現代において、エンジニアリングの最大のボトルネックは「コード」ではなく、**「不確実な状況下での意思決定」** です。
-
-Hammurabi は、**認知心理学**・**安全工学**・**システム設計**から選び抜いたエンジニアリング法則の法典です。人類最古の成文法典に因んで名付けました。法則が「覚えておくもの」から「引用できるもの」に変わった、その最初の瞬間に因んでいます。
-
-法則集の多くは「解説」で終わります。しかし解説は意思決定ではありません。この法典では、各条文に次の4つが必ず付きます。
-
-- **心得 (Stance)** — 読み終えたあとに持っておく一行。法則が何を言っているかではなく、それにどう構えるか。
-- **対抗力 (Counter)** — その法則が独断に硬直するのを止める原理。ここにある法則はすべて、適用しすぎれば害を生みます。対抗力はその境界線です。フェイルファストのないポステルの法則は、破損データを黙って飲み込むシステムを生みます。心理的受容性のない最小権限は、利用者に迂回される統制を生みます。
-- **現場の指針 (Guideline)** — 明日から実行できること。観察ではなく、命令形で書かれています。
-- **一次資料の出典 (Source)** — その考えが実際に現れた論文・書籍・書簡・RFC。それを要約したブログ記事ではありません。全条文にリンクが付いているので、信じる前に確かめられます。
+すべての法則を [JSON](https://kanywst.github.io/hammurabi/api/laws.json)、Markdown (`/ja/laws/<slug>/index.md`)、[llms.txt](https://kanywst.github.io/hammurabi/llms.txt)、[RSS](https://kanywst.github.io/hammurabi/ja/feed.xml) でも公開しています。どれも CC BY-SA 4.0 です。
 
 ## 条文の読み方
 
-すべての条文は、同じ6つの部分を同じ順序で持ちます。
+どの条文も、同じ6つの部分を同じ順序で並べています。
 
 | 部分 | 答えている問い |
 | --- | --- |
-| **概念** | この力は一言で言うと何か？ |
-| **心得** | つまり、どう構えておけばいいのか？ |
-| **メカニズム** | なぜそれが起きるのか。多くはソフトウェアではなく、人間かシステムの性質に関する事実。 |
-| **対立概念** | 何がそれを独断から守るのか？ |
-| **判断の指針** | 月曜日に何をすればいいのか？ |
-| **出典** | それは実際どこから来たのか。どう検証するのか。 |
+| **概念** | 何が起きるのか？ |
+| **心得** | 何を覚えておけばいいのか？ |
+| **メカニズム** | なぜ起きるのか？ |
+| **対立概念** | 逆向きに働く原理は何か？ |
+| **判断の指針** | 何をすればいいのか？ |
+| **出典** | その考えはどこで最初に現れたのか？ |
 
-`§` 番号は表示用の安定したラベルで、ファイル内の順序から機械的に割り当てられます。条文の恒久的な identity は **slug** であり、ウェブサイトのパーマリンクはこれを使います。前後に条文が追加されても slug は変わりません。
+条文にリンクするときは、サイトの URL を使ってください。slug は変わりません。`§` 番号は表示用です。
 
 ## 法典
 
-条文の全文は[サイト](https://kanywst.github.io/hammurabi/ja/)と、GitHub ではカテゴリごとのファイル ([`codex/ja/`](../codex/ja/)) にあります。下のリンクはどれも条文に直接飛びます。
+条文の全文は[サイト](https://kanywst.github.io/hammurabi/ja/)と [`codex/ja/`](../codex/ja/) にあります。`codex/ja/` はカテゴリごとに1ファイルです。
 
 <!-- CODEX:START -->
 
@@ -226,9 +213,20 @@ Hammurabi は、**認知心理学**・**安全工学**・**システム設計**�
 
 <!-- CODEX:END -->
 
-## サイト
+## コントリビュート
 
-英語と日本語で、法典を「番号の振られた条文集」として読ませる、石碑のような編集デザインのサイトがあります。
+新しい法則も訂正も歓迎します。いちばん助かるのは、出典の誤りを知らせる [issue](https://github.com/kanywst/hammurabi/issues) です。掲載の基準と手順は [CONTRIBUTING.md](../CONTRIBUTING.md) にあります。
+
+編集するのは `data/laws.yaml` と `data/figures.yaml` です。上の法則の一覧、`codex/`、サイトのデータはここから生成され、内容がずれていると CI が失敗します。
+
+```bash
+npm install
+npm run validate      # データファイルの構造検査
+npm run generate      # 生成ファイルを書き直す
+npm run check:links   # 全出典 URL が生きているか検証
+```
+
+サイトを `http://localhost:3000` で動かすには、次のようにします。
 
 ```bash
 cd website
@@ -236,22 +234,8 @@ npm install
 npm run dev
 ```
 
-`http://localhost:3000` を開いてください。
-
-## コントリビュート
-
-認知科学・安全工学・エンジニアリング史に確かな基盤を持つ法則を歓迎します。訂正はさらに歓迎します——出典の誤りは、このリポジトリに対して最も価値のある issue です。
-
-**編集するファイルは `data/laws.yaml` だけです。** `README.md`・`translations/ja.md`・ウェブサイトのデータモジュールはすべてそこから生成され、内容がずれていると CI が失敗します。詳しい手順は [CONTRIBUTING.md](../CONTRIBUTING.md) を参照してください。
-
-```bash
-npm install
-npm run validate      # data/laws.yaml の構造検査
-npm run generate      # README.md / translations/ja.md / サイトのデータを再生成
-npm run check:links   # 全出典 URL が生きているか検証
-```
-
 ## ライセンス
 
-- **コンテンツ**（`data/`・`README.md`・`translations/` の法典本文）は [CC BY-SA 4.0](../LICENSE)。利用・翻訳・派生は自由です。出典表示と同一ライセンスでの共有をお願いします。
-- **コード**（`website/`・`scripts/` 以下）は [MIT](../website/LICENSE)。
+- コンテンツ（`data/`・`codex/`・`README.md`・`translations/` の法典本文）は [CC BY-SA 4.0](../LICENSE) です。
+- コード（`website/`・`scripts/` 以下）は [MIT](../website/LICENSE) です。
+- 写真とロゴはそれぞれのライセンスに従います。一覧は `data/figures.yaml` にあります。

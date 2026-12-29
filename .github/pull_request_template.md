@@ -8,10 +8,10 @@
 
 **Codex changes**
 
-- [ ] I edited `data/laws.yaml` only — not `README.md`, `translations/ja.md`, `codex/` or `website/src/data/laws.ts`
+- [ ] I edited `data/laws.yaml` and `data/figures.yaml`, not the generated files (the lists in `README.md` and `translations/ja.md`, `codex/`, `website/src/data/laws.ts`)
 - [ ] `npm run validate` passes
 - [ ] `npm run generate` was run and its output is committed
-- [ ] The source is the primary one — the paper, book, letter, RFC or talk itself — and `npm run check:links` resolves it
+- [ ] The source is the primary one (the paper, book, letter, RFC or talk itself) and `npm run check:links` resolves it
 - [ ] Both `en` and `ja` are filled in, and they say the same thing
 - [ ] `see_also` is reciprocated in both directions
 

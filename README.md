@@ -1,30 +1,17 @@
-<img src="./website/public/banner-stele.jpg" alt="Hammurabi — Laws Every Engineer Should Know" width="100%" />
+<img src="./website/public/banner-stele.jpg" alt="Hammurabi: laws every engineer should know" width="100%" />
 
-**Engineering laws, each with its counter-force.** Every article also carries a field guideline and a primary source.
+# Hammurabi
 
-[![stars](https://img.shields.io/github/stars/kanywst/hammurabi?style=for-the-badge&color=1d47b8&labelColor=17181a)](https://github.com/kanywst/hammurabi/stargazers)
 [![laws](https://img.shields.io/badge/laws-136-1d47b8?style=for-the-badge&labelColor=17181a)](#the-codex)
-[![site](https://img.shields.io/badge/read-the%20codex-1d47b8?style=for-the-badge&labelColor=17181a)](https://kanywst.github.io/hammurabi/)
 [![license](https://img.shields.io/badge/content-CC%20BY--SA%204.0-5c5f64?style=for-the-badge&labelColor=17181a)](./LICENSE)
 
 **English** • [日本語](./translations/ja.md)
 
----
+Hammurabi is a collection of laws about engineering work, drawn from cognitive psychology, safety engineering and system design. Each article comes with the principle that limits the law, something to do about it, and a link to its source.
 
-**Use the data:** every law is published as [JSON](https://kanywst.github.io/hammurabi/api/laws.json), as Markdown (`/laws/<slug>/index.md`), in [llms.txt](https://kanywst.github.io/hammurabi/llms.txt) and as an [RSS feed](https://kanywst.github.io/hammurabi/feed.xml), all under CC BY-SA 4.0.
+**Site: <https://kanywst.github.io/hammurabi/>** (English, with Japanese at [/ja/](https://kanywst.github.io/hammurabi/ja/))
 
-## What is Hammurabi?
-
-In a world of increasing complexity, the primary bottleneck in engineering is no longer **code**, but **decision-making under uncertainty**.
-
-Hammurabi is a curated codex of engineering laws drawn from **cognitive psychology**, **safety engineering**, and **system design**. It is named for the first written code of laws — the point at which a rule stopped being something you remembered and became something you could cite.
-
-Most collections of laws stop at the explanation. This one does not, because an explanation is not a decision. Every article here carries four more things:
-
-- **A stance.** One line to keep in mind after you close the article: not what the law says, but how to stand toward it.
-- **A counter-force.** The principle that stops the law from hardening into dogma. Every law in this codex can be applied until it does damage; the counter is the boundary. Postel's Law without fail-fast produces systems that swallow corruption. Least Privilege without psychological acceptability produces controls that users route around.
-- **A field guideline.** Something you can act on tomorrow, written as an instruction rather than an observation.
-- **A primary source.** The paper, book, letter or RFC where the idea actually appeared — not a blog post summarising one. Every entry links to it, so you can check the claim rather than trust it.
+Every law is also published as [JSON](https://kanywst.github.io/hammurabi/api/laws.json), as Markdown (`/laws/<slug>/index.md`), in [llms.txt](https://kanywst.github.io/hammurabi/llms.txt) and as an [RSS feed](https://kanywst.github.io/hammurabi/feed.xml), all under CC BY-SA 4.0.
 
 ## How to read an article
 
@@ -32,18 +19,18 @@ Each article has the same six parts, in the same order:
 
 | Part | What it answers |
 | --- | --- |
-| **Concept** | What force is this, in one line? |
-| **Keep in mind** | So what should I keep in mind? |
-| **Mechanism** | Why does it happen? Usually a fact about people or about systems, not about software. |
-| **Counter** | What keeps it from becoming dogma? |
-| **Guideline** | What do I do on Monday? |
-| **Source** | Where did this actually come from, and how do I verify it? |
+| **Concept** | What happens, in one line? |
+| **Keep in mind** | What should I remember? |
+| **Mechanism** | Why does it happen? |
+| **Counter** | Which principle pushes the other way? |
+| **Guideline** | What should I do? |
+| **Source** | Where did the idea first appear? |
 
-The `§` number is a stable display label, assigned in file order. The permanent identity of an article is its **slug** — that is what the website's permalinks use, and it never changes even if articles are added around it.
+To link to an article, use its URL on the site. The slug never changes; the `§` number is only a label.
 
 ## The Codex
 
-The full articles are on [the site](https://kanywst.github.io/hammurabi/) and, on GitHub, in one file per category under [`codex/en/`](./codex/en/). Every link below goes straight to the article.
+The full articles are on [the site](https://kanywst.github.io/hammurabi/) and in [`codex/en/`](./codex/en/), one file per category.
 
 <!-- CODEX:START -->
 
@@ -226,9 +213,20 @@ The full articles are on [the site](https://kanywst.github.io/hammurabi/) and, o
 
 <!-- CODEX:END -->
 
-## The site
+## Contributing
 
-An engraved, editorial companion site renders the codex as a numbered code of articles, framed by a prologue and an epilogue, in English and Japanese.
+New laws and corrections are welcome. A wrong attribution is the most useful [issue](https://github.com/kanywst/hammurabi/issues) you can file. [CONTRIBUTING.md](./CONTRIBUTING.md) has the criteria and the steps.
+
+Edit `data/laws.yaml` and `data/figures.yaml`. The law list above, `codex/` and the website's data are generated from them, and CI fails if they are out of date.
+
+```bash
+npm install
+npm run validate      # structural checks on the data files
+npm run generate      # rewrite the generated files
+npm run check:links   # verify every source URL still resolves
+```
+
+To run the site at `http://localhost:3000`:
 
 ```bash
 cd website
@@ -236,24 +234,7 @@ npm install
 npm run dev
 ```
 
-Visit `http://localhost:3000` to read the codex.
-
-## Contributing
-
-Laws with a strong basis in cognitive science, safety engineering, or engineering history are very welcome. So are corrections — a wrong attribution is the most valuable issue you can file here.
-
-**`data/laws.yaml` is the only file you edit.** `README.md`, `translations/ja.md` and the website's data module are all generated from it, and CI fails if they are out of date. See [CONTRIBUTING.md](./CONTRIBUTING.md) for the full workflow.
-
-```bash
-npm install
-npm run validate      # structural checks on data/laws.yaml
-npm run generate      # rewrite README.md, translations/ja.md, website data
-npm run check:links   # verify every source URL still resolves
-```
-
 ## Contributors
-
-Thanks to everyone who has added an article, fixed an attribution, or corrected a translation.
 
 <!-- ALL-CONTRIBUTORS-LIST:START - Do not remove or modify this section -->
 <!-- prettier-ignore-start -->
@@ -271,9 +252,8 @@ Thanks to everyone who has added an article, fixed an attribution, or corrected 
 
 <!-- ALL-CONTRIBUTORS-LIST:END -->
 
-This list is maintained with [all-contributors](https://allcontributors.org). Contributions of every kind count — a corrected source is worth as much as a new law.
-
 ## License
 
-- **Content** — the codex text in `data/`, `README.md` and `translations/` — is licensed under [CC BY-SA 4.0](./LICENSE). Use it, translate it, build on it; keep the attribution and share alike.
-- **Code** — everything under `website/` and `scripts/` — is licensed under [MIT](./website/LICENSE).
+- Content (the codex text in `data/`, `codex/`, `README.md` and `translations/`) is licensed under [CC BY-SA 4.0](./LICENSE).
+- Code (everything under `website/` and `scripts/`) is licensed under [MIT](./website/LICENSE).
+- Photos and logos keep their own licenses, listed in `data/figures.yaml`.
