@@ -1,5 +1,12 @@
 # Changelog
 
+## [2.13.1](https://github.com/kanywst/hammurabi/compare/v2.13.0...v2.13.1) (2026-12-29)
+
+
+### Documentation
+
+* **readme:** simplify ([#283](https://github.com/kanywst/hammurabi/issues/283)) ([8a4d5cb](https://github.com/kanywst/hammurabi/commit/8a4d5cb6785e189615a09ab68485363811afccfa))
+
 ## [2.13.0](https://github.com/kanywst/hammurabi/compare/v2.12.0...v2.13.0) (2026-12-23)
 
 
