@@ -20,7 +20,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions:
-      actions: read
+      actions: write
       contents: write
       pull-requests: write
     steps:
@@ -29,6 +29,8 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
           HEAD_SHA: ${{ github.event.workflow_run.head_sha }}
+          BASE: ${{ github.event.repository.default_branch }}
+          DEPLOY: deploy.yml
           UPDATES: patch
           # Workflows that run on every pull request.
           REQUIRED: '["CI (Code Quality & Security)"]'
@@ -47,8 +49,8 @@ jobs:
             skip "PR #$pr has a commit that Dependabot did not sign"
 
           # GITHUB_TOKEN may not change workflow files.
-          files=$(gh api --paginate "repos/$GH_REPO/pulls/$pr/files" --jq '.[].filename')
-          ! grep -q '^\.github/' <<<"$files" || skip "PR #$pr changes .github/"
+          files=$(gh api --paginate "repos/$GH_REPO/pulls/$pr/files" | jq -s add)
+          jq -e 'all(.[]; .filename | startswith(".github/") | not)' <<<"$files" >/dev/null || skip "PR #$pr changes .github/"
 
           # Read the metadata block that ends the commit message, not the text above it.
           deps=$(jq '[.[].commit.message | split("\nupdated-dependencies:\n") | select(length > 1) | last |
@@ -59,10 +61,16 @@ jobs:
             }]' <<<"$commits")
           [ "$(jq length <<<"$deps")" -gt 0 ] || skip "PR #$pr does not say what it updates"
 
+          # An image rebuilt under the same tag has no update type. Take it as a patch if
+          # the digests are all that changes.
+          digest_only=$(jq 'length > 0 and all(.[]; (.patch // "") | split("\n") |
+            (map(select(startswith("-"))[1:]) | join("\n")) as $old | (map(select(startswith("+"))[1:]) | join("\n")) as $new |
+            $old != "" and ([$old, $new] | map(gsub("@sha256:[0-9a-f]{64}"; "@")) | .[0] == .[1]))' <<<"$files")
+
           # A 0.x minor may break its users, and an OPA minor may change how policies
           # evaluate. golang.org/x stays at 0.x but keeps compatibility.
-          manual=$(jq -r --arg updates "$UPDATES" '.[] | select((
-              .type == "patch" or (
+          manual=$(jq -r --arg updates "$UPDATES" --argjson digest_only "$digest_only" '.[] | select((
+              .type == "patch" or (.type == "unknown" and $digest_only) or (
                 .type == "minor" and ($updates | contains("minor")) and
                 .name != "github.com/open-policy-agent/opa" and
                 ((.version | test("^v?[1-9]")) or (.name | startswith("golang.org/x/"))))
@@ -85,4 +93,21 @@ jobs:
           sleep 30
           check_runs
 
-          gh pr merge "$pr" --squash --match-head-commit "$HEAD_SHA"
+          check_state() {
+            local state
+            state=$(gh pr view "$pr" --json mergeStateStatus --jq .mergeStateStatus)
+            case "$state" in
+              BEHIND) skip "PR #$pr is behind the base branch and needs a rebase" ;;
+              BLOCKED) echo "::warning::PR #$pr is green, but the branch rules hold it back"; exit 0 ;;
+            esac
+          }
+          check_state
+          if ! gh pr merge "$pr" --squash --match-head-commit "$HEAD_SHA"; then
+            # Another pull request may have been merged in between.
+            sleep 10
+            check_state
+            exit 1
+          fi
+
+          # A merge made with GITHUB_TOKEN starts no workflows, so start the deploy here.
+          gh workflow run "$DEPLOY" --ref "$BASE"
