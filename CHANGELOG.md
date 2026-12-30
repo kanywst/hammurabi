@@ -1,5 +1,12 @@
 # Changelog
 
+## [2.13.2](https://github.com/kanywst/hammurabi/compare/v2.13.1...v2.13.2) (2026-12-30)
+
+
+### Documentation
+
+* reword three lines in the contributing and security notes ([#285](https://github.com/kanywst/hammurabi/issues/285)) ([8c7a921](https://github.com/kanywst/hammurabi/commit/8c7a921348681b82774aea24a35e673df29f0c72))
+
 ## [2.13.1](https://github.com/kanywst/hammurabi/compare/v2.13.0...v2.13.1) (2026-12-29)
 
 
