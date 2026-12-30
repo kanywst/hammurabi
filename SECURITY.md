@@ -24,4 +24,4 @@ The `main` branch is the only supported version. Fixes land there and go out wit
 
 - Findings from an automated scanner with no demonstrated impact.
 - Missing hardening headers on GitHub Pages, which this project does not control.
-- Disagreements about the content of the codex. Those are issues, and they are welcome — see [CONTRIBUTING.md](./CONTRIBUTING.md).
+- Disagreements about the content of the codex. Open an issue for those; see [CONTRIBUTING.md](./CONTRIBUTING.md).

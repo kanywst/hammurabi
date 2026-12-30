@@ -72,7 +72,7 @@ Notes on the fields:
 - **`slug`** is permanent. It is the article's URL on the website (`/laws/<slug>/`) and its identity in `see_also`. Once it has shipped it must not change, even if the title does.
 - **`tag`** must already exist under `tags:` at the top of the file. Adding a category is fine, but a category with one member is usually a sign the law belongs in an existing one.
 - **`source_url`** must be `https` and should point at the primary source: the DOI, the RFC, the author's own page, the publisher's record. Not a summary, not a Medium post. Where the primary source is offline or paywalled, an encyclopedia entry that cites it properly is acceptable.
-- **`see_also`** must be reciprocated. If A lists B, B lists A — `npm run validate` warns when it is not.
+- **`see_also`** must be reciprocated. If A lists B, B lists A; `npm run validate` warns when it does not.
 - **`ja`** is required. If you cannot write the Japanese, say so in the pull request and it can be filled in for you.
 - **`example_url`** with an `example` in both `en` and `ja`: one real, documented case where the law played out (a public postmortem, an official report, the company's own write-up), in two or three sentences. Not a hypothetical. The link goes to the account itself, and the text says only what that account says. Optional, but all-or-nothing: `npm run validate` fails on a link without both texts or a text without a link.
 - **`featured: true`** puts a law in the "Editor's picks" at the top of the site. It is the maintainer's call; leave it out of contributed entries.
@@ -126,7 +126,7 @@ The site and the codex ship in English and Japanese. A new language means adding
 ## Style
 
 - Guidelines are instructions. "Cap concurrent requests", not "it can be helpful to cap concurrent requests".
-- These are heuristics, not laws of nature. An entry that forgets that will get flagged in review.
+- These are heuristics. An entry that presents one as a law of nature will get flagged in review.
 - No em-dash-free rewriting of someone else's entry for taste alone. Substance changes only.
 - Commit messages follow conventional commits: `feat(codex): add …`, `fix(source): …`, `docs: …`.
 
